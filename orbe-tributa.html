@@ -1760,6 +1760,22 @@ function mostrarPrecios(){
 }
 
 async function boot(){
+  /* ===== SANDBOX LOCAL (solo testeo) \u2014 inerte en producci\u00f3n =====
+     Se activa \u00danicamente en localhost/127.0.0.1 con ?sandbox=1.
+     Salta el portero, NUNCA define ACCOUNT_ID (por eso pushCloud queda inerte y
+     jam\u00e1s escribe a Supabase) y carga datos demo. Imposible de disparar en orbepy.com. */
+  const _esLocal=['localhost','127.0.0.1'].includes(location.hostname);
+  if(_esLocal && new URLSearchParams(location.search).has('sandbox')){
+    S=estadoInicial();
+    try{ cargarDemo(); }catch(e){ render(); }
+    document.title='[SANDBOX] '+document.title;
+    const b=document.createElement('div');
+    b.textContent='\u26a0 MODO SANDBOX \u2014 datos demo locales \u00b7 sin conexi\u00f3n a la nube';
+    b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#B7791F;color:#fff;font:600 12px system-ui;text-align:center;padding:6px';
+    document.body.appendChild(b);
+    return;
+  }
+
   // 1) Portero: exige sesi\u00f3n iniciada en OrbePy
   let session=null;
   try{ const r=await sb.auth.getSession(); session=r.data.session; }catch(e){}
