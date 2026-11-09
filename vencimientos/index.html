@@ -122,6 +122,8 @@ footer a{color:var(--mut)}footer a:hover{color:var(--ink)}
   .nlink{display:none}
 }
 </style>
+<!-- Contador de visitas (GoatCounter): sin cookies ni datos personales. -->
+<script data-goatcounter="https://orbepy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -257,6 +259,8 @@ function mostrar(valor){
   document.getElementById('tabla').hidden = false;
   res.hidden = false;
   pintarMes(t);
+  /* contador: solo suma que alguien consultó, nunca el RUC */
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'consulta-ruc', title: 'Consulta de RUC', event: true});
 }
 
 document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); mostrar(document.getElementById('ruc').value); });
