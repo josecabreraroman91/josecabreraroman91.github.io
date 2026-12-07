@@ -498,21 +498,21 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <span class="etq tiendas">Orbe Tiendas</span>
       <h3>Tu tienda online</h3>
       <p>Catálogo, pedidos por WhatsApp, cobro por transferencia o QR, cupones y un asistente de IA. Para comercios y emprendedores.</p>
-      <div class="desde">Desde <b data-desde="tiendas">Gs. 99.000</b></div>
+      <div class="desde">Desde <b data-desde="tiendas">Gs. 149.000</b></div>
       <a class="flecha" href="#tiendas">Ver Orbe Tiendas</a>
     </div>
     <div class="serv">
       <span class="etq tributa">Orbe Tributa</span>
       <h3>El sistema para contadores</h3>
       <p>Importás los comprobantes, validás los errores y sacás el REG y los libros de IVA de todos tus clientes.</p>
-      <div class="desde">Desde <b data-desde="tributa">Gs. 90.000</b></div>
+      <div class="desde">Desde <b data-desde="tributa">Gs. 150.000</b></div>
       <a class="flecha" href="#tributa">Ver Orbe Tributa</a>
     </div>
     <div class="serv">
       <span class="etq medida">Software a medida</span>
       <h3>Hecho para tu negocio</h3>
       <p>Sistemas, automatizaciones, asistentes de WhatsApp con IA y páginas web, para cómo trabajás vos.</p>
-      <div class="desde">Desde <b data-desde="medida">Gs. 1.200.000</b></div>
+      <div class="desde"><b data-desde="medida">Presupuesto sin cargo</b></div>
       <a class="flecha" href="#medida">Ver software a medida</a>
     </div>
   </div>
@@ -694,7 +694,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   </div>
   <div class="periodo" id="periodo">
     <button type="button" id="btnAnual" aria-pressed="false"><span>Mensual</span><span class="sw" id="swAnual"></span><span>Anual</span></button>
-    <em id="ahorroAnual">2 meses gratis</em>
+    <em id="ahorroAnual">20% de descuento</em>
   </div>
 
   <div class="panelp" id="p-tiendas" role="tabpanel" aria-labelledby="tab-tiendas"><div class="planes n3" id="planes-tiendas"></div>
@@ -720,7 +720,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <details><summary>¿Necesito saber de computación?</summary><p>No. Si sabés usar WhatsApp, sabés usar Orbe. Y si te trabás, nos escribís por WhatsApp y te ayudamos.</p></details>
     <details><summary>¿Puedo cambiar de plan o cancelar?</summary><p>Sí, cuando quieras. No hay contrato de permanencia: subís o bajás de plan, o cancelás, y listo.</p></details>
     <details><summary>¿Orbe Tributa está aprobado por la DNIT?</summary><p>La DNIT no aprueba ni certifica programas. Orbe Tributa arma el archivo REG con el formato exacto que pide Marangatú y te valida los errores antes de que lo subas.</p></details>
-    <details><summary>¿Cuánto sale un sistema a medida?</summary><p>Depende de lo que necesites. Te pasamos el precio y el plazo por escrito antes de empezar, y arriba tenés los precios de referencia. Escribinos y lo vemos juntos.</p></details>
+    <details><summary>¿Cuánto sale un sistema a medida?</summary><p>Depende de lo que necesites. Te pasamos el precio y el plazo por escrito antes de empezar, sin costo. Escribinos y lo vemos juntos.</p></details>
   </div>
 </div></section>
 
@@ -809,8 +809,9 @@ h2{font-size:clamp(30px,3.6vw,44px)}
    un precio o lo que incluye un plan, se toca solo este bloque.
    - mes: precio por mes en guaraníes.
    - anual: si es true, el interruptor "Anual" muestra el precio
-     con 2 meses de regalo (se paga 10 meses por 12).
-   - desde: true en los servicios a medida (precio "desde").
+     con el descuento por pagar el año (DESCUENTO_ANUAL).
+   - aPresupuesto: true en los servicios a medida (sin precio publicado).
+   Todos los precios son con IVA incluido.
    ============================================================ */
 var WA = 'https://wa.me/595982702613?text=';
 /* Dirección del panel de Orbe Tiendas (por ejemplo 'https://panel.orbepy.com').
@@ -818,67 +819,66 @@ var WA = 'https://wa.me/595982702613?text=';
    e "Ingresar" de Tiendas abren WhatsApp. Al completarla, esos botones
    llevan a /registro y a /ingresar del panel. */
 var PANEL_TIENDAS = '';
-var MESES_ANUAL = 10;   // pagando el año se pagan 10 meses
+var DESCUENTO_ANUAL = 0.20;   // pagando el año: 20% de descuento
 var PRECIOS = {
   tiendas: {
     anual: true,
     planes: [
-      { nombre:'Catálogo', para:'Para empezar a vender con tu catálogo', mes:99000,
+      { nombre:'Catálogo', para:'Para empezar a vender con tu catálogo', mes:149000,
         incluye:['Hasta 300 productos','Pedidos por la tienda y por WhatsApp','Cobro por transferencia y QR','2 plantillas y portada de 12 bloques','Cupones y carritos abandonados','30 consultas de IA por mes'],
         boton:'Probar 30 días gratis' },
-      { nombre:'Tienda', para:'Para la tienda que ya vende todos los días', mes:199000, dest:true, cinta:'El más elegido',
+      { nombre:'Tienda', para:'Para la tienda que ya vende todos los días', mes:249000, dest:true, cinta:'El más elegido',
         incluye:['Hasta 1.000 productos','Las 4 plantillas y portada de 20 bloques','Video propio en la portada','150 consultas de IA por mes','API y conexión con tu asistente de IA','Todo lo del plan Catálogo'],
         boton:'Probar 30 días gratis' },
-      { nombre:'Pro', para:'Para marcas que quieren su propio dominio', mes:329000,
-        incluye:['Hasta 2.500 productos','Tu propio dominio (www.tunegocio.com)','Carga asistida: te ayudamos a subir tus productos','300 consultas de IA por mes','Todo lo del plan Tienda'],
+      { nombre:'Pro', para:'Para marcas que quieren su propio dominio', mes:349000,
+        incluye:['Hasta 2.500 productos','Tu propio dominio (www.tunegocio.com)','300 consultas de IA por mes','Todo lo del plan Tienda'],
         boton:'Probar 30 días gratis' }
     ],
     extras: { titulo:'Si querés que lo hagamos por vos', items:[
-      ['Carga de tus productos (hasta 100, con fotos y descripción)','Gs. 150.000'],
-      ['Puesta a punto: plantilla, colores, portada y cobros','Gs. 250.000'],
+      ['Carga de tus productos, con fotos y descripción','Consultá'],
+      ['Puesta a punto: plantilla, colores, portada y cobros','Consultá'],
       ['Tu propio dominio en el plan Catálogo o Tienda','Consultá'],
       ['Tienda + página web del negocio','Consultá']
     ] },
-    letra:'Precios por mes en guaraníes. 30 días de prueba gratis en todos los planes.'
+    letra:'Precios por mes en guaraníes, IVA incluido. 30 días de prueba gratis en todos los planes, sin tarjeta.'
   },
   tributa: {
     anual: true,
     planes: [
-      { nombre:'Básico', para:'Hasta 5 contribuyentes', mes:90000,
-        incluye:['REG de ventas y compras','Importación de SIFEN y Marangatú','Validación de errores','Libros de IVA','Recordatorios de vencimientos'], boton:'Probar 30 días gratis' },
       { nombre:'Inicial', para:'Hasta 15 contribuyentes', mes:150000,
-        incluye:['Todo lo del plan Básico','Para contadores que están creciendo'], boton:'Probar 30 días gratis' },
+        incluye:['REG de ventas y compras','Importación de SIFEN y Marangatú','Validación de errores','Libros de IVA','Recordatorios de vencimientos'], boton:'Probar 30 días gratis' },
       { nombre:'Profesional', para:'Hasta 30 contribuyentes', mes:220000, dest:true, cinta:'Recomendado',
-        incluye:['Todo lo del plan Básico','Ideal para un contador con cartera armada'], boton:'Probar 30 días gratis' },
+        incluye:['Todo lo del plan Inicial','Ideal para un contador con cartera armada'], boton:'Probar 30 días gratis' },
       { nombre:'Estudio', para:'Hasta 60 contribuyentes', mes:330000,
-        incluye:['Todo lo del plan Básico','Para estudios con varios clientes'], boton:'Probar 30 días gratis' }
+        incluye:['Todo lo del plan Inicial','Para estudios con varios clientes'], boton:'Probar 30 días gratis' },
+      { nombre:'Estudio+', para:'Hasta 120 contribuyentes', mes:480000,
+        incluye:['Todo lo del plan Inicial','Para estudios grandes'], boton:'Probar 30 días gratis' }
     ],
     extras: { titulo:'Para estudios grandes', items:[
-      ['Estudio+ · hasta 120 contribuyentes','Gs. 480.000 / mes'],
       ['Más de 120 contribuyentes','Consultá'],
       ['Pasamos tus clientes desde otro sistema','Consultá']
     ] },
-    letra:'Precios por mes en guaraníes. Todas las funciones en todos los planes; cambia la cantidad de contribuyentes. 30 días de prueba gratis.'
+    letra:'Precios por mes en guaraníes, IVA incluido. Todas las funciones en todos los planes; cambia la cantidad de contribuyentes. 30 días de prueba gratis.'
   },
   medida: {
     anual: false,
     planes: [
-      { nombre:'Página web', para:'Para mostrar tu negocio y recibir consultas', desde:true, precio:1200000, nota:'Pago único',
+      { nombre:'Página web', para:'Para mostrar tu negocio y recibir consultas', aPresupuesto:true, nota:'Pago único',
         incluye:['Página de una sección, lista en el celular','Botón de WhatsApp y formulario','Lista para Google','Te la entregamos publicada'],
         boton:'Pedir presupuesto', wa:'Hola Orbe, quiero una página web para mi negocio.' },
-      { nombre:'Sistema a medida', para:'Reservas, ventas, inventario, cobros', desde:true, precio:7900000, nota:'Pago único, por etapas', dest:true, cinta:'Lo más pedido',
+      { nombre:'Sistema a medida', para:'Reservas, ventas, inventario, cobros', aPresupuesto:true, nota:'Pago único, por etapas', dest:true, cinta:'Lo más pedido',
         incluye:['Un sistema hecho para cómo trabajás','Para usar desde el celular y la compu','Usuarios y permisos','Precio y plazo por escrito antes de empezar'],
         boton:'Contanos tu proyecto', wa:'Hola Orbe, quiero un sistema a medida para mi negocio.' },
-      { nombre:'Asistente de WhatsApp con IA', para:'Contesta, toma pedidos o agenda', desde:true, precio:2900000, nota:'Puesta en marcha + Gs. 990.000 por mes',
+      { nombre:'Asistente de WhatsApp con IA', para:'Contesta, toma pedidos o agenda', aPresupuesto:true, nota:'Puesta en marcha + un monto por mes',
         incluye:['Contesta las preguntas de siempre','Te pasa a vos lo que necesita una persona','Entrenado con la información de tu negocio','Los mensajes que cobra Meta van aparte'],
         boton:'Quiero un asistente', wa:'Hola Orbe, quiero un asistente de WhatsApp con IA para mi negocio.' }
     ],
     extras: { titulo:'Después de la entrega', items:[
-      ['Mantenimiento de la página web','Gs. 150.000 / mes'],
-      ['Soporte y cambios chicos del sistema','Gs. 490.000 / mes'],
-      ['Web del negocio completa (varias secciones)','Desde Gs. 2.900.000']
+      ['Mantenimiento de la página web','Consultá'],
+      ['Soporte y cambios chicos del sistema','Consultá'],
+      ['Web del negocio completa (varias secciones)','Consultá']
     ] },
-    letra:'Precios de referencia en guaraníes. El precio final va por escrito antes de empezar.'
+    letra:'El presupuesto es sin cargo y te lo pasamos por escrito antes de empezar.'
   }
 };
 
@@ -895,17 +895,18 @@ var PRECIOS = {
     cont.className = 'planes n' + Math.min(Math.max(cfg.planes.length,1),4);
     cont.innerHTML = cfg.planes.map(function(p){
       var precio, nota = '';
-      if (p.desde) {
-        precio = '<span class="precio">Desde <b>' + gs(p.precio) + '</b></span>';
+      var anio = Math.round(p.mes * 12 * (1 - DESCUENTO_ANUAL) / 100) * 100;
+      if (p.aPresupuesto) {
+        precio = '<span class="precio"><b>A presupuesto</b></span>';
         nota = p.nota || '';
       } else if (anual && cfg.anual) {
-        precio = '<span class="precio"><b>' + gs(Math.round(p.mes * MESES_ANUAL / 12 / 500) * 500) + '</b> / mes</span>';
-        nota = 'Pagás ' + gs(p.mes * MESES_ANUAL) + ' por año <em>· ahorrás ' + gs(p.mes * (12 - MESES_ANUAL)) + '</em>';
+        precio = '<span class="precio"><b>' + gs(anio / 12) + '</b> / mes</span>';
+        nota = 'Pagás ' + gs(anio) + ' por año <em>· ahorrás ' + gs(p.mes * 12 - anio) + '</em>';
       } else {
         precio = '<span class="precio"><b>' + gs(p.mes) + '</b> / mes</span>';
-        nota = cfg.anual ? 'O ' + gs(p.mes * MESES_ANUAL) + ' pagando el año' : '';
+        nota = cfg.anual ? 'O ' + gs(anio) + ' pagando el año' : '';
       }
-      var texto = p.wa || ('Hola Orbe, me interesa el plan ' + p.nombre + ' de ' + nombres[clave] + (anual && cfg.anual && !p.desde ? ' (pago anual)' : '') + '.');
+      var texto = p.wa || ('Hola Orbe, me interesa el plan ' + p.nombre + ' de ' + nombres[clave] + (anual && cfg.anual && !p.aPresupuesto ? ' (pago anual)' : '') + '.');
       var href = clave === 'tributa' ? 'app.html?registro'
                : (clave === 'tiendas' && PANEL_TIENDAS) ? PANEL_TIENDAS + '/registro'
                : WA + enc(texto);
@@ -933,8 +934,9 @@ var PRECIOS = {
     Object.keys(PRECIOS).forEach(function(k){
       var el = document.querySelector('[data-desde="' + k + '"]'); if (!el) return;
       var ps = PRECIOS[k].planes; if (!ps.length) return;
-      var min = Math.min.apply(null, ps.map(function(p){ return p.desde ? p.precio : p.mes; }));
-      el.innerHTML = gs(min) + ' <small>' + (ps[0].desde ? '' : '/ mes') + '</small>';
+      if (ps[0].aPresupuesto) return;   // a medida: queda el texto fijo
+      var min = Math.min.apply(null, ps.map(function(p){ return p.mes; }));
+      el.innerHTML = gs(min) + ' <small>/ mes</small>';
     });
   }
   function elegir(clave, foco){
