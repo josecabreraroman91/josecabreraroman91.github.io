@@ -431,7 +431,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <div class="acceso">
       <button class="btn btn-dark" type="button" aria-expanded="false" aria-controls="despCrear">Crear cuenta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="desp" id="despCrear">
-      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20crear%20mi%20tienda%20en%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="registro"><b>Crear mi tienda</b><small data-tiendas-sub>Orbe Tiendas · 30 días gratis</small></a>
+      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20crear%20mi%20tienda%20en%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="crear-tienda"><b>Crear mi tienda</b><small data-tiendas-sub>Orbe Tiendas · 30 días gratis</small></a>
       <a href="app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
       </div>
     </div>
@@ -453,7 +453,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   </div>
   <h6>Crear cuenta</h6>
   <div class="pacc">
-      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20crear%20mi%20tienda%20en%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="registro"><b>Crear mi tienda</b><small data-tiendas-sub>Orbe Tiendas · 30 días gratis</small></a>
+      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20crear%20mi%20tienda%20en%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="crear-tienda"><b>Crear mi tienda</b><small data-tiendas-sub>Orbe Tiendas · 30 días gratis</small></a>
       <a href="app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
   </div>
   <div class="pbtns">
@@ -614,7 +614,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <li><b>Compartí y vendé</b><span>Pasá el link por WhatsApp, Instagram y Facebook.</span></li>
     </ol>
     <div class="cierre-bloque">
-      <a class="btn btn-dark btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20probar%20Orbe%20Tiendas%2030%20d%C3%ADas." target="_blank" rel="noopener" data-tiendas="registro">Crear mi tienda gratis</a>
+      <a class="btn btn-dark btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20probar%20Orbe%20Tiendas%2030%20d%C3%ADas." target="_blank" rel="noopener" data-tiendas="crear-tienda">Crear mi tienda gratis</a>
       <a class="btn btn-line btn-grande" href="#precios" data-tab-ir="tiendas">Ver planes</a>
       <small>30 días gratis. Sin tarjeta.</small>
     </div>
@@ -817,8 +817,8 @@ var WA = 'https://wa.me/595982702613?text=';
 /* Dirección del panel de Orbe Tiendas (por ejemplo 'https://panel.orbepy.com').
    Mientras esté vacía, Orbe Tiendas no está en internet: "Crear mi tienda"
    e "Ingresar" de Tiendas abren WhatsApp. Al completarla, esos botones
-   llevan a /registro y a /ingresar del panel. */
-var PANEL_TIENDAS = '';
+   llevan a /crear-tienda (alta con 30 días de prueba) y a /ingresar del panel. */
+var PANEL_TIENDAS = 'https://panel.orbepy.com';
 var DESCUENTO_ANUAL = 0.20;   // pagando el año: 20% de descuento
 var PRECIOS = {
   tiendas: {
@@ -908,7 +908,7 @@ var PRECIOS = {
       }
       var texto = p.wa || ('Hola Orbe, me interesa el plan ' + p.nombre + ' de ' + nombres[clave] + (anual && cfg.anual && !p.aPresupuesto ? ' (pago anual)' : '') + '.');
       var href = clave === 'tributa' ? 'app.html?registro'
-               : (clave === 'tiendas' && PANEL_TIENDAS) ? PANEL_TIENDAS + '/registro'
+               : (clave === 'tiendas' && PANEL_TIENDAS) ? PANEL_TIENDAS + '/crear-tienda'
                : WA + enc(texto);
       var ext = href.indexOf('https://wa.me') === 0 ? ' target="_blank" rel="noopener"' : '';
       return '<article class="plan' + (p.dest ? ' dest' : '') + '" style="--ac:' + acentos[clave] + '">' +
