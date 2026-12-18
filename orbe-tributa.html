@@ -496,14 +496,14 @@ function autoNombre(){
   if(!k)return;
   const e=S.directorio[k];
   if(!$('cm_ruc').value.trim())$('cm_ruc').value=e.dv!=null?(k+'-'+e.dv):k;
-  if(e.timbrado&&$('cm_timb')&&!$('cm_timb').value.trim())$('cm_timb').value=e.timbrado;
+  if(formClase==='compra'&&e.timbrado&&$('cm_timb')&&!$('cm_timb').value.trim())$('cm_timb').value=e.timbrado;
   pintarEstadoRUC(e);
 }
 /* al escribir/elegir un RUC conocido, autollena nombre y timbrado */
 function autoRUC(){
   const e=dirGet($('cm_ruc').value);if(!e)return;
   if(!$('cm_nom').value.trim())$('cm_nom').value=e.nombre;
-  if(e.timbrado&&$('cm_timb')&&!$('cm_timb').value.trim())$('cm_timb').value=e.timbrado;
+  if(formClase==='compra'&&e.timbrado&&$('cm_timb')&&!$('cm_timb').value.trim())$('cm_timb').value=e.timbrado;
   pintarEstadoRUC(e);
 }
 
@@ -549,10 +549,10 @@ function compsDe(cid,ym){return S.comprobantes.filter(c=>c.clienteId===cid&&(c.f
 function estadoCliente(cli,ym){
   const per=perGet(cli.id,ym);
   const comps=compsDe(cli.id,ym);
-  if(per.exportado)return {sem:'exp',pill:'st-ok',txt:'REG generado'};
-  if(!comps.length)return {sem:'off',pill:'st-off',txt:'sin movimientos cargados'};
+  if(!comps.length)return per.exportado?{sem:'exp',pill:'st-ok',txt:'REG generado'}:{sem:'off',pill:'st-off',txt:'sin movimientos cargados'};
   const R=evaluar(comps);
   if(R.nBad)return {sem:'bad',pill:'st-bad',txt:R.nBad+' con rechazo seguro'};
+  if(per.exportado)return {sem:'exp',pill:'st-ok',txt:'REG generado'};
   if(R.nWarn)return {sem:'warn',pill:'st-warn',txt:R.nWarn+' para revisar'};
   return {sem:'ok',pill:'st-ok',txt:comps.length+' comprobantes listos'};
 }
@@ -630,6 +630,7 @@ function validar(f,mesDecl){
   else if(!/^\d{3}-\d{3}-\d{6,7}$/.test(f.nfac))flags.push({sev:'warn',tag:'Nº',msg:'"'+esc(f.nfac)+'" no tiene el formato habitual 001-001-0000001.'});
   if(f.cdc){const cd=digits(f.cdc);if(cd.length!==44)flags.push({sev:'warn',tag:'CDC',msg:'El CDC tiene '+cd.length+' dígitos y debería tener 44. Revisá que esté completo.'});}
   const g10=f.g10||0,g5=f.g5||0,ex=f.ex||0,suma=g10+g5+ex;
+  if(!excluirDelREG(f)&&g10===0&&g5===0&&ex===0&&f.totalCol)flags.push({sev:'bad',tag:'MONTOS',msg:'Tiene total pero no gravadas ni exentas: el archivo REG iría en cero. Cargá el desglose.'});
   if(f.tipo==='nc'){
     if(!String(f.nfacAsoc||'').trim()||!digits(f.timbAsoc))flags.push({sev:'bad',tag:'NC',msg:'Nota de crédito sin factura asociada (falta Nº o timbrado del comprobante original).'});
     if(g10>0||g5>0||ex>0)flags.push({sev:'warn',tag:'NC',msg:'NC con montos positivos: normalmente van en negativo (descuentan).'});
@@ -675,7 +676,7 @@ function esElectronico(c){return digits(c&&c.cdc).length>0;}
    (con CDC) y TODO lo importado del Excel de Marangatú ("Obtener Comprobantes
    Electrónicos y Virtuales"), incluidas las virtuales que NO traen CDC. Solo las
    físicas cargadas a mano (origen 'manual') van al archivo importado. */
-function excluirDelREG(c){return esElectronico(c)||(c&&c.origen==='planilla');}
+function excluirDelREG(c){return esElectronico(c)||(c&&(c.origen==='planilla'||c.origen==='demo'));}
 
 /* Los campos van separados por TABULACIÓN. Si una razón social o un número trae
    un tab o un salto de línea (pasa al copiar y pegar desde Excel, un PDF o un
@@ -1193,9 +1194,8 @@ function timbradoVigente(c,fechaISO){
   const f=(fechaISO||'').slice(0,10);
   /* el timbrado cuya vigencia cubre la fecha del comprobante */
   const hit=arr.find(t=>(!t.desde||t.desde<=f)&&(!t.hasta||f<=t.hasta));
-  if(hit)return hit;
-  /* si ninguno cubre esa fecha, el más reciente por "desde" */
-  return arr.slice().sort((a,b)=>String(b.desde||'').localeCompare(String(a.desde||'')))[0]||null;
+  /* si ninguno cubre esa fecha, no se sugiere ninguno (un timbrado vencido rebota en Marangatú) */
+  return hit||null;
 }
 function agregarTimbrado(){
   const c=cliObj(curCli);if(!c)return;
@@ -1215,7 +1215,9 @@ function sincTimbVenta(){
   if(formClase!=='venta')return;
   const el=$('cm_timb');if(!el)return;
   const t=timbradoVigente(cliObj(curCli),$('cm_fecha')?$('cm_fecha').value:'');
-  if(t)el.value=t.n;
+  /* al cambiar la fecha: se pone el timbrado vigente; si no hay ninguno, se borra solo el que se había sugerido */
+  if(t){el.value=t.n;el.dataset.auto=t.n;}
+  else if(el.dataset.auto&&el.value===el.dataset.auto){el.value='';el.dataset.auto='';}
 }
 
 /* ============================ detalle cliente (con pestañas) ============================ */
@@ -1451,7 +1453,7 @@ function vCarga(){
   h+='<div class="field"><label>Razón social</label><input id="cm_nom" list="nomList" value="'+esc(val('nombre'))+'" placeholder="Proveedor / Cliente" onblur="autoNombre()"></div>';
   const vigVenta=(formClase==='venta')?timbradoVigente(cliObj(curCli),val('fecha',ymSel+'-01')):null;
   const timbIni=(!ec&&formClase==='venta'&&vigVenta)?vigVenta.n:val('timbrado');
-  h+='<div class="row2"><div class="field"><label>Timbrado</label><input id="cm_timb" inputmode="numeric" value="'+esc(timbIni)+'" placeholder="12345678"></div>'+
+  h+='<div class="row2"><div class="field"><label>Timbrado</label><input id="cm_timb" inputmode="numeric" value="'+esc(timbIni)+'"'+((!ec&&formClase==='venta'&&vigVenta)?' data-auto="'+esc(vigVenta.n)+'"':'')+' placeholder="12345678"></div>'+
      '<div class="field"><label>Nº comprobante</label><input id="cm_nfac" inputmode="numeric" value="'+esc(val('nfac'))+'" placeholder="001-001-1234567" oninput="fmtNfac(this)"></div></div>';
   if(formClase==='venta')h+='<div class="hint" style="margin-top:-4px">El timbrado es el del contribuyente'+(vigVenta?' (se completó con el vigente a la fecha)':' — cargalo en Movimientos › «Timbrados del contribuyente» y se completará solo')+'.</div>';
   h+='<div class="field"><label>CDC <span style="text-transform:none;font-weight:400">(código de control · facturas electrónicas, 44 dígitos)</span></label><input id="cm_cdc" inputmode="numeric" value="'+esc(val('cdc'))+'" placeholder="opcional"></div>';
@@ -1648,7 +1650,7 @@ function guardarComp(){
 function marcarModificado(cid,ym){
   if(!cid||!ym)return;
   const p=perGet(cid,ym);
-  if(p.exportado||p.estado==='exportado')perSet(cid,ym,{exportado:false,estado:'cargado'});
+  if(p.exportado||p.estado==='exportado'||(p.expClases&&Object.keys(p.expClases).length))perSet(cid,ym,{exportado:false,estado:(p.estado==='exportado'?'cargado':(p.estado||'cargado')),expClases:{}});
 }
 function borrarComp(id){
   const comp=S.comprobantes.find(c=>c.id===id);
@@ -1657,7 +1659,7 @@ function borrarComp(id){
   S.comprobantes=S.comprobantes.filter(c=>c.id!==id);S.cobros=S.cobros.filter(x=>x.compId!==id);
   if(comp){
     const ym=(comp.fecha||'').slice(0,7);
-    if(ym&&!compsDe(comp.clienteId,ym).length)perSet(comp.clienteId,ym,{estado:'pendiente',exportado:false});
+    if(ym&&!compsDe(comp.clienteId,ym).length)perSet(comp.clienteId,ym,{estado:'pendiente',exportado:false,expClases:{}});
     else marcarModificado(comp.clienteId,ym);
   }
   save();valRes=null;
@@ -1679,7 +1681,7 @@ function borrarMesPlanilla(){
   const set=new Set(ids);
   S.comprobantes=S.comprobantes.filter(c=>!set.has(c.id));
   S.cobros=S.cobros.filter(x=>!set.has(x.compId));
-  perSet(curCli,ymSel,{estado:'pendiente',exportado:false});
+  perSet(curCli,ymSel,{estado:'pendiente',exportado:false,expClases:{}});
   valRes=null;save();render();
   toast('Borrada la planilla de '+ymLargo(ymSel));
 }
@@ -1814,7 +1816,12 @@ function exportar(clase){
     nombres.push(base+'.zip');
     setTimeout(function(){descargarBlob(base+'.zip',zipUno(base+'.txt',txt));},i*700);
   });
-  perSet(curCli,ymSel,{exportado:true,estado:'exportado',envio:n});
+  /* el período figura como generado recién cuando están todos los libros que van al REG (compras y/o ventas) */
+  const expClases=Object.assign({},per.expClases||{},{[clase]:true});
+  const conREG=['compras','ventas'].filter(k=>compsDe(c.id,ymSel).some(x=>x.clase===(k==='ventas'?'venta':'compra')&&!excluirDelREG(x)));
+  const completo=conREG.every(k=>expClases[k]);
+  perSet(curCli,ymSel,{exportado:completo,estado:completo?'exportado':(per.estado==='exportado'?'cargado':(per.estado||'cargado')),envio:n,expClases});
+  if(!completo)setTimeout(()=>toast('Falta generar el REG de '+conREG.filter(k=>!expClases[k]).join(' y ')+' de este mes'),2600);
   toast(nombres.length>1?nombres.length+' archivos generados (lotes de '+REGLAS.maxFilas+')':'Generado '+nombres[0]);
   render();
 }
