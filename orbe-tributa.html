@@ -295,42 +295,33 @@ let ACCOUNT_ID=null,USER_EMAIL='',_saveTimer=null;
    se sube una cartera vacía encima de la real). VERSION_NUBE: updated_at de la versión leída o
    guardada; si otra pestaña o dispositivo guardó después, no se pisa y se avisa. */
 let NUBE_LISTA=false,FILA_EXISTE=false,VERSION_NUBE=null,_guardando=false,_pendiente=false,_bloqueado=false,_sinAviso=false,_lectores=0;
-/* marcas de guardados cuya respuesta se perdió: si la nube quedó con una de esas, el cambio fue de esta pestaña */
+/* identificadores de guardados cuya respuesta se perdió: si la nube quedó con uno de esos (_op), el cambio fue de esta pestaña */
 const _enviosDudosos=[];
 function save(){
   try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}   /* respaldo local de emergencia */
-  if(!ACCOUNT_ID||!NUBE_LISTA)return;
+  if(!ACCOUNT_ID||!NUBE_LISTA||_cerrandoSesion)return;
   _pendiente=true;            /* también si está bloqueado: así se avisa al cerrar que hay algo sin subir */
   if(_bloqueado)return;
   if(_saveTimer)clearTimeout(_saveTimer);
   _saveTimer=setTimeout(pushCloud,700);
 }
-/* marca de versión única por guardado: la hora con microsegundos al azar, para que dos pestañas no coincidan en el mismo milisegundo */
+/* marca de versión: la hora con microsegundos al azar, para que dos pestañas casi nunca coincidan */
 function marcaVersion(){return new Date().toISOString().replace('Z',String(Math.floor(Math.random()*1000)).padStart(3,'0')+'Z');}
-/* compara dos marcas hasta el microsegundo (la nube puede devolverlas con +00:00 en vez de Z) */
-function claveMarca(t){
-  const m=String(t||'').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]00(?::?00)?)?$/i);
-  if(m)return m[1]+'T'+m[2]+'.'+((m[3]||'')+'000000').slice(0,6);
-  const d=new Date(t);return isNaN(d)?'':d.toISOString().replace('Z','000');
-}
-function mismaMarca(a,b){
-  const x=claveMarca(a),y=claveMarca(b);if(!x||!y)return false;if(x===y)return true;
-  /* si la nube devolvió solo milésimas (redondeó), se compara hasta la milésima */
-  const dec=(String(b).match(/\.(\d+)/)||[,''])[1];
-  return dec.length>0&&dec.length<=3&&x.slice(0,23)===y.slice(0,23);
-}
+/* identificador único de cada guardado: viaja dentro de los datos y prueba de quién es un guardado cuya respuesta se perdió */
+function idOperacion(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);}
 /* devuelve true si guardó, false si no pudo y null si hay que volver a intentar enseguida */
 async function pushCloud(){
   if(_saveTimer){clearTimeout(_saveTimer);_saveTimer=null;}
   if(!ACCOUNT_ID||!NUBE_LISTA||_bloqueado)return false;
   if(_guardando)return null;   /* el guardado en curso vuelve a guardar al terminar */
   _guardando=true;_pendiente=false;
-  const ahora=marcaVersion();
+  const ahora=marcaVersion(),op=idOperacion();
+  const datos=Object.assign({},S,{_op:op});
   try{
     let r;
     if(!FILA_EXISTE){
       /* estudio nuevo: se crea la fila; si ya la creó otra pestaña, no se pisa */
-      r=await sb.from('contable_datos').insert({account_id:ACCOUNT_ID,data:S,updated_at:ahora}).select('updated_at');
+      r=await sb.from('contable_datos').insert({account_id:ACCOUNT_ID,data:datos,updated_at:ahora}).select('updated_at');
       if(r.error&&(r.error.code==='23505'||/duplicate|unique/i.test(r.error.message||''))){
         const propio=await adoptarEnvioPropio();
         if(propio===true){_pendiente=true;return null;}
@@ -338,7 +329,7 @@ async function pushCloud(){
         conflictoNube();return false;
       }
     }else{
-      let q=sb.from('contable_datos').update({data:S,updated_at:ahora}).eq('account_id',ACCOUNT_ID);
+      let q=sb.from('contable_datos').update({data:datos,updated_at:ahora}).eq('account_id',ACCOUNT_ID);
       q=VERSION_NUBE?q.eq('updated_at',VERSION_NUBE):q.is('updated_at',null);
       r=await q.select('updated_at');
       if(!r.error&&(!r.data||r.data.length!==1)){
@@ -357,7 +348,7 @@ async function pushCloud(){
     return true;
   }catch(e){
     console.error('guardar nube:',(e&&e.message)||e);
-    if(!(e&&e.sinEscritura))_enviosDudosos.push(ahora);   /* puede haber llegado aunque no volvió la respuesta */
+    if(!(e&&e.sinEscritura))_enviosDudosos.push(op);   /* puede haber llegado aunque no volvió la respuesta */
     if(_enviosDudosos.length>50)_enviosDudosos.splice(0,_enviosDudosos.length-50);
     _pendiente=true;
     avisoNube('No se pudo guardar en la nube. Revisá tu conexión: se vuelve a intentar solo.');
@@ -373,10 +364,10 @@ async function pushCloud(){
 async function adoptarEnvioPropio(){
   if(!_enviosDudosos.length)return false;
   try{
-    const {data,error}=await sb.from('contable_datos').select('updated_at').eq('account_id',ACCOUNT_ID).maybeSingle();
+    const {data,error}=await sb.from('contable_datos').select('updated_at,op:data->>_op').eq('account_id',ACCOUNT_ID).maybeSingle();
     if(error)return null;
     if(!data)return false;
-    if(_enviosDudosos.some(a=>mismaMarca(a,data.updated_at))){VERSION_NUBE=data.updated_at;FILA_EXISTE=true;_enviosDudosos.length=0;return true;}
+    if(data.op&&_enviosDudosos.includes(data.op)){VERSION_NUBE=data.updated_at;FILA_EXISTE=true;_enviosDudosos.length=0;return true;}
     return false;
   }catch(e){return null;}
 }
