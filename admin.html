@@ -156,7 +156,7 @@
 
     function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400);}
     function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-    function fmtFecha(iso){ if(!iso)return '—'; const d=new Date(iso); return d.toLocaleDateString('es-PY',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+    function fmtFecha(iso){ if(!iso)return '—'; const d=new Date(iso); return isNaN(d)?'—':d.toLocaleDateString('es-PY',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'America/Asuncion'}); }
     function diasPara(iso){ if(!iso)return null; return Math.ceil((new Date(iso)-new Date())/86400000); }
     /* la fecha del vencimiento se muestra y se elige en hora de Paraguay */
     function toInput(iso){ if(!iso)return ''; const d=new Date(iso); return isNaN(d)?'':new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Asuncion'}).format(d); }
