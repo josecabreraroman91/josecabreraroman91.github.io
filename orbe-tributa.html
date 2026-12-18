@@ -376,7 +376,7 @@ let cliTab='mov';    /* mov | cc | libros */
 let curCli=null;
 let ymSel=ymAnterior();
 let buscar='';
-let impHeaders=[],impFilas=[],impMapa={},impNombre='',impClase='compras';
+let impHeaders=[],impFilas=[],impMapa={},impNombre='',impClase='compras',impCliente=null;
 let valRes=null,showOK=false;
 let expOpts=null;
 let formTipo='factura',formClase='compra',formCuotas=[];
@@ -408,20 +408,24 @@ function normFecha(v){
   if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
   if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*86400*1000));return isNaN(d)?'':d.toISOString().slice(0,10);}
   let s=String(v).trim();
-  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  /* solo fechas que existen: 31/02 o un mes 13 quedan vacías y se avisan al importar */
+  const armar=(y,mo,d)=>{const dt=new Date(Date.UTC(+y,+mo-1,+d));
+    return (dt.getUTCFullYear()===+y&&dt.getUTCMonth()===+mo-1&&dt.getUTCDate()===+d)?(y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')):'';};
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+  if(m)return armar(m[1],m[2],m[3]);
   m=s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
-  if(m){let y=m[3];if(y.length===2)y='20'+y;return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');}
+  if(m){let y=m[3];if(y.length===2)y='20'+y;if(y.length!==4)return '';return armar(y,m[2],m[1]);}
   return '';
 }
 function normMonto(v){
   if(v==null||v==='')return 0;
   if(typeof v==='number')return Math.round(v);
   let s=String(v).trim().replace(/gs\.?|₲|\s/gi,'');
-  const neg=/^-|^\(/.test(s);s=s.replace(/[()\-]/g,'');
+  const neg=/^-|^\(/.test(s);s=s.replace(/^[(\-]+|\)+$/g,'');
+  if(/-/.test(s))return 0;   /* "12-34" no es un monto */
   if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');   /* 1,234 = mil doscientos (los guaraníes no tienen decimales) */
   else if(/^\d+(,\d+)?$/.test(s))s=s.replace(',','.');
-  else if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
   else if(!/^\d+(\.\d+)?$/.test(s))s=s.replace(/[^\d.]/g,'');
   const n=parseFloat(s)||0;return Math.round(neg?-n:n);
 }
@@ -440,8 +444,9 @@ function dirGet(ruc){const k=rucBase(ruc);return k?S.directorio[k]:null;}
 function dirRemember(ruc,nombre,extra){
   const k=rucBase(ruc);if(!k||!nombre)return;extra=extra||{};
   const cur=S.directorio[k]||{};
+  const sinGuardar=!!extra.sinGuardar;
   S.directorio[k]={nombre:String(nombre).trim(),estado:extra.estado!=null?extra.estado:(cur.estado||''),dv:extra.dv!=null?extra.dv:cur.dv,timbrado:extra.timbrado!=null?extra.timbrado:cur.timbrado,fuente:extra.fuente||cur.fuente||'manual',ts:Date.now()};
-  save();
+  if(!sinGuardar)save();
 }
 function fetchRUC(base){
   const url=RUC_API+'/contribuyente?ruc='+encodeURIComponent(base);
@@ -814,7 +819,7 @@ function autoMap(hdrs){
     g10:find(x=>x.includes('10')&&(x.includes('grav')||x.includes('base')||x.includes('monto'))&&!x.includes('iva')),
     g5:find(x=>x.includes('5')&&!x.includes('10')&&!x.includes('15')&&(x.includes('grav')||x.includes('base')||x.includes('monto'))&&!x.includes('iva')),
     ex:find(x=>x.includes('exent')||(x.includes('no gravado'))),
-    total:find(x=>x.includes('total')),
+    total:(i=>i>=0?i:find(x=>x.includes('total')))(find(x=>x.includes('total')&&!x.includes('iva')&&!x.includes('impuesto'))),
     impIva:find(x=>x.includes('imputa')&&x.includes('iva')),
     impIre:find(x=>x.includes('imputa')&&x.includes('ire')),
     impIrp:find(x=>x.includes('imputa')&&x.includes('irp')),
@@ -824,6 +829,7 @@ function autoMap(hdrs){
 function leerArchivo(file){
   /* XML de factura electrónica (SIFEN): carga TODO automático, montos incluidos */
   if(/\.xml$/i.test(file.name||'')){leerXMLs([file]);return;}
+  const destino=curCli;
   const reader=new FileReader();
   const esCSV=/\.csv$/i.test(file.name||'');
   reader.onload=function(e){
@@ -835,7 +841,8 @@ function leerArchivo(file){
       impHeaders=rows[hi].map(c=>String(c==null?'':c).trim());
       impFilas=rows.slice(hi+1).map((r,i)=>({_fila:hi+2+i,celdas:r})).filter(o=>o.celdas.some(c=>c!==''&&c!=null));
       if(!impFilas.length){toast('No encontré datos debajo de los encabezados');return;}
-      impNombre=file.name;impMapa=autoMap(impHeaders);
+      if(curCli!==destino){toast('Cambiaste de contribuyente mientras se leía la planilla. Volvé a elegir el archivo.');return;}
+      impNombre=file.name;impMapa=autoMap(impHeaders);impCliente=destino;
       vista='mapear';render();
     }catch(err){toast('No pude leer el archivo. ¿Es un Excel o CSV válido?');}
   };
@@ -872,43 +879,62 @@ function parseXMLSifen(txt){
 function leerXMLs(files){
   const cliente=cliObj(curCli);
   if(!cliente){toast('Abrí primero el cliente al que van los comprobantes');return;}
-  const rucCli=rucBase(cliente.ruc);
-  let pendientes=files.length,ok=0,fallos=0;
+  const destino=curCli,rucCli=rucBase(cliente.ruc);
+  let pendientes=files.length,ok=0,fallos=0,dup=0,ajenos=0,sinFecha=0;
   const fechasCarga=[];   /* fechas de los XML de esta carga, para quedar en su mes */
   const secDefault=S.secciones[0]?S.secciones[0].id:null;
+  /* lo que ya tiene este contribuyente y lo de esta misma carga: el mismo XML dos veces no se duplica */
+  const vistos=new Set();
+  S.comprobantes.filter(c=>c.clienteId===destino).forEach(c=>clavesComp(c).forEach(k=>vistos.add(k)));
+  const nuevos=[],agenda=[];
+  const terminar=()=>{
+    if(--pendientes>0)return;
+    if(curCli!==destino){toast('Cambiaste de contribuyente mientras se leían los XML: no se cargó nada. Volvé a cargarlos.');return;}
+    agenda.forEach(a=>dirRemember(a[0],a[1],a[2]));
+    nuevos.forEach(c=>S.comprobantes.push(c));
+    if(nuevos.length)save();
+    const extra=(dup?' · '+dup+' repetido'+(dup>1?'s':'')+' salteado'+(dup>1?'s':''):'')+
+      (ajenos?' · '+ajenos+' de otro contribuyente salteado'+(ajenos>1?'s':''):'')+
+      (sinFecha?' · '+sinFecha+' sin fecha válida':'')+(fallos?' · '+fallos+' no se pudieron leer':'');
+    if(ok){
+      /* quedar en el mes de los XML que se acaban de cargar y validar automático */
+      ymSel=mesMasFrecuente(fechasCarga,ymSel);perSet(curCli,ymSel,{estado:'cargado'});
+      toast(ok+' XML cargados completos'+extra);
+      correrValidacion();
+    }else toast((dup||ajenos||sinFecha)?'No se cargó ningún XML nuevo'+extra:'No pude leer ningún XML. ¿Son facturas electrónicas de SIFEN?');
+  };
   Array.from(files).forEach(file=>{
     const r=new FileReader();
     r.onload=e=>{
-      const d=parseXMLSifen(e.target.result);
-      if(d.error){fallos++;}
-      else{
-        /* si el emisor es el cliente → es una VENTA suya; si no → es una COMPRA */
+      try{
+        const d=parseXMLSifen(e.target.result);
+        if(d.error){fallos++;return;}
+        /* si el emisor es el cliente → es una VENTA suya; si el receptor es el cliente → COMPRA; si no, no es suyo */
         const esVenta=(rucBase(d.emisor.ruc)===rucCli);
+        if(!esVenta&&rucBase(d.receptor.ruc)!==rucCli){ajenos++;return;}
         const contra=esVenta?d.receptor:d.emisor;
         const ruc=contra.ruc?(contra.ruc+(contra.dv!==''?'-'+contra.dv:'')):'';
-        if(contra.nombre)dirRemember(ruc,contra.nombre,{fuente:'import',timbrado:digits(d.timbrado)||undefined,dv:contra.dv!==''?parseInt(contra.dv,10):undefined});
-        fechasCarga.push(d.fecha);
-        S.comprobantes.push({
-          id:uid(),clienteId:curCli,origen:'planilla',
+        const fecha=normFecha(d.fecha);
+        if(!fecha){sinFecha++;return;}
+        const comp={
+          id:uid(),clienteId:destino,origen:'planilla',
           clase:esVenta?'venta':'compra',tipo:d.tipo,cond:d.cond,cuotas:[],
-          fecha:d.fecha,ruc,nombre:contra.nombre,
+          fecha,ruc,nombre:contra.nombre,
           timbrado:d.timbrado,nfac:d.nfac,cdc:d.cdc,
           nfacAsoc:'',timbAsoc:'',
           g10:d.g10,g5:d.g5,ex:d.ex,totalCol:d.total,
           seccionId:secDefault
-        });ok++;
-      }
-      if(--pendientes===0){
-        save();
-        if(ok){
-          /* quedar en el mes de los XML que se acaban de cargar y validar automático */
-          ymSel=mesMasFrecuente(fechasCarga,ymSel);perSet(curCli,ymSel,{estado:'cargado'});
-          toast(ok+' XML cargados completos'+(fallos?(' · '+fallos+' no se pudieron leer'):''));
-          correrValidacion();
-        }else toast('No pude leer ningún XML. ¿Son facturas electrónicas de SIFEN?');
-      }
+        };
+        const claves=clavesComp(comp);
+        if(claves.some(k=>vistos.has(k))){dup++;return;}
+        claves.forEach(k=>vistos.add(k));
+        if(contra.nombre)agenda.push([ruc,contra.nombre,{fuente:'import',timbrado:digits(d.timbrado)||undefined,dv:contra.dv!==''?parseInt(contra.dv,10):undefined,sinGuardar:true}]);
+        fechasCarga.push(fecha);nuevos.push(comp);ok++;
+      }catch(err){console.error('XML:',err);fallos++;}
     };
-    r.readAsText(file);
+    r.onerror=r.onabort=()=>{fallos++;};
+    r.onloadend=terminar;
+    try{r.readAsText(file);}catch(err){fallos++;terminar();}
   });
 }
 function clavesComp(c){
@@ -919,22 +945,28 @@ function clavesComp(c){
   const cdc=(c.cdc||'').replace(/\s/g,'');
   if(cdc)claves.push('cdc|'+cdc);
   const timb=digits(c.timbrado||''),nfac=digits(c.nfac||'');
-  if(timb&&nfac)claves.push('doc|'+(c.clase||'')+'|'+timb+'|'+nfac);
+  if(timb&&nfac)claves.push('doc|'+(c.clase||'')+'|'+(c.tipo==='nc'?'nc':'f')+'|'+timb+'|'+nfac);
   return claves;
 }
 function esNCcod(v){
   /* ¿La celda "tipo de comprobante" indica una nota de crédito? */
-  const s=norm(String(v||''));
-  if(/credito/.test(s))return true;            /* "nota de credito", "NCE"… (débito NO matchea) */
-  const d=s.replace(/\D/g,'');
-  return d!==''&&parseInt(d,10)===5;           /* código Marangatú: 5 = nota de crédito */
+  const s=norm(String(v||'')).trim();
+  if(/nota\s*(de\s*)?credito/.test(s))return true;   /* "nota de crédito", "nota de crédito electrónica" (débito NO) */
+  if(/^(nc|nce|n\.\s*c\.?)$/.test(s))return true;
+  if(/^\d+$/.test(s))return parseInt(s,10)===5;      /* código Marangatú: 5 = nota de crédito */
+  const cod=s.match(/^0*(\d+)\s*[-–:]\s*\D/);         /* "5 - Nota de crédito" */
+  return !!(cod&&parseInt(cod[1],10)===5);            /* "Factura a crédito" ya no cuenta como nota de crédito */
 }
 function importarFilas(){
   const faltan=CAMPOS.filter(c=>c.req&&(impMapa[c.k]==null||impMapa[c.k]<0)).map(c=>c.lbl);
   if(faltan.length){toast('Falta indicar la columna de: '+faltan.join(', '));return;}
   const g=(o,k)=>{const i=impMapa[k];return (i==null||i<0)?'':o.celdas[i];};
+  if(impCliente&&impCliente!==curCli){toast('Esta planilla se abrió para otro contribuyente. Volvé a elegir el archivo.');vista='cliente';render();return;}
   const secDefault=S.secciones[0]?S.secciones[0].id:null;
   let n=0,dup=0;
+  const sinFecha=[];   /* filas con fecha ilegible o imposible: no se importan y se avisan */
+  /* sin columnas de imputación no se inventa "no imputa": se usa la imputación del período */
+  const conImputa=['impIva','impIre','impIrp','noImp'].some(k=>impMapa[k]!=null&&impMapa[k]>=0);
   const fechasPlanilla=[];   /* fechas de las filas de esta planilla, para quedar en su mes */
   const existentes=new Set();
   S.comprobantes.filter(c=>c.clienteId===curCli).forEach(c=>clavesComp(c).forEach(k=>existentes.add(k)));
@@ -944,7 +976,7 @@ function importarFilas(){
     if(dvCol!==''&&ruc&&!/[-\s]\d$/.test(ruc))ruc=ruc+'-'+digits(dvCol);
     const nombre=String(g(o,'nombre')||'').trim();
     const timb=String(g(o,'timb')||'').trim();
-    if(nombre)dirRemember(ruc,nombre,{fuente:'import',timbrado:digits(timb)||undefined});
+    if(nombre)dirRemember(ruc,nombre,{fuente:'import',timbrado:digits(timb)||undefined,sinGuardar:true});
     const comp={
       id:uid(),clienteId:curCli,_fila:o._fila,origen:'planilla',
       clase:(impClase==='ventas'?'venta':'compra'),tipo:'factura',cond:'contado',cuotas:[],
@@ -952,12 +984,12 @@ function importarFilas(){
       timbrado:String(g(o,'timb')||'').trim(),nfac:String(g(o,'nfac')||'').trim(),
       cdc:String(g(o,'cdc')||'').replace(/\s/g,''),
       g10:normMonto(g(o,'g10')),g5:normMonto(g(o,'g5')),ex:normMonto(g(o,'ex')),
-      totalCol:(impMapa.total!=null&&impMapa.total>=0)?normMonto(g(o,'total')):null,
+      totalCol:(impMapa.total!=null&&impMapa.total>=0&&String(g(o,'total')==null?'':g(o,'total')).trim()!=='')?normMonto(g(o,'total')):null,
       /* imputación por comprobante, tal cual la trae Marangatú (SI/NO por impuesto) */
-      imputa:{
+      imputa:conImputa?{
         iva:esSI(g(o,'impIva')),ire:esSI(g(o,'impIre')),irp:esSI(g(o,'impIrp')),
         no:esSI(g(o,'noImp'))
-      },
+      }:undefined,
       seccionId:secDefault
     };
     /* Nota de crédito: si la columna Tipo de comprobante la marca, se guarda en negativo (resta en el libro) */
@@ -966,6 +998,7 @@ function importarFilas(){
       comp.g10=-Math.abs(comp.g10);comp.g5=-Math.abs(comp.g5);comp.ex=-Math.abs(comp.ex);
       if(comp.totalCol!=null)comp.totalCol=-Math.abs(comp.totalCol);
     }
+    if(!comp.fecha){sinFecha.push(o._fila);return;}
     fechasPlanilla.push(comp.fecha);
     const claves=clavesComp(comp);
     if(claves.some(k=>existentes.has(k))){dup++;return;}   /* ya existe: no duplicar */
@@ -977,6 +1010,7 @@ function importarFilas(){
   ymSel=mesMasFrecuente(fechasPlanilla,ymSel);
   perSet(curCli,ymSel,{estado:'cargado'});
   toast(n+' comprobantes importados'+(dup?' · '+dup+' duplicado'+(dup>1?'s':'')+' salteado'+(dup>1?'s':''):'')+' · revisando…');
+  if(sinFecha.length)setTimeout(()=>alert(sinFecha.length+' fila'+(sinFecha.length>1?'s':'')+' de la planilla no se importaron porque la fecha no se pudo leer o no existe: fila'+(sinFecha.length>1?'s ':' ')+sinFecha.slice(0,15).join(', ')+(sinFecha.length>15?'…':'')+'. Revisalas en el archivo y cargalas a mano o volvé a importar.'),200);
   /* VALIDACIÓN AUTOMÁTICA: apenas se importa, mostrar el semáforo con los errores */
   correrValidacion();
 }
