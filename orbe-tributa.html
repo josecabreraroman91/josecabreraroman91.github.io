@@ -291,20 +291,82 @@ const SB_URL="https://udmulzlkseeecugangbs.supabase.co";
 const SB_KEY="sb_publishable_LlKL-0Gp2IQVmoslwDOYmQ_LVL1mq4K";
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 let ACCOUNT_ID=null,USER_EMAIL='',_saveTimer=null;
+/* NUBE_LISTA: solo se guarda después de leer bien los datos del estudio (si la lectura falla, nunca
+   se sube una cartera vacía encima de la real). VERSION_NUBE: updated_at de la versión leída o
+   guardada; si otra pestaña o dispositivo guardó después, no se pisa y se avisa. */
+let NUBE_LISTA=false,VERSION_NUBE=null,_guardando=false,_pendiente=false,_bloqueado=false,_sinAviso=false;
 function save(){
   try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}   /* respaldo local de emergencia */
-  if(!ACCOUNT_ID)return;
+  if(!ACCOUNT_ID||!NUBE_LISTA||_bloqueado)return;
+  _pendiente=true;
   if(_saveTimer)clearTimeout(_saveTimer);
   _saveTimer=setTimeout(pushCloud,700);
 }
+/* devuelve true si guardó, false si no pudo y null si ya había un guardado en curso */
 async function pushCloud(){
-  if(!ACCOUNT_ID)return;
+  if(_saveTimer){clearTimeout(_saveTimer);_saveTimer=null;}
+  if(!ACCOUNT_ID||!NUBE_LISTA||_bloqueado)return false;
+  if(_guardando)return null;   /* el guardado en curso vuelve a guardar al terminar */
+  _guardando=true;_pendiente=false;
+  const ahora=new Date().toISOString();
   try{
-    const {error}=await sb.from('contable_datos').upsert({account_id:ACCOUNT_ID,data:S,updated_at:new Date().toISOString()},{onConflict:'account_id'});
-    if(error)console.error('guardar nube:',error.message);
-  }catch(e){console.error('guardar nube:',e);}
+    let r;
+    if(VERSION_NUBE){
+      r=await sb.from('contable_datos').update({data:S,updated_at:ahora}).eq('account_id',ACCOUNT_ID).eq('updated_at',VERSION_NUBE).select('updated_at');
+      if(!r.error&&(!r.data||r.data.length!==1)){conflictoNube();return false;}
+    }else{
+      r=await sb.from('contable_datos').upsert({account_id:ACCOUNT_ID,data:S,updated_at:ahora},{onConflict:'account_id'}).select('updated_at');
+    }
+    if(r.error)throw r.error;
+    if(r.data&&r.data[0]&&r.data[0].updated_at)VERSION_NUBE=r.data[0].updated_at;
+    avisoNube('');
+    return true;
+  }catch(e){
+    console.error('guardar nube:',(e&&e.message)||e);
+    _pendiente=true;
+    avisoNube('No se pudo guardar en la nube. Revisá tu conexión: se vuelve a intentar solo.');
+    if(!_saveTimer)_saveTimer=setTimeout(pushCloud,5000);
+    return false;
+  }finally{
+    _guardando=false;
+    if(_pendiente&&!_saveTimer&&!_bloqueado)_saveTimer=setTimeout(pushCloud,300);
+  }
 }
-async function salir(){ try{await sb.auth.signOut();}catch(e){} location.href='app.html'; }
+/* franja fija arriba con el estado de la nube ('' la saca) */
+function avisoNube(txt,html){
+  let el=document.getElementById('avisoNube');
+  if(!txt){if(el)el.remove();return;}
+  if(!el){el=document.createElement('div');el.id='avisoNube';
+    el.style.cssText='position:sticky;top:0;z-index:60;padding:10px 16px;background:var(--bad-bg,#FDECEA);color:var(--bad,#B3261E);font:600 14px/1.4 sans-serif;text-align:center;border-bottom:1px solid #F2C4BF';
+    document.body.insertBefore(el,document.body.firstChild);}
+  el.innerHTML=esc(txt)+(html||'');
+}
+/* otra pestaña o dispositivo guardó después de que se abrió esta: no se pisa nada */
+function conflictoNube(){
+  _bloqueado=true;
+  if(_saveTimer){clearTimeout(_saveTimer);_saveTimer=null;}
+  avisoNube('Tus datos se modificaron desde otra pestaña o dispositivo. Para no pisar esos cambios, lo último de esta pestaña no se guardó.',
+    ' <button onclick="bajarRespaldo()" style="margin-left:8px;padding:5px 10px;border-radius:7px;border:1px solid currentColor;background:#fff;color:inherit;font:inherit;cursor:pointer">Bajar lo de esta pestaña</button>'+
+    ' <button onclick="_sinAviso=true;location.reload()" style="margin-left:6px;padding:5px 10px;border-radius:7px;border:0;background:var(--bad,#B3261E);color:#fff;font:inherit;cursor:pointer">Recargar</button>');
+}
+/* si falla la lectura al abrir: no se muestra una cartera vacía ni se guarda nada */
+function errorLectura(){
+  document.getElementById('app').innerHTML='<div style="padding:40px 20px;text-align:center;color:#C0392B;max-width:520px;margin:0 auto">No pudimos leer tus datos de la nube. Revisá tu internet y volvé a intentar: tus datos siguen guardados y no se tocó nada.<br><br><button onclick="_sinAviso=true;location.reload()" style="background:#0FA79A;color:#fff;border:none;padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit">Reintentar</button></div>';
+}
+window.addEventListener('beforeunload',e=>{
+  if(!_sinAviso&&NUBE_LISTA&&!_bloqueado&&(_saveTimer||_pendiente||_guardando)){e.preventDefault();e.returnValue='';}
+});
+async function salir(){
+  /* antes de salir, terminar de guardar lo pendiente; si no se puede, preguntar */
+  if(NUBE_LISTA&&!_bloqueado&&(_saveTimer||_pendiente||_guardando)){
+    let ok=await pushCloud();
+    for(let i=0;ok===null&&i<40;i++){await new Promise(r=>setTimeout(r,250));ok=await pushCloud();}
+    if(!ok&&!confirm('No se pudieron guardar los últimos cambios en la nube. Si salís ahora se pierden. ¿Salir igual?'))return;
+  }
+  _sinAviso=true;
+  try{await sb.auth.signOut();}catch(e){}
+  location.href='app.html';
+}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
 /* ============================ estado UI ============================ */
@@ -1527,14 +1589,20 @@ function guardarComp(){
     g10,g5,ex,totalCol,noImputar,
     seccionId:(formClase==='compra'&&$('cm_sec'))?resolverSeccion($('cm_sec').value):null
   };
+  if(editComp){
+    const cob=pagado(editComp);
+    const totNuevo=datos.totalCol!=null?datos.totalCol:(datos.g10+datos.g5+datos.ex);
+    if(cob>0&&totNuevo<cob){toast('Este comprobante ya tiene Gs. '+fmtNum(cob)+' cobrados: el total no puede quedar por debajo de eso.');return;}
+  }
   /* agenda: guarda nombre y timbrado del proveedor para autollenar la próxima */
   if(datos.nombre)dirRemember(ruc,datos.nombre,{fuente:'manual',timbrado:digits(datos.timbrado)||undefined});
   if(editComp){
     const c=S.comprobantes.find(x=>x.id===editComp);
-    if(c)Object.assign(c,datos);
+    if(c){marcarModificado(c.clienteId,(c.fecha||'').slice(0,7));Object.assign(c,datos);marcarModificado(c.clienteId,(c.fecha||'').slice(0,7));}
     save();editComp=null;toast('Cambios guardados');
   }else{
     S.comprobantes.push(Object.assign({id:uid(),clienteId:curCli,totalCol:null,origen:'manual'},datos));
+    marcarModificado(curCli,fecha.slice(0,7));
     save();perSet(curCli,ymSel,{estado:'cargado'});
     toast((formTipo==='nc'?'Nota de crédito':'Comprobante')+' guardado');
   }
@@ -1542,13 +1610,29 @@ function guardarComp(){
   if(volverSemaforo){correrValidacion();}   /* re-evalúa: el corregido sale de la lista de errores */
   else{vista='cliente';cliTab='mov';render();}
 }
+/* un período al que se le cambian comprobantes deja de figurar como "REG generado" (el número de envío se conserva) */
+function marcarModificado(cid,ym){
+  if(!cid||!ym)return;
+  const p=perGet(cid,ym);
+  if(p.exportado||p.estado==='exportado')perSet(cid,ym,{exportado:false,estado:'cargado'});
+}
 function borrarComp(id){
-  if(!confirm('¿Borrar este comprobante?'))return;
-  S.comprobantes=S.comprobantes.filter(c=>c.id!==id);S.cobros=S.cobros.filter(x=>x.compId!==id);save();
-  /* desde el formulario: volver a donde se abrió; desde Validar: re-evaluar para que salga de la lista */
-  if(vista==='carga'){const volverSemaforo=(editReturn==='validar');editComp=null;editReturn=null;
-    if(volverSemaforo){correrValidacion();return;}vista='cliente';cliTab='mov';render();return;}
-  if(vista==='validar'){correrValidacion();return;}
+  const comp=S.comprobantes.find(c=>c.id===id);
+  const nRec=cobrosDe(id).length;
+  if(!confirm(nRec?'Este comprobante tiene '+nRec+' recibo'+(nRec>1?'s':'')+' de cobro que también se van a borrar. ¿Borrar el comprobante y sus recibos?':'¿Borrar este comprobante?'))return;
+  S.comprobantes=S.comprobantes.filter(c=>c.id!==id);S.cobros=S.cobros.filter(x=>x.compId!==id);
+  if(comp){
+    const ym=(comp.fecha||'').slice(0,7);
+    if(ym&&!compsDe(comp.clienteId,ym).length)perSet(comp.clienteId,ym,{estado:'pendiente',exportado:false});
+    else marcarModificado(comp.clienteId,ym);
+  }
+  save();valRes=null;
+  /* desde el formulario: volver a donde se abrió; desde Validar: re-evaluar para que salga de la lista.
+     Si el mes quedó sin comprobantes, a Movimientos (no a un "listo para el REG" vacío). */
+  const veniaDeValidar=(vista==='validar')||(vista==='carga'&&editReturn==='validar');
+  if(vista==='carga'){editComp=null;editReturn=null;}
+  if(veniaDeValidar&&compsDe(curCli,ymSel).length){correrValidacion();return;}
+  if(vista==='carga'||vista==='validar'){vista='cliente';cliTab='mov';}
   render();
 }
 /* Borra TODA la planilla del mes seleccionado de este contribuyente (importados
@@ -1556,12 +1640,13 @@ function borrarComp(id){
 function borrarMesPlanilla(){
   const ids=compsDe(curCli,ymSel).map(c=>c.id);
   if(!ids.length){toast('No hay comprobantes en '+ymLargo(ymSel));return;}
-  if(!confirm('Esto borra los '+ids.length+' comprobantes de '+ymLargo(ymSel)+' de este contribuyente (importados y cargados a mano). Los otros meses NO se tocan. ¿Seguro?'))return;
+  const nRec=S.cobros.filter(x=>ids.includes(x.compId)).length;
+  if(!confirm('Esto borra los '+ids.length+' comprobantes de '+ymLargo(ymSel)+' de este contribuyente (importados y cargados a mano)'+(nRec?' y sus '+nRec+' recibo'+(nRec>1?'s':'')+' de cobro':'')+'. Los otros meses NO se tocan. ¿Seguro?'))return;
   const set=new Set(ids);
   S.comprobantes=S.comprobantes.filter(c=>!set.has(c.id));
   S.cobros=S.cobros.filter(x=>!set.has(x.compId));
   perSet(curCli,ymSel,{estado:'pendiente',exportado:false});
-  save();render();
+  valRes=null;save();render();
   toast('Borrada la planilla de '+ymLargo(ymSel));
 }
 function borrarCliente(){const c=cliObj(curCli);if(!c)return;if(!confirm('Esto borra a '+c.nombre+' y TODOS sus comprobantes y cobros. ¿Seguro?'))return;
@@ -1679,7 +1764,7 @@ function exportar(clase){
   const chequeo=evaluar(delLote,ymSel);
   if(chequeo.nBad){
     toast(chequeo.nBad+' comprobante'+(chequeo.nBad>1?'s':'')+' con errores que Marangatú rechaza. Corregilos primero.');
-    vista='validar';render();return;
+    correrValidacion();return;
   }
   const R=generarREG(c,ymSel,clase,expOpts);
   if(!R.lotes.length){
@@ -1789,9 +1874,13 @@ function subirRespaldo(files){
   if(!files||!files[0])return;
   const r=new FileReader();
   r.onload=e=>{try{const d=JSON.parse(e.target.result);
-    if(!d||!Array.isArray(d.clientes))throw 0;
-    if(!confirm('Esto reemplaza los datos actuales por los del respaldo ('+d.clientes.length+' clientes). ¿Continuar?'))return;
-    S=d;S.cobros=S.cobros||[];S.secciones=(S.secciones&&S.secciones.length)?S.secciones:seedSecciones();S.directorio=S.directorio||{};
+    const lista=x=>x==null||Array.isArray(x);
+    if(!d||typeof d!=='object'||!Array.isArray(d.clientes)||!lista(d.comprobantes)||!lista(d.cobros)||!lista(d.secciones)||(d.directorio!=null&&typeof d.directorio!=='object'))throw 0;
+    const ids=d.clientes.map(c=>c&&c.id);
+    if(ids.some(x=>!x)||new Set(ids).size!==ids.length)throw 0;
+    const nComp=(d.comprobantes||[]).length;
+    if(!confirm('Esto reemplaza TODOS los datos actuales ('+S.clientes.length+' clientes, '+S.comprobantes.length+' comprobantes) por los del respaldo ('+d.clientes.length+' clientes, '+nComp+' comprobantes). ¿Continuar?'))return;
+    S=normalizar(Object.assign({comprobantes:[]},d));
     save();toast('Respaldo restaurado');render();
   }catch(err){toast('Ese archivo no parece un respaldo de orbe tributa');}};
   r.readAsText(files[0]);
@@ -1992,9 +2081,16 @@ async function boot(){
 
   // 3) Traer los datos del estudio desde la nube
   try{
-    const {data:row}=await sb.from('contable_datos').select('data').eq('account_id',ACCOUNT_ID).maybeSingle();
-    S = (row&&row.data&&row.data.clientes) ? normalizar(row.data) : estadoInicial();
-  }catch(e){ S=estadoInicial(); }
+    const {data:row,error}=await sb.from('contable_datos').select('data,updated_at').eq('account_id',ACCOUNT_ID).maybeSingle();
+    if(error)throw error;
+    const d=row&&row.data;
+    /* estudio nuevo (sin fila o con datos vacíos): arranca de cero; datos con otra forma: no se tocan */
+    if(!d||(typeof d==='object'&&!Array.isArray(d)&&Object.keys(d).length===0))S=estadoInicial();
+    else if(Array.isArray(d.clientes))S=normalizar(d);
+    else throw new Error('Los datos guardados no tienen el formato esperado');
+    VERSION_NUBE=(row&&row.updated_at)||null;
+    NUBE_LISTA=true;
+  }catch(e){ console.error('leer nube:',e); errorLectura(); return; }
 
   // 4) Mostrar la app
   render();
