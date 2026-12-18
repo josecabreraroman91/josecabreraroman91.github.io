@@ -213,6 +213,8 @@
   .ltbl th{background:var(--chip);font-weight:700;color:var(--chip-tx);text-align:center;font-size:9.5px;line-height:1.2}
   .ltbl td.l{text-align:left}
   .ltbl tr.tot td{font-weight:800;background:#F4F7F9;border-top:2px solid var(--ink)}
+  .ltbl tr.lsub td{text-align:left;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;background:#EEF3F6;color:var(--ink)}
+  .ltbl tr.neto td{font-weight:800;background:#E3ECF1;border-top:2px solid var(--ink)}
   .lbtitle{text-align:center;font-weight:800;font-size:13px;letter-spacing:.03em;margin:6px 0 2px}
   .lbsub{text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px}
   @media print{
@@ -470,6 +472,12 @@ function chipVenc(c){
 function perKey(cid,ym){return cid+'|'+ym;}
 function perGet(cid,ym){return S.periodos[perKey(cid,ym)]||{estado:'pendiente',exportado:false};}
 function perSet(cid,ym,patch){S.periodos[perKey(cid,ym)]=Object.assign({},perGet(cid,ym),patch);save();}
+/* mes (AAAA-MM) más frecuente entre las fechas dadas; si no hay ninguna, el que se pasa por defecto */
+function mesMasFrecuente(fechas,porDefecto){
+  const cnt={};fechas.forEach(f=>{const m=String(f||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(m))cnt[m]=(cnt[m]||0)+1;});
+  let mes=porDefecto,mx=0;for(const m in cnt){if(cnt[m]>mx){mx=cnt[m];mes=m;}}
+  return mes;
+}
 function compsDe(cid,ym){return S.comprobantes.filter(c=>c.clienteId===cid&&(c.fecha||'').slice(0,7)===ym);}
 function estadoCliente(cli,ym){
   const per=perGet(cli.id,ym);
@@ -804,6 +812,7 @@ function leerXMLs(files){
   if(!cliente){toast('Abrí primero el cliente al que van los comprobantes');return;}
   const rucCli=rucBase(cliente.ruc);
   let pendientes=files.length,ok=0,fallos=0;
+  const fechasCarga=[];   /* fechas de los XML de esta carga, para quedar en su mes */
   const secDefault=S.secciones[0]?S.secciones[0].id:null;
   Array.from(files).forEach(file=>{
     const r=new FileReader();
@@ -816,6 +825,7 @@ function leerXMLs(files){
         const contra=esVenta?d.receptor:d.emisor;
         const ruc=contra.ruc?(contra.ruc+(contra.dv!==''?'-'+contra.dv:'')):'';
         if(contra.nombre)dirRemember(ruc,contra.nombre,{fuente:'import',timbrado:digits(d.timbrado)||undefined,dv:contra.dv!==''?parseInt(contra.dv,10):undefined});
+        fechasCarga.push(d.fecha);
         S.comprobantes.push({
           id:uid(),clienteId:curCli,origen:'planilla',
           clase:esVenta?'venta':'compra',tipo:d.tipo,cond:d.cond,cuotas:[],
@@ -829,10 +839,8 @@ function leerXMLs(files){
       if(--pendientes===0){
         save();
         if(ok){
-          /* ajustar período al de lo importado y validar automático */
-          const cnt={};S.comprobantes.filter(c=>c.clienteId===curCli).forEach(c=>{const m=(c.fecha||'').slice(0,7);if(m)cnt[m]=(cnt[m]||0)+1;});
-          let mm=ymSel,mx=0;for(const m in cnt){if(cnt[m]>mx){mx=cnt[m];mm=m;}}
-          ymSel=mm;perSet(curCli,ymSel,{estado:'cargado'});
+          /* quedar en el mes de los XML que se acaban de cargar y validar automático */
+          ymSel=mesMasFrecuente(fechasCarga,ymSel);perSet(curCli,ymSel,{estado:'cargado'});
           toast(ok+' XML cargados completos'+(fallos?(' · '+fallos+' no se pudieron leer'):''));
           correrValidacion();
         }else toast('No pude leer ningún XML. ¿Son facturas electrónicas de SIFEN?');
@@ -865,6 +873,7 @@ function importarFilas(){
   const g=(o,k)=>{const i=impMapa[k];return (i==null||i<0)?'':o.celdas[i];};
   const secDefault=S.secciones[0]?S.secciones[0].id:null;
   let n=0,dup=0;
+  const fechasPlanilla=[];   /* fechas de las filas de esta planilla, para quedar en su mes */
   const existentes=new Set();
   S.comprobantes.filter(c=>c.clienteId===curCli).forEach(c=>clavesComp(c).forEach(k=>existentes.add(k)));
   impFilas.forEach(o=>{
@@ -895,17 +904,15 @@ function importarFilas(){
       comp.g10=-Math.abs(comp.g10);comp.g5=-Math.abs(comp.g5);comp.ex=-Math.abs(comp.ex);
       if(comp.totalCol!=null)comp.totalCol=-Math.abs(comp.totalCol);
     }
+    fechasPlanilla.push(comp.fecha);
     const claves=clavesComp(comp);
     if(claves.some(k=>existentes.has(k))){dup++;return;}   /* ya existe: no duplicar */
     claves.forEach(k=>existentes.add(k));
     S.comprobantes.push(comp);n++;
   });
   save();
-  /* ajustar el período al mes más frecuente de lo importado, para validar lo correcto */
-  const cnt={};
-  S.comprobantes.filter(c=>c.clienteId===curCli&&c.origen==='planilla').forEach(c=>{const m=(c.fecha||'').slice(0,7);if(m)cnt[m]=(cnt[m]||0)+1;});
-  let mejorMes=ymSel,mx=0;for(const m in cnt){if(cnt[m]>mx){mx=cnt[m];mejorMes=m;}}
-  ymSel=mejorMes;
+  /* quedar en el mes de la planilla que se acaba de importar (no en el mes con más comprobantes del historial) */
+  ymSel=mesMasFrecuente(fechasPlanilla,ymSel);
   perSet(curCli,ymSel,{estado:'cargado'});
   toast(n+' comprobantes importados'+(dup?' · '+dup+' duplicado'+(dup>1?'s':'')+' salteado'+(dup>1?'s':''):'')+' · revisando…');
   /* VALIDACIÓN AUTOMÁTICA: apenas se importa, mostrar el semáforo con los errores */
@@ -1287,18 +1294,28 @@ function subLibros(c,comps){
       (esCompra?'<td>'+fmtNum(cred.i10+cred.i5)+'</td>':'')+
       '<td>'+fmtNum(tot)+'</td></tr>';
   };
-  const totales=(arr,esCompra)=>{
+  const totales=(arr,esCompra,rotulo,clase)=>{
     const t={g10:0,i10:0,g5:0,i5:0,ex:0,cred:0,tot:0};
     arr.forEach(x=>{const i10=Math.round((x.g10||0)/11),i5=Math.round((x.g5||0)/21);t.g10+=(x.g10||0)-i10;t.i10+=i10;t.g5+=(x.g5||0)-i5;t.i5+=i5;t.ex+=x.ex||0;
       if(esCompra){const ic=ivaCredito(x);t.cred+=ic.i10+ic.i5;}
       t.tot+=x.totalCol!=null?x.totalCol:((x.g10||0)+(x.g5||0)+(x.ex||0));});
-    return '<tr class="tot"><td class="l" colspan="5">TOTALES</td><td>'+fmtNum(t.g10)+'</td><td>'+fmtNum(t.i10)+'</td><td>'+fmtNum(t.g5)+'</td><td>'+fmtNum(t.i5)+'</td><td>'+fmtNum(t.ex)+'</td>'+(esCompra?'<td>'+fmtNum(t.cred)+'</td>':'')+'<td>'+fmtNum(t.tot)+'</td></tr>';
+    return '<tr class="'+(clase||'tot')+'"><td class="l" colspan="5">'+(rotulo||'TOTALES')+'</td><td>'+fmtNum(t.g10)+'</td><td>'+fmtNum(t.i10)+'</td><td>'+fmtNum(t.g5)+'</td><td>'+fmtNum(t.i5)+'</td><td>'+fmtNum(t.ex)+'</td>'+(esCompra?'<td>'+fmtNum(t.cred)+'</td>':'')+'<td>'+fmtNum(t.tot)+'</td></tr>';
   };
   const head=esCompra=>'<tr><th>Fecha</th><th>RUC</th><th>Razón social</th><th>Comprobante</th><th>Timbrado</th><th>Base grav. 10%</th><th>IVA 10%</th><th>Base grav. 5%</th><th>IVA 5%</th><th>Exentas</th>'+(esCompra?'<th>IVA crédito</th>':'')+'<th>Total</th></tr>';
+  /* compras con notas de crédito: facturas con su total, notas de crédito con el suyo y el neto del período */
+  const cuerpo=(arr,esCompra)=>{
+    const cols=esCompra?12:11,vacio=t=>'<tr><td colspan="'+cols+'" style="text-align:center;color:var(--muted);padding:14px">'+t+'</td></tr>';
+    if(!arr.length)return vacio('Sin movimientos');
+    const ncs=esCompra?arr.filter(x=>x.tipo==='nc'):[];
+    if(!ncs.length)return arr.map(x=>fila(x,esCompra)).join('')+totales(arr,esCompra);
+    const facs=arr.filter(x=>x.tipo!=='nc'),sub=t=>'<tr class="lsub"><td colspan="'+cols+'">'+t+'</td></tr>';
+    return sub('Facturas')+(facs.length?facs.map(x=>fila(x,esCompra)).join('')+totales(facs,esCompra,'TOTAL FACTURAS'):vacio('Sin facturas'))+
+      sub('Notas de crédito')+ncs.map(x=>fila(x,esCompra)).join('')+totales(ncs,esCompra,'TOTAL NOTAS DE CRÉDITO')+
+      totales(arr,esCompra,'NETO DEL PERÍODO','neto');
+  };
   const libro=(arr,titulo,esCompra)=>'<div class="card pad" style="margin-bottom:12px">'+
     '<div class="lbtitle">'+titulo+'</div><div class="lbsub">'+esc(c.nombre)+' · RUC '+esc(c.ruc)+' · '+ymLargo(ymSel)+'</div>'+
-    '<div class="scrollx"><table class="ltbl">'+head(esCompra)+
-    (arr.length?arr.map(x=>fila(x,esCompra)).join('')+totales(arr,esCompra):'<tr><td colspan="'+(esCompra?12:11)+'" style="text-align:center;color:var(--muted);padding:14px">Sin movimientos</td></tr>')+
+    '<div class="scrollx"><table class="ltbl">'+head(esCompra)+cuerpo(arr,esCompra)+
     '</table></div></div>';
   return '<div class="noprint btn-row" style="margin-top:0"><button class="btn btn-ink" onclick="window.print()"> Imprimir libros</button>'+
     '<button class="btn btn-brand" onclick="abrirExportar()"> Generar REG (Marangatú)</button></div>'+navMes+
@@ -1373,7 +1390,8 @@ function vCarga(){
        '</div><div id="ni_box"></div></div>';
   }
   h+='<div id="cuotasBox"></div>';
-  h+='<button class="btn btn-brand" onclick="guardarComp()">'+(ec?'Guardar cambios':'Guardar comprobante')+'</button></div>';
+  h+='<button class="btn btn-brand" onclick="guardarComp()">'+(ec?'Guardar cambios':'Guardar comprobante')+'</button>'+
+     (ec?'<button class="btn btn-danger" style="margin-top:10px" onclick="borrarComp(\''+ec.id+'\')">Eliminar este comprobante</button>':'')+'</div>';
   return h;
 }
 function calcDesglose(){
@@ -1524,7 +1542,15 @@ function guardarComp(){
   if(volverSemaforo){correrValidacion();}   /* re-evalúa: el corregido sale de la lista de errores */
   else{vista='cliente';cliTab='mov';render();}
 }
-function borrarComp(id){if(!confirm('¿Borrar este comprobante?'))return;S.comprobantes=S.comprobantes.filter(c=>c.id!==id);S.cobros=S.cobros.filter(x=>x.compId!==id);save();render();}
+function borrarComp(id){
+  if(!confirm('¿Borrar este comprobante?'))return;
+  S.comprobantes=S.comprobantes.filter(c=>c.id!==id);S.cobros=S.cobros.filter(x=>x.compId!==id);save();
+  /* desde el formulario: volver a donde se abrió; desde Validar: re-evaluar para que salga de la lista */
+  if(vista==='carga'){const volverSemaforo=(editReturn==='validar');editComp=null;editReturn=null;
+    if(volverSemaforo){correrValidacion();return;}vista='cliente';cliTab='mov';render();return;}
+  if(vista==='validar'){correrValidacion();return;}
+  render();
+}
 /* Borra TODA la planilla del mes seleccionado de este contribuyente (importados
    de Marangatú y cargados a mano). Solo ese mes: los otros meses no se tocan. */
 function borrarMesPlanilla(){
@@ -1596,7 +1622,8 @@ function vValidar(){
       '<div class="who">'+(f.tipo==='nc'?'<span class="clsp cl-n">NC</span> ':'')+esc(f.nombre||rucBase(f.ruc)||'—')+'</div>'+
       '<div class="meta">'+fmtDate(f.fecha)+' · RUC '+esc(f.ruc||'—')+' · '+esc(f.nfac||'sin nº')+'</div>'+
       (r.flags.length?'<div class="flags">'+r.flags.map(x=>'<div class="flag '+x.sev+'"><span class="fp2">'+esc(x.tag)+'</span><span class="fx">'+x.msg+'</span></div>').join('')+'</div>':'')+
-      (f.id?'<div style="margin-top:8px"><button class="linkbtn" onclick="event.stopPropagation();abrirCarga(\''+f.id+'\')"> corregir este comprobante</button></div>':'')+'</div>';
+      (f.id?'<div style="margin-top:8px"><button class="linkbtn" onclick="event.stopPropagation();abrirCarga(\''+f.id+'\')"> corregir este comprobante</button>'+
+        ' &nbsp;<button class="linkbtn del" onclick="event.stopPropagation();borrarComp(\''+f.id+'\')">borrar</button></div>':'')+'</div>';
   };
   const bads=R.items.filter(r=>r.sev==='bad'),warns=R.items.filter(r=>r.sev==='warn'),oks=R.items.filter(r=>r.sev==='ok');
   if(bads.length){h+='<div class="sectit bad">Van a ser rechazados <span class="cnt">'+bads.length+'</span></div>'+bads.map(issue).join('');}
