@@ -387,8 +387,9 @@ let verTimbrados=false;   /* panel de timbrados del contribuyente abierto/cerrad
 let editReturn=null; /* 'validar' | 'cliente' — a dónde volver tras guardar la edición */
 let provBuscar='';   /* filtro del apartado de proveedores */
 
-function hoyISO(){return new Date().toISOString().slice(0,10);}
-function ymAnterior(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d.toISOString().slice(0,7);}
+/* "hoy" en hora de Paraguay: con UTC, después de las 21 h ya figuraba el día siguiente */
+function hoyISO(){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Asuncion'}).format(new Date());}catch(e){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}}
+function ymAnterior(){const p=hoyISO().split('-');let y=+p[0],m=+p[1]-1;if(m<1){m=12;y--;}return y+'-'+String(m).padStart(2,'0');}
 
 /* ============================ utilidades ============================ */
 function $(id){return document.getElementById(id);}
@@ -459,7 +460,9 @@ function traerRUC(btn){
   const local=S.directorio[k];
   if(local&&local.nombre){if(!$('cm_nom').value.trim())$('cm_nom').value=local.nombre;pintarEstadoRUC(local);}
   let ot='';if(btn){ot=btn.textContent;btn.disabled=true;btn.textContent='Consultando…';}
+  const pedido=traerRUC._n=(traerRUC._n||0)+1;
   fetchRUC(k).then(j=>{
+    if(pedido!==traerRUC._n||!$('cm_ruc')||rucBase($('cm_ruc').value)!==k)return;   /* ya se consultó o escribió otro RUC */
     const d=j&&j.data;
     if(d&&d.razonSocial){
       $('cm_nom').value=d.razonSocial;
@@ -1180,6 +1183,8 @@ function guardarCliente(){
   const base=rucBase(ruc),dv=rucDV(ruc);
   if(dv==null){toast('Cargá el RUC con su dígito verificador (ej: 80012345-6)');return;}
   if(calcDV(base)!==dv){toast('Ese DV no corresponde: para '+base+' es '+calcDV(base));return;}
+  const ya=S.clientes.find(c=>rucBase(c.ruc)===base);
+  if(ya){toast('Ese RUC ya está cargado como '+ya.nombre+'. Abrí esa ficha.');return;}
   S.clientes.push({id:uid(),ruc:base+'-'+dv,nombre:nom,obligaciones});
   save();toast('Cliente agregado');vista='lista';render();
 }
@@ -1440,10 +1445,10 @@ function vCarga(){
   const val=(k,d)=>ec&&ec[k]!=null?ec[k]:(d!=null?d:'');
   let h='<div class="card pad">'+rucDatalist();
   if(ec)h+='<div class="autonote" style="background:var(--warn-bg);color:var(--warn)"> Estás editando un comprobante ya cargado. Corregí lo que Marangatú mandó mal y guardá.</div>';
-  h+='<div class="seg2"><button class="'+(formClase==='compra'?'on':'')+'" onclick="formClase=\'compra\';render()">Compra</button>'+
-     '<button class="'+(formClase==='venta'?'on':'')+'" onclick="formClase=\'venta\';render()">Venta</button></div>';
-  h+='<div class="seg2"><button class="'+(formTipo==='factura'?'on':'')+'" onclick="formTipo=\'factura\';render()">Factura</button>'+
-     '<button class="'+(formTipo==='nc'?'on nc':'')+'" onclick="formTipo=\'nc\';render()">Nota de crédito</button></div>';
+  h+='<div class="seg2"><button class="'+(formClase==='compra'?'on':'')+'" onclick="cambiarForm(\'clase\',\'compra\')">Compra</button>'+
+     '<button class="'+(formClase==='venta'?'on':'')+'" onclick="cambiarForm(\'clase\',\'venta\')">Venta</button></div>';
+  h+='<div class="seg2"><button class="'+(formTipo==='factura'?'on':'')+'" onclick="cambiarForm(\'tipo\',\'factura\')">Factura</button>'+
+     '<button class="'+(formTipo==='nc'?'on nc':'')+'" onclick="cambiarForm(\'tipo\',\'nc\')">Nota de crédito</button></div>';
   h+='<div class="row2"><div class="field"><label>Fecha</label><input type="date" id="cm_fecha" value="'+esc(val('fecha',ymSel+'-01'))+'" max="'+hoyISO()+'" onchange="sincTimbVenta()"></div>'+
      '<div class="field"><label>Condición</label><select id="cm_cond" onchange="condCambia(this.value)"><option value="contado"'+(val('cond')==='contado'?' selected':'')+'>Contado</option><option value="credito"'+(val('cond')==='credito'?' selected':'')+'>Crédito</option></select></div></div>';
   if(formClase==='venta')h+='<label class="chk" style="margin:8px 0 10px"><input type="checkbox" id="cm_sinnom"'+(val('sinNombre')===true?' checked':'')+' onchange="toggleSinNom(this.checked)"><span>Venta sin nombre (código <b>X</b> en el REG)</span></label>';
@@ -1491,6 +1496,16 @@ function vCarga(){
   h+='<button class="btn btn-brand" onclick="guardarComp()">'+(ec?'Guardar cambios':'Guardar comprobante')+'</button>'+
      (ec?'<button class="btn btn-danger" style="margin-top:10px" onclick="borrarComp(\''+ec.id+'\')">Eliminar este comprobante</button>':'')+'</div>';
   return h;
+}
+/* cambiar Compra/Venta o Factura/Nota de crédito sin perder lo escrito (en ventas el timbrado es el propio, así que al cambiar de clase ese campo no se copia) */
+function cambiarForm(campo,valor){
+  const ids=['cm_fecha','cm_cond','cm_ruc','cm_nom','cm_timb','cm_nfac','cm_cdc','cm_sec','cm_total','cm_g10','cm_g5','cm_ex'];
+  const antes={};ids.forEach(id=>{const el=$(id);if(el)antes[id]=el.value;});
+  if(campo==='clase'){if(formClase===valor)return;formClase=valor;delete antes.cm_timb;}else{if(formTipo===valor)return;formTipo=valor;}
+  render();
+  Object.keys(antes).forEach(id=>{const el=$(id);if(el&&antes[id]!=null&&antes[id]!=='')el.value=antes[id];});
+  if(campo==='clase'&&typeof sincTimbVenta==='function')sincTimbVenta();
+  if(typeof calcDesglose==='function')calcDesglose();
 }
 function calcDesglose(){
   const box=$('cm_desglose');if(!box)return;
@@ -1579,7 +1594,8 @@ function armarCuotas(){
   formCuotas=[];
   for(let i=0;i<n;i++){
     let vto='';
-    if(v1){const d=new Date(v1+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+i);vto=d.toISOString().slice(0,10);}
+    if(v1){const d=new Date(v1+'T00:00:00Z'),dia=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+i);
+      const ult=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(dia,ult));vto=d.toISOString().slice(0,10);}
     formCuotas.push({vto,monto:base+(i===0?resto:0)});
   }
   $('cq_list').innerHTML=formCuotas.map((q,i)=>'<div class="cuota"><span>Cuota '+(i+1)+(q.vto?' · vence '+fmtDate(q.vto):'')+'</span><b>'+gs(q.monto)+'</b></div>').join('');
@@ -1938,7 +1954,7 @@ function vProveedores(){
   S.comprobantes.forEach(c=>{const k=rucBase(c.ruc);if(k)usoPorRuc[k]=(usoPorRuc[k]||0)+1;});
   const q=norm(provBuscar);
   let lista=ks.map(k=>({k,e:S.directorio[k]}))
-    .filter(o=>!q||norm(o.e.nombre||'').includes(q)||o.k.includes(digits(provBuscar)))
+    .filter(o=>!q||norm(o.e.nombre||'').includes(q)||(!!digits(provBuscar)&&o.k.includes(digits(provBuscar))))
     .sort((a,b)=>(a.e.nombre||'').localeCompare(b.e.nombre||''));
   let h='<div class="topbar"><input class="search" placeholder="Buscar proveedor o RUC…" value="'+esc(provBuscar)+'" oninput="setProvBuscar(this.value)"></div>';
   h+='<div class="hint" style="margin:0 2px 10px">'+ks.length+' proveedor'+(ks.length!==1?'es':'')+' en la agenda. Se guardan solos con el nombre oficial que trae Marangatú o el padrón.</div>';
