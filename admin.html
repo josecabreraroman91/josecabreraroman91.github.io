@@ -158,7 +158,10 @@
     function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
     function fmtFecha(iso){ if(!iso)return '—'; const d=new Date(iso); return d.toLocaleDateString('es-PY',{day:'2-digit',month:'2-digit',year:'numeric'}); }
     function diasPara(iso){ if(!iso)return null; return Math.ceil((new Date(iso)-new Date())/86400000); }
-    function toInput(iso){ if(!iso)return ''; return new Date(iso).toISOString().slice(0,10); }
+    /* la fecha del vencimiento se muestra y se elige en hora de Paraguay */
+    function toInput(iso){ if(!iso)return ''; const d=new Date(iso); return isNaN(d)?'':new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Asuncion'}).format(d); }
+    /* si la fecha no se cambió se manda el instante guardado tal cual; una fecha nueva vale hasta el final de ese día en Paraguay */
+    function fechaAcceso(e,valor){ if(!valor)return null; if(e.expires_at&&valor===toInput(e.expires_at))return e.expires_at; return valor+'T23:59:59-03:00'; }
 
     // estado del cupo: 'ok' | 'cerca' | 'pasado'
     function cupoEstado(e){
@@ -243,19 +246,24 @@
     window.cambiarPlan=cambiarPlan;
 
     async function setStatus(id,nuevo){
-      const e=estudios.find(x=>x.account_id===id);const prev=e.status;e.status=nuevo;render();reopen(id);
+      const e=estudios.find(x=>x.account_id===id);const prev=e.status;
+      /* leer lo escrito ANTES de redibujar (si no, se manda la nota y la fecha viejas) */
       const exp=$('exp_'+id)?$('exp_'+id).value:null;
-      const nota=$('nota_'+id)?$('nota_'+id).value:null;
-      const {error}=await sb.rpc('admin_actualizar',{p_account:id,p_status:nuevo,p_expires:exp?new Date(exp).toISOString():e.expires_at,p_nota:nota});
+      const nota=$('nota_'+id)?$('nota_'+id).value:e.nota;
+      const iso=exp!=null?fechaAcceso(e,exp):e.expires_at;
+      e.status=nuevo;render();reopen(id);
+      if($('exp_'+id))$('exp_'+id).value=exp||'';
+      if($('nota_'+id))$('nota_'+id).value=nota||'';
+      const {error}=await sb.rpc('admin_actualizar',{p_account:id,p_status:nuevo,p_expires:iso,p_nota:nota});
       if(error){e.status=prev;render();reopen(id);toast('No se pudo actualizar.');}
-      else toast(nuevo==='active'?'Acceso habilitado ✓':'Acceso cortado');
+      else{e.expires_at=iso;e.nota=nota;render();reopen(id);toast(nuevo==='active'?'Acceso habilitado ✓':'Acceso cortado');}
     }
     window.setStatus=setStatus;
 
     async function guardar(id){
       const e=estudios.find(x=>x.account_id===id);
       const exp=$('exp_'+id).value; const nota=$('nota_'+id).value;
-      const iso=exp?new Date(exp).toISOString():null;
+      const iso=fechaAcceso(e,exp);
       const {error}=await sb.rpc('admin_actualizar',{p_account:id,p_status:e.status,p_expires:iso,p_nota:nota});
       if(error)toast('No se pudo guardar.');
       else{e.expires_at=iso;e.nota=nota;toast('Cambios guardados ✓');render();reopen(id);}

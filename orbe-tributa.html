@@ -2106,17 +2106,17 @@ async function boot(){
   let diasAviso=null;
   try{
     const {data:sub}=await sb.from('subscriptions').select('status,expires_at,created_at').eq('account_id',ACCOUNT_ID).maybeSingle();
-    if(sub && sub.status==='inactive'){
-      mostrarPrecios();
-      return;
-    }
-    /* prueba de 30 d\u00edas: solo cuentas en prueba; las de administrador nunca se cortan */
-    if(sub && sub.status==='trial'){
-      let esAdmin=false;
-      try{ const {data}=await sb.rpc('es_admin'); esAdmin=!!data; }catch(e){}
-      const ep=esAdmin?null:estadoPrueba(sub,Date.now());
-      if(ep && ep.vencida){ mostrarPrecios(); return; }
-      if(ep && ep.dias<=AVISO_PRUEBA_DIAS) diasAviso=ep.dias;
+    /* cuenta cortada o en prueba: las de administrador nunca se cortan; si no se puede saber el rol, no se bloquea */
+    if(sub && (sub.status==='inactive'||sub.status==='trial')){
+      let esAdmin=null;
+      try{ const r=await sb.rpc('es_admin'); if(!r.error) esAdmin=!!r.data; }catch(e){}
+      if(esAdmin===false){
+        if(sub.status==='inactive'){ mostrarPrecios(); return; }
+        /* prueba de 30 d\u00edas */
+        const ep=estadoPrueba(sub,Date.now());
+        if(ep && ep.vencida){ mostrarPrecios(); return; }
+        if(ep && ep.dias<=AVISO_PRUEBA_DIAS) diasAviso=ep.dias;
+      }
     }
   }catch(e){ /* si no se puede leer el estado, no bloqueamos el ingreso */ }
 
