@@ -238,11 +238,16 @@ const SEMILLA = [
    Para que se comparta entre la compu y el celular hay que cambiar SOLO estas
    tres funciones por Firebase. El resto del archivo no se toca.
    ========================================================================== */
+// Seguridad (21/12/2026): una foto solo vale si es una imagen embebida (jpeg, png o webp)
+// o un archivo de fotos2/. Cualquier otra cosa que alguien haya escrito en la nube (por
+// ejemplo texto con comillas para meter código en la página) se descarta y el plato sale sin foto.
+const FOTO_OK = /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|fotos2\/[a-z0-9-]+\.(jpg|png|webp))$/;
+const fotoSegura = f => (typeof f === "string" && FOTO_OK.test(f)) ? f : "";
 const ALMACEN = {
   claveCat: "memete.catalogo.v1",
   claveMenu: "memete.menu.v1",
   leerCatalogo(){
-    try{ const c = JSON.parse(localStorage.getItem(this.claveCat)); return Array.isArray(c) ? c : null; }
+    try{ const c = JSON.parse(localStorage.getItem(this.claveCat)); return Array.isArray(c) ? c.map(p => ({ ...p, foto: fotoSegura(p.foto) })) : null; }
     catch(e){ return null; }
   },
   guardarCatalogo(lista){

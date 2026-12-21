@@ -240,6 +240,11 @@ const SEMILLA = [
    hay que cambiar SOLO estas funciones por Firebase.
    ========================================================================== */
 let notificar = () => {};
+// Seguridad (21/12/2026): una foto solo vale si es una imagen embebida (jpeg, png o webp)
+// o un archivo de fotos2/. Cualquier otra cosa que alguien haya escrito en la nube (por
+// ejemplo texto con comillas para meter código en la página) se descarta y el plato sale sin foto.
+const FOTO_OK = /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|fotos2\/[a-z0-9-]+\.(jpg|png|webp))$/;
+const fotoSegura = f => (typeof f === "string" && FOTO_OK.test(f)) ? f : "";
 
 const ALMACEN = {
   claveCat: "memete.catalogo.v1",
@@ -263,7 +268,10 @@ const ALMACEN = {
         const cerrar = (f, arg) => { if(primera){ primera = false; f(arg); } };
         this.ref.on("value", (snap) => {
           const lista = [];
-          snap.forEach(h => { lista.push({ id: h.key, ...h.val() }); });
+          snap.forEach(h => {
+            const v = h.val() || {};
+            lista.push({ id: h.key, nombre: typeof v.nombre === "string" ? v.nombre : "", foto: fotoSegura(v.foto) });
+          });
           notificar(lista);
           cerrar(ok);
         }, (e) => cerrar(err, e));
@@ -279,7 +287,7 @@ const ALMACEN = {
   },
 
   leerLocal(){
-    try{ const c = JSON.parse(localStorage.getItem(this.claveCat)); return Array.isArray(c) ? c : null; }
+    try{ const c = JSON.parse(localStorage.getItem(this.claveCat)); return Array.isArray(c) ? c.map(p => ({ ...p, foto: fotoSegura(p.foto) })) : null; }
     catch(e){ return null; }
   },
   guardarLocal(lista){
