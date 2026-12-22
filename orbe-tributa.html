@@ -1047,7 +1047,7 @@ function importarFilas(){
   const existentes=indiceDup(S.comprobantes.filter(c=>c.clienteId===curCli));
   impFilas.forEach(o=>{
     let ruc=String(g(o,'ruc')||'').trim();
-    const dvCol=String(g(o,'dv')||'').trim();
+    const dvCelda=g(o,'dv'),dvCol=String(dvCelda==null?'':dvCelda).trim();   /* el DV puede ser 0 (número en Excel): no perderlo */
     if(dvCol!==''&&ruc&&!/[-\s]\d$/.test(ruc))ruc=ruc+'-'+digits(dvCol);
     const nombre=String(g(o,'nombre')||'').trim();
     const timb=String(g(o,'timb')||'').trim();
