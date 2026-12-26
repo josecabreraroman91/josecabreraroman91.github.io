@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es" class="js"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orbe — Tiendas online, sistema para contadores y software a medida</title>
+<title>Orbe — Sistema para contadores y software a medida</title>
 <!-- La descripcion se corta cerca de los 160 caracteres en Google: esta entra entera. -->
-<meta name="description" content="Tu tienda online con pedidos por WhatsApp y 0% de comisión, el sistema que prepara el IVA y el REG, y software a medida. Precios claros y 30 días de prueba.">
+<meta name="description" content="El sistema que prepara el IVA y el REG de tus clientes, y software a medida para tu negocio: sistemas, automatizaciones y asistentes de WhatsApp con IA.">
 <meta name="author" content="Orbe">
 <link rel="canonical" href="https://orbepy.com/">
 <meta name="theme-color" content="#ffffff">
@@ -10,7 +10,7 @@
      LA TARJETA QUE SE VE AL COMPARTIR EL LINK
      La imagen tiene que ser una URL absoluta: si es relativa, ni
      Facebook ni WhatsApp la levantan.
-     La imagen es orbe-compartir.png (21/12/2026). Si se cambia,
+     La imagen es orbe-compartir-2.png (26/12/2026). Si se cambia,
      ponerle otro nombre y forzar el refresco en
      https://developers.facebook.com/tools/debug/
      ============================================================ -->
@@ -19,16 +19,16 @@
 <meta property="og:site_name" content="Orbe">
 <meta property="og:locale" content="es_PY">
 <meta property="og:title" content="Orbe — Software para vender más y trabajar menos">
-<meta property="og:description" content="Tiendas online sin comisión por venta, el sistema que prepara el IVA de tus clientes y software a medida. Mirá los planes y probá 30 días.">
-<meta property="og:image" content="https://orbepy.com/orbe-compartir.png">
+<meta property="og:description" content="El sistema que prepara el IVA de tus clientes y software a medida para tu negocio. Mirá los planes y probá Orbe Tributa 30 días.">
+<meta property="og:image" content="https://orbepy.com/orbe-compartir-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Orbe — tiendas online, sistema para contadores y software a medida.">
+<meta property="og:image:alt" content="Orbe — sistema para contadores y software a medida.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Orbe — Software para vender más y trabajar menos">
-<meta name="twitter:description" content="Tiendas online sin comisión por venta, sistema para contadores y software a medida.">
-<meta name="twitter:image" content="https://orbepy.com/orbe-compartir.png">
+<meta name="twitter:description" content="Sistema para contadores y software a medida para tu negocio.">
+<meta name="twitter:image" content="https://orbepy.com/orbe-compartir-2.png">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,22 +40,12 @@
   "@type": "ProfessionalService",
   "name": "Orbe",
   "url": "https://orbepy.com/",
-  "image": "https://orbepy.com/orbe-compartir.png",
-  "description": "Tiendas online para comercios, software fiscal para contadores y desarrollo de sistemas a medida, automatización e inteligencia artificial.",
+  "image": "https://orbepy.com/orbe-compartir-2.png",
+  "description": "Software fiscal para contadores y desarrollo de sistemas a medida, automatización e inteligencia artificial.",
   "availableLanguage": "es",
   "telephone": "+595982702613",
-  "knowsAbout": ["tienda online","software para contadores","software a medida","automatización de procesos","inteligencia artificial para empresas"],
+  "knowsAbout": ["software para contadores","software a medida","automatización de procesos","inteligencia artificial para empresas"],
   "makesOffer": [
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "SoftwareApplication",
-        "name": "Orbe Tiendas",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "description": "Tienda online con catálogo, pedidos por WhatsApp, cobro por transferencia y QR, plantillas, cupones e inteligencia artificial. Sin comisión por venta."
-      }
-    },
     {
       "@type": "Offer",
       "itemOffered": {
@@ -97,7 +87,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.02em;lin
 section{padding:96px 0}
 .alt{background:var(--alt)}
 .etq{display:block;font-size:15px;font-weight:600;margin-bottom:12px}
-.etq.tiendas{color:var(--coral)} .etq.tributa{color:var(--cyan)} .etq.medida{color:var(--lime-osc)}
+.etq.tributa{color:var(--cyan)} .etq.medida{color:var(--lime-osc)}
 h2{font-size:clamp(30px,3.6vw,44px)}
 .lead{font-size:18.5px;color:var(--mut);max-width:620px;margin-top:16px}
 
@@ -131,17 +121,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .nbtns .wa-txt{font-size:14.5px;font-weight:500;color:var(--mut);margin-right:6px}
 .nbtns .wa-txt:hover{color:var(--ink)}
 /* menús de Ingresar y Crear cuenta */
-.acceso{position:relative}
-.acceso > button{display:inline-flex;align-items:center;gap:6px}
-.acceso > button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-.acceso.abierto > button svg{transform:rotate(180deg)}
-.desp{display:none;position:absolute;right:0;top:calc(100% + 8px);width:300px;background:#fff;border:1px solid var(--line2);border-radius:10px;box-shadow:0 18px 40px -18px rgba(20,22,31,.35);padding:6px;z-index:60}
-.acceso.abierto .desp{display:block}
-.desp a{display:block;padding:12px 14px;border-radius:7px}
-.desp a:hover{background:var(--alt)}
-.desp b{display:block;font-size:15px}
-.desp small{display:block;font-size:13.5px;color:var(--mut)}
-.desp .pronto{color:var(--coral)}
 .ing-movil{display:none;margin-left:auto;font-weight:600;font-size:15px;padding:10px 14px;border:1px solid var(--line2);border-radius:8px}
 .burger{display:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line2)}
 .burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto}
@@ -164,10 +143,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .hero .lead{font-size:19px;margin-top:20px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .nota{margin-top:18px;font-size:14.5px;color:var(--dim)}
-.foto-hero{position:relative;padding-bottom:72px}
 .foto-hero .foto{border-radius:12px;overflow:hidden;aspect-ratio:4/3.3}
 .foto-hero .foto img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
-.foto-hero .capt{position:absolute;left:-48px;bottom:0;width:72%}
 .marco{background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(20,22,31,.28)}
 .marco .barra{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);background:#fafaf8}
 .marco .barra i{width:8px;height:8px;border-radius:50%;background:#d9dad4}
@@ -181,7 +158,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .incluye span{font-size:15px;color:var(--mut)}
 
 /* servicios */
-.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line2)}
+.serv-grid{display:grid;grid-template-columns:repeat(2,1fr);margin-top:48px;border-top:1px solid var(--line2)}
 .serv{padding:32px 32px 8px 0}
 .serv + .serv{padding-left:32px;border-left:1px solid var(--line)}
 .serv h3{font-size:24px}
@@ -374,7 +351,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   .ing-movil{display:block}
   .hero-grid,.fila,.fila.inv,.faq-grid{grid-template-columns:1fr;gap:40px}
   .fila.inv .txt{order:0}
-  .foto-hero .capt{left:auto;right:-8px;width:62%}
   .planes.n4{grid-template-columns:repeat(2,1fr)}
   .planes.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .validacion{margin-right:0}
@@ -382,8 +358,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 @media (max-width:760px){
   section{padding:72px 0}
   .hero{padding:32px 0 64px}
-  .foto-hero{padding-bottom:0}
-  .foto-hero .capt{position:static;width:100%;margin-top:16px}
   .incluye ul{grid-template-columns:1fr 1fr}
   .serv-grid{grid-template-columns:1fr}
   .serv,.serv + .serv{padding:28px 0;border-left:0;border-top:1px solid var(--line)}
@@ -414,7 +388,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 <header id="nav"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Orbe, inicio"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</a>
   <nav class="nmenu" aria-label="Principal">
-    <a href="#tiendas">Tiendas online</a>
     <a href="#tributa">Para contadores</a>
     <a href="#medida">A medida</a>
     <a href="#precios">Precios</a>
@@ -422,39 +395,24 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   </nav>
   <div class="nbtns">
     <a class="wa-txt" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
-    <div class="acceso">
-      <button class="btn btn-line" type="button" aria-expanded="false" aria-controls="despIngresar">Ingresar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="desp" id="despIngresar">
-      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20ingresar%20a%20mi%20tienda%20de%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="ingresar"><b>Orbe Tiendas</b><small data-tiendas-sub>El panel de tu tienda</small></a>
-      <a href="app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
-      </div>
-    </div>
-    <div class="acceso">
-      <button class="btn btn-dark" type="button" aria-expanded="false" aria-controls="despCrear">Crear cuenta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="desp" id="despCrear">
-      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20crear%20mi%20tienda%20en%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="crear-tienda"><b>Crear mi tienda</b><small data-tiendas-sub>Orbe Tiendas · 30 días gratis</small></a>
-      <a href="app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
-      </div>
-    </div>
+    <a class="btn btn-line" href="app.html">Ingresar</a>
+    <a class="btn btn-dark" href="app.html?registro">Crear cuenta</a>
   </div>
-  <button class="ing-movil" id="ingMovil" type="button">Ingresar</button>
+  <a class="ing-movil" href="app.html">Ingresar</a>
   <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
 </div></header>
 
 <div id="panel">
-  <a class="pl" href="#tiendas">Tiendas online</a>
   <a class="pl" href="#tributa">Sistema para contadores</a>
   <a class="pl" href="#medida">Software a medida</a>
   <a class="pl" href="#precios">Precios</a>
   <a class="pl" href="#preguntas">Preguntas</a>
-  <h6 id="panelIngresar">Ingresar</h6>
+  <h6>Ingresar</h6>
   <div class="pacc">
-      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20ingresar%20a%20mi%20tienda%20de%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="ingresar"><b>Orbe Tiendas</b><small data-tiendas-sub>El panel de tu tienda</small></a>
       <a href="app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
   </div>
   <h6>Crear cuenta</h6>
   <div class="pacc">
-      <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20crear%20mi%20tienda%20en%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="crear-tienda"><b>Crear mi tienda</b><small data-tiendas-sub>Orbe Tiendas · 30 días gratis</small></a>
       <a href="app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
   </div>
   <div class="pbtns">
@@ -467,41 +425,30 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 <section class="hero" id="inicio"><div class="wrap hero-grid">
   <div>
     <h1>Software para vender más y trabajar menos.</h1>
-    <p class="lead">Tu tienda online con pedidos por WhatsApp, el sistema que prepara el IVA de tus clientes y programas a medida para lo que hoy hacés a mano. Precio fijo por mes, sin comisión por venta.</p>
+    <p class="lead">Un sistema para contadores que prepara el IVA de todos tus clientes, y programas a medida para lo que hoy hacés a mano en tu negocio.</p>
     <div class="cta">
       <a class="btn btn-dark btn-grande" href="#precios">Ver planes y precios</a>
       <a class="btn btn-line btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20saber%20qu%C3%A9%20me%20conviene%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa-ico" fill="currentColor"><use href="#i-wa"/></svg>Hablar por WhatsApp</a>
     </div>
-    <p class="nota">30 días de prueba gratis. Te atendemos por WhatsApp.</p>
+    <p class="nota">30 días de prueba gratis en Orbe Tributa. Te atendemos por WhatsApp.</p>
   </div>
   <div class="foto-hero">
-    <div class="foto"><img src="img/foto-comercio.webp" alt="Dueña de una tienda de ropa preparando un pedido en el mostrador" width="1600" height="1067" fetchpriority="high"></div>
-    <div class="capt">
-      <div class="marco"><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="img/panel-pagos-recorte.webp" alt="Panel de Orbe Tiendas: un pago por transferencia esperando confirmación, con el monto, la referencia y el botón Confirmar pago" width="1158" height="572"></div>
-    </div>
+    <div class="foto"><img src="img/foto-comercio.webp" alt="Dueña de un comercio trabajando en el mostrador" width="1600" height="1067" fetchpriority="high"></div>
   </div>
 </div></section>
 
 <div class="wrap incluye" aria-label="Lo que incluye"><ul>
-  <li><b>0% de comisión</b><span>Pagás el plan. Lo que vendés es tuyo.</span></li>
-  <li><b>30 días de prueba</b><span>Sin tarjeta.</span></li>
-  <li><b>Sin contrato</b><span>Cambiás de plan o cancelás cuando quieras.</span></li>
+  <li><b>Precios claros</b><span>Sabés cuánto pagás antes de empezar.</span></li>
+  <li><b>30 días de prueba</b><span>En Orbe Tributa, sin tarjeta.</span></li>
+  <li><b>Sin contrato</b><span>En Orbe Tributa cambiás de plan o cancelás cuando quieras.</span></li>
   <li><b>Soporte por WhatsApp</b><span>Con gente que conoce el sistema.</span></li>
 </ul></div>
 
-<!-- ===================== LOS TRES SERVICIOS ===================== -->
-<section id="servicios"><div class="wrap">
+<!-- ===================== LOS SERVICIOS ===================== -->
+<section class="alt" id="servicios"><div class="wrap">
   <h2>Elegí por dónde empezar</h2>
   <p class="lead">Podés usar uno solo o combinarlos.</p>
   <div class="serv-grid">
-    <div class="serv">
-      <span class="etq tiendas">Orbe Tiendas</span>
-      <h3>Tu tienda online</h3>
-      <p>Catálogo, pedidos por WhatsApp, cobro por transferencia o QR, cupones y un asistente de IA. Para comercios y emprendedores.</p>
-      <div class="desde">Desde <b data-desde="tiendas">Gs. 149.000</b></div>
-      <a class="flecha" href="#tiendas">Ver Orbe Tiendas</a>
-    </div>
     <div class="serv">
       <span class="etq tributa">Orbe Tributa</span>
       <h3>El sistema para contadores</h3>
@@ -516,110 +463,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <div class="desde"><b data-desde="medida">Presupuesto sin cargo</b></div>
       <a class="flecha" href="#medida">Ver software a medida</a>
     </div>
-  </div>
-</div></section>
-
-<!-- ===================== ORBE TIENDAS ===================== -->
-<section class="alt" id="tiendas"><div class="wrap">
-  <span class="etq tiendas">Orbe Tiendas</span>
-  <h2>Tu tienda online, lista para vender.</h2>
-  <p class="lead">Cargás tus productos, compartís el link y los pedidos te llegan ordenados. Tu cliente paga por transferencia o QR y vos lo confirmás con un toque.</p>
-
-  <div class="fila">
-    <div class="txt">
-      <h3>Ningún pedido se te pierde entre los mensajes.</h3>
-      <p>Cada pedido entra con lo que compró, cómo paga y cómo lo recibe. En el inicio ves cuánto vendiste y qué tenés por despachar.</p>
-      <ul class="lista">
-        <li>Pedidos por la tienda o por WhatsApp, con el detalle ya escrito</li>
-        <li>El cliente sube el comprobante y vos confirmás el pago</li>
-        <li>Correos automáticos al comprador y a vos</li>
-        <li>Stock por variante: talle, color, medida</li>
-      </ul>
-    </div>
-    <div class="marco"><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="img/panel-inicio.webp" alt="Inicio del panel de Orbe Tiendas: ventas de los últimos 30 días, gráfico de ventas por día y pedidos por despachar" width="1440" height="492" loading="lazy"></div>
-  </div>
-
-  <div class="fila inv">
-    <div class="txt">
-      <h3>Que se vea como tu negocio, no como una plantilla.</h3>
-      <p>Elegís una de 4 plantillas, tus colores y tu letra. Armás la portada con bloques y la ves en vivo, en la compu y en el celular.</p>
-      <ul class="lista">
-        <li>Banners, video, ofertas con cuenta regresiva y opiniones</li>
-        <li>Tu dirección tunegocio.orbepy.com o tu propio dominio</li>
-        <li>Lista para Google y para compartir en redes</li>
-      </ul>
-    </div>
-    <div class="marco"><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="img/panel-portada.webp" alt="Editor de la portada de Orbe Tiendas: lista de bloques a la izquierda y la vista previa de la tienda a la derecha" width="1424" height="820" loading="lazy"></div>
-  </div>
-
-  <div class="fila">
-    <div class="txt">
-      <h3>Así la ven tus clientes en el celular.</h3>
-      <p>La mayoría compra desde el teléfono. La tienda carga rápido, muestra tus ofertas y tiene el botón de WhatsApp a mano.</p>
-      <ul class="lista">
-        <li>Carrito, envío o retiro, y pago en pocos pasos</li>
-        <li>Cupones por monto o porcentaje</li>
-        <li>Carritos abandonados, para escribirle al cliente</li>
-        <li>Importás tus productos desde Excel</li>
-      </ul>
-    </div>
-    <div class="tel-zona" aria-hidden="true">
-      <div class="tel"><div class="pant">
-        <div class="t-anuncio">Envío gratis desde Gs. 300.000</div>
-        <div class="t-cab"><span class="t-logo">FD</span><span class="t-nom">Ferretería Demo</span></div>
-        <div class="t-banner"><img src="img/ferreteria-banner.webp" alt="" loading="lazy"><span>Todo para tu obra, en un solo lugar</span></div>
-        <div class="t-tit"><b>Lo más pedido</b><small>Ver todo →</small></div>
-        <div class="t-grid">
-          <div class="t-prod"><em>-15%</em><img src="img/ferre-taladro.webp" alt="" loading="lazy"><p>Taladro percutor 650 W</p><b>Gs. 389.000</b></div>
-          <div class="t-prod"><img src="img/ferre-destornilladores.webp" alt="" loading="lazy"><p>Juego de destornilladores x6</p><b>Gs. 79.000</b></div>
-          <div class="t-prod"><img src="img/ferre-latex.webp" alt="" loading="lazy"><p>Látex interior 4 litros</p><b>Gs. 145.000</b></div>
-          <div class="t-prod"><img src="img/ferre-cinta-metrica.webp" alt="" loading="lazy"><p>Cinta métrica 5 m</p><b>Gs. 35.000</b></div>
-        </div>
-      </div></div>
-    </div>
-  </div>
-
-  <div class="fila inv">
-    <div class="txt">
-      <h3>Una IA que te ahorra trabajo. Vos decidís.</h3>
-      <p>Sacale una foto al producto y la IA te propone el nombre, la descripción y la categoría. Si conectás tu propio asistente, te propone cambios de precio o de stock. Nada se guarda sin que lo apruebes.</p>
-      <ul class="lista">
-        <li>Completar un producto a partir de una foto o un texto</li>
-        <li>Mejorar las descripciones con un toque</li>
-        <li>API para conectar tu sistema de ventas o tu inventario</li>
-        <li>Varios usuarios: vos y tus empleados</li>
-      </ul>
-    </div>
-    <div class="caja" aria-hidden="true">
-      <p class="cab"><b>Propuesta de tu asistente:</b> bajar 10% las pinturas que no se venden hace 60 días.</p>
-      <table>
-        <thead><tr><th>Producto</th><th>Antes</th><th>Propuesto</th></tr></thead>
-        <tbody>
-          <tr><td>Látex interior 4 l</td><td><s>Gs. 145.000</s></td><td class="nv">Gs. 130.500</td></tr>
-          <tr><td>Látex exterior 4 l</td><td><s>Gs. 168.000</s></td><td class="nv">Gs. 151.200</td></tr>
-          <tr><td>Rodillo antigota</td><td><s>Gs. 42.000</s></td><td class="nv">Gs. 37.800</td></tr>
-        </tbody>
-      </table>
-      <div class="acc"><span class="ok">Aprobar</span><span class="no">Rechazar</span></div>
-    </div>
-  </div>
-
-  <div class="pasos">
-    <h3>Cómo empezar</h3>
-    <ol>
-      <li><b>Creá tu cuenta</b><span>Con tu correo, en un par de minutos. Arrancás con 30 días de prueba.</span></li>
-      <li><b>Cargá tus productos</b><span>Uno por uno, con ayuda de la IA, o todos juntos desde tu planilla.</span></li>
-      <li><b>Configurá cobros y envíos</b><span>Tu cuenta para transferencias, tu QR y las zonas donde entregás.</span></li>
-      <li><b>Compartí y vendé</b><span>Pasá el link por WhatsApp, Instagram y Facebook.</span></li>
-    </ol>
-    <div class="cierre-bloque">
-      <a class="btn btn-dark btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20probar%20Orbe%20Tiendas%2030%20d%C3%ADas." target="_blank" rel="noopener" data-tiendas="crear-tienda">Crear mi tienda gratis</a>
-      <a class="btn btn-line btn-grande" href="#precios" data-tab-ir="tiendas">Ver planes</a>
-      <small>30 días gratis. Sin tarjeta.</small>
-    </div>
-    <p class="ya-cuenta">¿Ya tenés tu tienda? <a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20ingresar%20a%20mi%20tienda%20de%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="ingresar">Ingresá al panel</a></p>
   </div>
 </div></section>
 
@@ -685,12 +528,11 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <div class="precios-cab">
     <div>
       <h2>Precios</h2>
-      <p class="lead">Precio fijo por mes. Sin comisión por venta y sin contrato.</p>
+      <p class="lead">Orbe Tributa tiene precio fijo por mes y sin contrato. Lo que es a medida va con presupuesto.</p>
     </div>
   </div>
   <div class="tabs" role="tablist" aria-label="Elegí el servicio">
-    <button class="tab" role="tab" id="tab-tiendas" aria-controls="p-tiendas" aria-selected="true" data-tab="tiendas">Orbe Tiendas</button>
-    <button class="tab" role="tab" id="tab-tributa" aria-controls="p-tributa" aria-selected="false" data-tab="tributa" tabindex="-1">Orbe Tributa</button>
+    <button class="tab" role="tab" id="tab-tributa" aria-controls="p-tributa" aria-selected="true" data-tab="tributa">Orbe Tributa</button>
     <button class="tab" role="tab" id="tab-medida" aria-controls="p-medida" aria-selected="false" data-tab="medida" tabindex="-1">A medida</button>
   </div>
   <div class="periodo" id="periodo">
@@ -698,9 +540,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <em id="ahorroAnual">20% de descuento</em>
   </div>
 
-  <div class="panelp" id="p-tiendas" role="tabpanel" aria-labelledby="tab-tiendas"><div class="planes n3" id="planes-tiendas"></div>
-    <div class="extras" id="extras-tiendas"></div></div>
-  <div class="panelp" id="p-tributa" role="tabpanel" aria-labelledby="tab-tributa" hidden><div class="planes n4" id="planes-tributa"></div>
+  <div class="panelp" id="p-tributa" role="tabpanel" aria-labelledby="tab-tributa"><div class="planes n4" id="planes-tributa"></div>
     <div class="extras" id="extras-tributa"></div></div>
   <div class="panelp" id="p-medida" role="tabpanel" aria-labelledby="tab-medida" hidden><div class="planes n3" id="planes-medida"></div>
     <div class="extras" id="extras-medida"></div></div>
@@ -714,12 +554,9 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <p class="lead">¿No está tu pregunta? <a class="flecha" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20tengo%20una%20pregunta." target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
   </div>
   <div class="faq">
-    <details><summary>¿Cobran comisión por cada venta?</summary><p>No. Pagás el plan del mes y nada más. Si tu cliente paga con tarjeta por una pasarela de pago, la pasarela cobra su propia comisión; Orbe no se queda con nada.</p></details>
-    <details><summary>¿Cómo funciona la prueba gratis?</summary><p>Tenés 30 días para usar el sistema completo, sin tarjeta. Si te sirve, elegís un plan y seguís con todo lo que cargaste. Si no, no pagás nada.</p></details>
-    <details><summary>¿Puedo usar mi propio dominio?</summary><p>Sí. Todas las tiendas tienen su dirección tunegocio.orbepy.com, y en el plan Pro podés usar tu propio dominio (por ejemplo, www.tunegocio.com).</p></details>
-    <details><summary>¿Cómo me pagan mis clientes?</summary><p>Por transferencia o QR: tu cliente paga y sube el comprobante, y vos lo confirmás desde el panel. También puede coordinar el pago por WhatsApp.</p></details>
+    <details><summary>¿Cómo funciona la prueba gratis?</summary><p>En Orbe Tributa tenés 30 días para usar el sistema completo, sin tarjeta. Si te sirve, elegís un plan y seguís con todo lo que cargaste. Si no, no pagás nada.</p></details>
     <details><summary>¿Necesito saber de computación?</summary><p>No. Si sabés usar WhatsApp, sabés usar Orbe. Y si te trabás, nos escribís por WhatsApp y te ayudamos.</p></details>
-    <details><summary>¿Puedo cambiar de plan o cancelar?</summary><p>Sí, cuando quieras. No hay contrato de permanencia: subís o bajás de plan, o cancelás, y listo.</p></details>
+    <details><summary>¿Puedo cambiar de plan o cancelar?</summary><p>Sí, en Orbe Tributa cuando quieras. No hay contrato de permanencia: subís o bajás de plan, o cancelás, y listo.</p></details>
     <details><summary>¿Orbe Tributa está aprobado por la DNIT?</summary><p>La DNIT no aprueba ni certifica programas. Orbe Tributa arma el archivo REG con el formato exacto que pide Marangatú y te valida los errores antes de que lo subas.</p></details>
     <details><summary>¿Cuánto sale un sistema a medida?</summary><p>Depende de lo que necesites. Te pasamos el precio y el plazo por escrito antes de empezar, sin costo. Escribinos y lo vemos juntos.</p></details>
   </div>
@@ -728,7 +565,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 <!-- ===================== CIERRE / CONTACTO ===================== -->
 <section class="final" id="contacto"><div class="wrap">
   <h2>Contanos qué hacés y te decimos qué te conviene.</h2>
-  <p>Una tienda, el sistema para tu estudio o algo hecho a tu medida. Te respondemos por WhatsApp.</p>
+  <p>El sistema para tu estudio o algo hecho a tu medida. Te respondemos por WhatsApp.</p>
   <div class="btns">
     <a class="btn btn-lime btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20saber%20qu%C3%A9%20me%20conviene%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa-ico" fill="currentColor"><use href="#i-wa"/></svg>Escribinos por WhatsApp</a>
     <a class="btn btn-blanco btn-grande" href="#contacto" data-abrir-form>Dejanos un mensaje</a>
@@ -741,10 +578,9 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <div class="foot-grid">
     <div>
       <span class="logo"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</span>
-      <p class="d">Tiendas online, sistema para contadores y software a medida.</p>
+      <p class="d">Sistema para contadores y software a medida.</p>
     </div>
     <div><h5>Productos</h5><ul>
-      <li><a href="#tiendas">Orbe Tiendas</a></li>
       <li><a href="app.html">Orbe Tributa</a></li>
       <li><a href="#medida">Software a medida</a></li>
     </ul></div>
@@ -757,7 +593,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <li><a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a></li>
       <li><a href="#contacto" data-abrir-form>Escribinos</a></li>
       <li><a href="app.html">Ingresar a Orbe Tributa</a></li>
-      <li><a href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20ingresar%20a%20mi%20tienda%20de%20Orbe%20Tiendas." target="_blank" rel="noopener" data-tiendas="ingresar">Ingresar a Orbe Tiendas</a></li>
     </ul></div>
   </div>
   <div class="base"><span>© <span id="anio">2026</span> Orbe</span><a href="legal.html">Términos y privacidad</a></div>
@@ -815,34 +650,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
    Todos los precios son con IVA incluido.
    ============================================================ */
 var WA = 'https://wa.me/595982702613?text=';
-/* Dirección del panel de Orbe Tiendas (por ejemplo 'https://panel.orbepy.com').
-   Mientras esté vacía, Orbe Tiendas no está en internet: "Crear mi tienda"
-   e "Ingresar" de Tiendas abren WhatsApp. Al completarla, esos botones
-   llevan a /crear-tienda (alta con 30 días de prueba) y a /ingresar del panel. */
-var PANEL_TIENDAS = 'https://panel.orbepy.com';
 var DESCUENTO_ANUAL = 0.20;   // pagando el año: 20% de descuento
 var PRECIOS = {
-  tiendas: {
-    anual: true,
-    planes: [
-      { nombre:'Catálogo', para:'Para empezar a vender con tu catálogo', mes:149000,
-        incluye:['Hasta 300 productos','Pedidos por la tienda y por WhatsApp','Cobro por transferencia y QR','2 plantillas y portada de 12 bloques','Cupones y carritos abandonados','30 consultas de IA por mes'],
-        boton:'Probar 30 días gratis' },
-      { nombre:'Tienda', para:'Para la tienda que ya vende todos los días', mes:249000, dest:true, cinta:'El más elegido',
-        incluye:['Hasta 1.000 productos','Las 4 plantillas y portada de 20 bloques','Video propio en la portada','150 consultas de IA por mes','API y conexión con tu asistente de IA','Todo lo del plan Catálogo'],
-        boton:'Probar 30 días gratis' },
-      { nombre:'Pro', para:'Para marcas que quieren su propio dominio', mes:349000,
-        incluye:['Hasta 2.500 productos','Tu propio dominio (www.tunegocio.com)','300 consultas de IA por mes','Todo lo del plan Tienda'],
-        boton:'Probar 30 días gratis' }
-    ],
-    extras: { titulo:'Si querés que lo hagamos por vos', items:[
-      ['Carga de tus productos, con fotos y descripción','Consultá'],
-      ['Puesta a punto: plantilla, colores, portada y cobros','Consultá'],
-      ['Tu propio dominio en el plan Catálogo o Tienda','Consultá'],
-      ['Tienda + página web del negocio','Consultá']
-    ] },
-    letra:'Precios por mes en guaraníes, IVA incluido. 30 días de prueba gratis en todos los planes, sin tarjeta.'
-  },
   tributa: {
     anual: true,
     planes: [
@@ -887,9 +696,9 @@ var PRECIOS = {
   function gs(n){ return 'Gs. ' + Math.round(n).toLocaleString('es-PY').replace(/,/g,'.'); }
   function enc(s){ return encodeURIComponent(s); }
   var check = '<svg viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></svg>';
-  var acentos = { tiendas:'var(--coral)', tributa:'var(--cyan)', medida:'var(--lime)' };
-  var nombres = { tiendas:'Orbe Tiendas', tributa:'Orbe Tributa', medida:'software a medida' };
-  var anual = false, tabActual = 'tiendas';
+  var acentos = { tributa:'var(--cyan)', medida:'var(--lime)' };
+  var nombres = { tributa:'Orbe Tributa', medida:'software a medida' };
+  var anual = false, tabActual = 'tributa';
 
   function pintar(clave){
     var cfg = PRECIOS[clave], cont = document.getElementById('planes-' + clave);
@@ -909,7 +718,6 @@ var PRECIOS = {
       }
       var texto = p.wa || ('Hola Orbe, me interesa el plan ' + p.nombre + ' de ' + nombres[clave] + (anual && cfg.anual && !p.aPresupuesto ? ' (pago anual)' : '') + '.');
       var href = clave === 'tributa' ? 'app.html?registro'
-               : (clave === 'tiendas' && PANEL_TIENDAS) ? PANEL_TIENDAS + '/crear-tienda'
                : WA + enc(texto);
       var ext = href.indexOf('https://wa.me') === 0 ? ' target="_blank" rel="noopener"' : '';
       return '<article class="plan' + (p.dest ? ' dest' : '') + '" style="--ac:' + acentos[clave] + '">' +
@@ -995,38 +803,6 @@ var ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzsZYIpO37TkoUMsmcdaJlf
   panel.addEventListener('click', function(e){ if (e.target.closest('a')) cerrar(); });
   addEventListener('keydown', function(e){ if (e.key === 'Escape') cerrar(); });
   addEventListener('resize', function(){ if (innerWidth > 980) cerrar(); });
-  document.getElementById('ingMovil').addEventListener('click', function(){
-    nav.classList.add('open'); panel.classList.add('show'); burger.setAttribute('aria-expanded','true');
-    panel.scrollTop = document.getElementById('panelIngresar').offsetTop - 16;
-  });
-
-  /* menús de Ingresar y Crear cuenta */
-  var accesos = document.querySelectorAll('.acceso');
-  function cerrarAccesos(salvo){
-    accesos.forEach(function(ac){ if (ac !== salvo){ ac.classList.remove('abierto'); ac.querySelector('button').setAttribute('aria-expanded','false'); } });
-  }
-  accesos.forEach(function(ac){
-    var b = ac.querySelector('button');
-    b.addEventListener('click', function(e){
-      e.stopPropagation(); cerrarAccesos(ac);
-      var ab = ac.classList.toggle('abierto'); b.setAttribute('aria-expanded', ab ? 'true' : 'false');
-    });
-  });
-  document.addEventListener('click', function(e){ if (!e.target.closest('.acceso')) cerrarAccesos(); });
-  addEventListener('keydown', function(e){ if (e.key === 'Escape') cerrarAccesos(); });
-
-  /* Orbe Tiendas: panel real o, mientras no esté en internet, WhatsApp */
-  document.querySelectorAll('[data-tiendas]').forEach(function(a){
-    var sub = a.querySelector('[data-tiendas-sub]');
-    if (PANEL_TIENDAS) {
-      a.href = PANEL_TIENDAS + '/' + a.getAttribute('data-tiendas');
-      a.removeAttribute('target'); a.removeAttribute('rel');
-    } else if (sub) {
-      sub.textContent = 'Muy pronto · escribinos por WhatsApp';
-      sub.className = 'pronto';
-    }
-  });
-
   /* formulario de correo */
   var modal = document.getElementById('modalForm');
   var form = document.getElementById('formContacto');
