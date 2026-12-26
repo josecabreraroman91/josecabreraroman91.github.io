@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OrbePy — Términos y Política de Privacidad</title>
+<title>Orbe — Términos y Política de Privacidad</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,14 +39,6 @@
 
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-  /* ---- aviso ---- */
-  .aviso{
-    background:#fff8e6;border:1px solid #f0d98a;border-left:4px solid #e0b93a;
-    border-radius:10px;padding:16px 18px;margin:26px auto 0;
-    font-size:14.5px;line-height:1.6;color:#6b5720;
-  }
-  .aviso b{color:#5a4614}
-
   .meta{margin:24px 0 8px;font-size:14px;color:var(--ink-faint)}
   .meta span{display:inline-block;margin-right:18px}
 
@@ -56,9 +48,10 @@
     padding:20px 22px;margin:22px 0 8px;
   }
   .toc h2{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;font-weight:600}
+  .toc h2.otra{margin-top:22px}
   .toc ol{list-style:none;counter-reset:t;columns:2;column-gap:28px}
   .toc li{counter-increment:t;margin-bottom:7px;font-size:14.5px;break-inside:avoid}
-  .toc li::before{content:counter(t,decimal-leading-zero);color:var(--lime-deep);font-family:'Sora',sans-serif;font-weight:600;font-size:12px;margin-right:8px}
+  .toc li::before{content:counter(t) ".";color:var(--lime-deep);font-family:'Sora',sans-serif;font-weight:600;font-size:12px;margin-right:8px}
   .toc a{color:var(--ink-soft);text-decoration:none}
   .toc a:hover{color:var(--ink);text-decoration:underline}
   @media(max-width:560px){.toc ol{columns:1}}
@@ -93,6 +86,9 @@
     padding:28px 24px;text-align:center;font-size:13px;font-family:'Sora',sans-serif;
   }
   footer b{color:var(--lime)}
+  footer a,.top .brand a{color:inherit;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  section.cl p a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 
   @media(max-width:480px){
     body{font-size:16px}
@@ -104,32 +100,54 @@
 <body>
   <header class="top">
     <div class="top__in">
-      <img class="top__logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23C8FF4D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C8FF4D'/%3E%3Ccircle cx='16' cy='5' r='2.6' fill='%23C8FF4D'/%3E%3C/svg%3E" alt="OrbePy">
+      <img class="top__logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23C8FF4D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C8FF4D'/%3E%3Ccircle cx='16' cy='5' r='2.6' fill='%23C8FF4D'/%3E%3C/svg%3E" alt="Orbe">
       <div>
-        <div class="brand">OrbePy</div>
+        <div class="brand"><a href="/">Orbe</a></div>
         <h1>Términos y Condiciones · Política de Privacidad</h1>
       </div>
     </div>
   </header>
 
   <div class="wrap">
-    <div class="aviso">
-      <b>Nota:</b> documento preparado para OrbePy con los datos del titular ya cargados.
-      Queda funcional para publicar; de todos modos, conviene que un abogado matriculado en
-      Paraguay lo revise y confirme, en especial lo relativo al tratamiento de datos fiscales
-      y a la normativa de protección de datos vigente.
-    </div>
-
     <div class="meta">
       <span><b>Titular:</b> José Martín Cabrera Román</span>
-      <span><b>Última actualización:</b> 7 de julio de 2026</span>
+      <span><b>Última actualización:</b> 26 de diciembre de 2026</span>
     </div>
 
     <nav class="toc">
-      <h2>Contenido</h2>
+      <h2><a href="#tyc">Términos y Condiciones</a></h2>
       <ol>
-        <li><a href="#tyc">Términos y Condiciones</a></li>
-        <li><a href="#priv">Política de Privacidad</a></li>
+        <li><a href="#a1">Quiénes somos</a></li>
+        <li><a href="#a2">Palabras que usamos</a></li>
+        <li><a href="#a3">Qué contratás</a></li>
+        <li><a href="#a4">Prueba gratis</a></li>
+        <li><a href="#a5">Cuenta y usuarios</a></li>
+        <li><a href="#a6">Para qué sirven los sistemas y qué revisás vos</a></li>
+        <li><a href="#a7">Uso aceptable</a></li>
+        <li><a href="#a8">Conexiones con otros servicios</a></li>
+        <li><a href="#a9">Planes, precios y pagos</a></li>
+        <li><a href="#a10">Vigencia, baja y suspensión</a></li>
+        <li><a href="#a11">De quién es cada cosa</a></li>
+        <li><a href="#a12">Disponibilidad y soporte</a></li>
+        <li><a href="#a13">Límite de responsabilidad</a></li>
+        <li><a href="#a14">Cambios en estos Términos</a></li>
+        <li><a href="#a15">Ley aplicable</a></li>
+        <li><a href="#a16">Contacto</a></li>
+      </ol>
+      <h2 class="otra"><a href="#priv">Política de Privacidad</a></h2>
+      <ol>
+        <li><a href="#p1">Quién es el responsable</a></li>
+        <li><a href="#p2">Qué normas seguimos</a></li>
+        <li><a href="#p3">Quién responde por qué datos</a></li>
+        <li><a href="#p4">Qué datos tratamos</a></li>
+        <li><a href="#p5">Para qué los usamos</a></li>
+        <li><a href="#p6">Dónde se guardan</a></li>
+        <li><a href="#p7">Seguridad</a></li>
+        <li><a href="#p8">Cuánto tiempo los guardamos</a></li>
+        <li><a href="#p9">Quiénes nos ayudan</a></li>
+        <li><a href="#p10">Tus derechos</a></li>
+        <li><a href="#p11">Cookies</a></li>
+        <li><a href="#p12">Cambios en esta política</a></li>
       </ol>
     </nav>
 
@@ -139,129 +157,110 @@
 
       <section class="cl" id="a1">
         <h3><span class="num">1.</span> Quiénes somos</h3>
-        <p>OrbePy es una plataforma de software como servicio (SaaS) operada por
-        José Martín Cabrera Román, con RUC 4002392-3 y domicilio en
-        Boquerón 142, Lambaré, Paraguay (en adelante, «OrbePy», «la Plataforma» o «nosotros»).
-        Para cualquier consulta podés escribirnos a josecabreraroman91@gmail.com.</p>
-        <p>Estos Términos regulan el acceso y uso de la Plataforma y de los productos disponibles en ella,
-        incluido el módulo de gestión tributaria «orbe tributa». Al registrarte y usar la Plataforma,
-        aceptás estos Términos y la Política de Privacidad.</p>
+        <p>Orbe es una empresa de software. La opera José Martín Cabrera Román, con RUC 4002392-3 y domicilio en Boquerón 142, Lambaré, Paraguay (en adelante, «Orbe» o «nosotros»).</p>
+        <p>Estos Términos valen para orbepy.com y para los sistemas que ofrecemos: <strong>Orbe Gestión</strong>, para comercios, y <strong>Orbe Tributa</strong>, para contadores. Al crear una cuenta o usar los sistemas aceptás estos Términos y la Política de Privacidad.</p>
+        <p>El software a medida se acuerda aparte, con su propio presupuesto.</p>
       </section>
 
       <section class="cl" id="a2">
-        <h3><span class="num">2.</span> Definiciones</h3>
+        <h3><span class="num">2.</span> Palabras que usamos</h3>
         <ul>
-          <li><strong>Plataforma:</strong> el conjunto de aplicaciones y servicios accesibles a través de orbepy.com.</li>
-          <li><strong>Cliente:</strong> el estudio contable, profesional o empresa que contrata el servicio y es titular de una cuenta.</li>
-          <li><strong>Usuario:</strong> la persona que accede a la Plataforma con credenciales, dentro de la cuenta de un Cliente.</li>
-          <li><strong>Datos del Cliente:</strong> la información que el Cliente carga o genera en la Plataforma, incluidos datos de sus propios clientes o contribuyentes (RUC, comprobantes, información fiscal).</li>
-          <li><strong>Servicios:</strong> las funcionalidades habilitadas según el plan contratado.</li>
+          <li><strong>Plataforma:</strong> orbepy.com y los sistemas de Orbe que se usan desde ahí.</li>
+          <li><strong>Cliente:</strong> el comercio, estudio contable, profesional o empresa titular de la cuenta.</li>
+          <li><strong>Usuario:</strong> cada persona que entra con su correo y contraseña a la cuenta de un Cliente.</li>
+          <li><strong>Datos del Cliente:</strong> lo que el Cliente carga o genera en la Plataforma, incluidos los datos de sus propios clientes, proveedores o contribuyentes.</li>
+          <li><strong>Servicios:</strong> lo que está habilitado según el plan y los módulos contratados.</li>
         </ul>
       </section>
 
       <section class="cl" id="a3">
-        <h3><span class="num">3.</span> Naturaleza del servicio (SaaS)</h3>
-        <p>OrbePy se presta bajo la modalidad de software como servicio. Esto significa que el Cliente
-        <strong>no compra el software ni adquiere derecho de propiedad alguno sobre él</strong>: obtiene una
-        licencia de uso no exclusiva, intransferible y revocable, limitada a la vigencia de su suscripción
-        y al plan contratado. El acceso es por internet; no se entrega ni instala una copia del programa.</p>
+        <h3><span class="num">3.</span> Qué contratás</h3>
+        <p>Los sistemas se usan por internet, con una suscripción. El Cliente <strong>no compra el software ni pasa a ser su dueño</strong>: tiene una licencia de uso no exclusiva, intransferible y revocable, mientras dure su suscripción y según su plan. No se entrega ni se instala una copia del programa.</p>
       </section>
 
       <section class="cl" id="a4">
-        <h3><span class="num">4.</span> Registro, cuenta y usuarios</h3>
-        <p>Para usar la Plataforma hay que crear una cuenta con información veraz y actualizada. El Cliente es
-        responsable de la exactitud de los datos que proporciona y de mantener la confidencialidad de las
-        credenciales de acceso de todos sus Usuarios.</p>
-        <p>Una cuenta puede tener varios Usuarios (por ejemplo, el titular del estudio y sus colaboradores).
-        El Cliente es responsable del uso que sus Usuarios hagan de la Plataforma y debe avisarnos de inmediato
-        ante cualquier acceso no autorizado.</p>
-      </section>
-
-      <section class="cl" id="a5">
-        <h3><span class="num">5.</span> Naturaleza de la herramienta y responsabilidad profesional</h3>
-        <div class="key">
-          <strong>Cláusula clave.</strong> OrbePy es una herramienta de <strong>asistencia</strong> al trabajo del
-          profesional. No sustituye el criterio, la revisión ni la responsabilidad del contador o del Cliente.
-        </div>
-        <p>El módulo orbe tributa ayuda a organizar, calcular y preparar información y archivos con fines tributarios
-        (por ejemplo, libros de IVA y archivos de registro de comprobantes). Sin embargo,
-        <strong>la revisión final y la responsabilidad por lo que se declare o presente ante la Dirección Nacional
-        de Ingresos Tributarios (DNIT) o cualquier autoridad corresponden exclusivamente al Cliente</strong> y al
-        profesional que utiliza la Plataforma.</p>
-        <p>OrbePy procura mantener sus cálculos y formatos actualizados según la normativa vigente, pero
-        <strong>no garantiza que estén libres de errores ni que reflejen en todo momento el último cambio normativo</strong>,
-        y no asume responsabilidad por multas, sanciones, intereses o perjuicios derivados del uso de la
-        información generada. Es responsabilidad del Cliente verificar los resultados antes de presentarlos.</p>
-      </section>
-
-      <section class="cl" id="a6">
-        <h3><span class="num">6.</span> Uso aceptable</h3>
-        <p>El Cliente y sus Usuarios se comprometen a usar la Plataforma conforme a la ley y a estos Términos.
-        En particular, no está permitido:</p>
+        <h3><span class="num">4.</span> Prueba gratis</h3>
+        <p>Orbe Gestión y Orbe Tributa se pueden probar gratis durante 30 días. No pedimos tarjeta.</p>
         <ul>
-          <li>Cargar datos de terceros sin contar con la autorización o base legal para hacerlo.</li>
-          <li>Intentar acceder a cuentas o datos que no le pertenezcan, ni vulnerar las medidas de seguridad.</li>
-          <li>Copiar, revender, sublicenciar o realizar ingeniería inversa del software.</li>
-          <li>Usar la Plataforma para fines ilícitos o para almacenar contenido ilegal.</li>
+          <li>Es una prueba por negocio. Un RUC que ya tuvo cuenta en Orbe Gestión no puede pedir otra.</li>
+          <li>Al terminar no se cobra nada de forma automática. Si no contratás un plan, el acceso se bloquea.</li>
+          <li>Los datos que cargaste no se borran ese mismo día: el plazo está en el punto 8 de la Política de Privacidad.</li>
+          <li>Podemos rechazar o cortar una prueba si hay datos falsos o un uso abusivo.</li>
         </ul>
       </section>
 
+      <section class="cl" id="a5">
+        <h3><span class="num">5.</span> Cuenta y usuarios</h3>
+        <p>Los datos de la cuenta tienen que ser verdaderos y estar al día. El Cliente cuida las contraseñas de todos sus Usuarios, decide qué puede ver y hacer cada uno, y responde por el uso que hagan.</p>
+        <p>Si alguien entró sin permiso, o sospechás que pasó, avisanos enseguida.</p>
+      </section>
+
+      <section class="cl" id="a6">
+        <h3><span class="num">6.</span> Para qué sirven los sistemas y qué revisás vos</h3>
+        <div class="key"><strong>Importante.</strong> Los sistemas de Orbe son una <strong>ayuda</strong> para el trabajo. No reemplazan la revisión del Cliente ni la de su contador.</div>
+        <p><strong>Orbe Tributa</strong> ayuda a ordenar, calcular y preparar información y archivos con fines tributarios, como los libros de IVA y los archivos de registro de comprobantes. <strong>La revisión final y la responsabilidad por lo que se declare o presente ante la Dirección Nacional de Ingresos Tributarios (DNIT) o cualquier autoridad son del Cliente</strong> y del profesional que lo usa.</p>
+        <p><strong>Orbe Gestión</strong> ayuda a registrar ventas, cobros, compras y stock. No emite facturas electrónicas ni lleva la contabilidad completa. Los números de factura, los precios, los impuestos y las cantidades los carga y los controla el Cliente.</p>
+        <p>Tratamos de mantener los cálculos y formatos al día con las normas, pero <strong>no garantizamos que estén libres de errores ni que reflejen en todo momento el último cambio</strong>. No respondemos por multas, sanciones, intereses o perjuicios que surjan del uso de esa información. Revisala antes de presentarla o de tomar una decisión.</p>
+      </section>
+
       <section class="cl" id="a7">
-        <h3><span class="num">7.</span> Planes, precios y pagos</h3>
-        <p>El acceso a los Servicios se ofrece mediante suscripción, según el plan elegido. Los planes pueden
-        establecer límites (por ejemplo, cantidad de usuarios o de clientes gestionados); superar esos límites
-        puede requerir pasar a un plan superior. Los precios y límites vigentes se informan al momento de la contratación.</p>
-        <p>Los pagos se procesan a través de la plataforma de cobro los medios habilitados (transferencia, efectivo u otros).
-        La falta de pago puede derivar en la suspensión o baja del acceso, conforme a la cláusula 8.
-        Salvo que la ley disponga lo contrario, los importes ya abonados no son reembolsables.</p>
+        <h3><span class="num">7.</span> Uso aceptable</h3>
+        <p>La Plataforma se usa conforme a la ley y a estos Términos. No está permitido:</p>
+        <ul>
+          <li>Cargar datos de otras personas sin autorización o sin una base legal para hacerlo.</li>
+          <li>Intentar entrar a cuentas o datos ajenos, o vulnerar las medidas de seguridad.</li>
+          <li>Copiar, revender, sublicenciar o hacer ingeniería inversa del software.</li>
+          <li>Usar la Plataforma para fines ilícitos o para guardar contenido ilegal.</li>
+        </ul>
       </section>
 
       <section class="cl" id="a8">
-        <h3><span class="num">8.</span> Vigencia, baja y suspensión</h3>
-        <p>La suscripción se mantiene vigente mientras esté al día. El Cliente puede darse de baja cuando quiera;
-        la baja no genera derecho a reembolso de períodos ya pagados. OrbePy puede suspender o dar de baja el acceso
-        en caso de falta de pago o de incumplimiento de estos Términos, procurando avisar con antelación razonable cuando sea posible.</p>
+        <h3><span class="num">8.</span> Conexiones con otros servicios</h3>
+        <p>En Orbe Gestión el Cliente puede conectar su tienda online o su propio asistente de inteligencia artificial. Son opcionales, las activa el Cliente y las puede cortar cuando quiera.</p>
+        <p>Esos servicios son de otras empresas y tienen sus propias condiciones. El Cliente elige qué permisos les da y responde por esa decisión.</p>
       </section>
 
       <section class="cl" id="a9">
-        <h3><span class="num">9.</span> Propiedad intelectual y datos del Cliente</h3>
-        <p>El software, el diseño, la marca «OrbePy» y todos los materiales de la Plataforma son de titularidad de
-        OrbePy y están protegidos por la ley. Estos Términos no transfieren ningún derecho de propiedad intelectual al Cliente.</p>
-        <p>En cambio, <strong>los Datos del Cliente son y siguen siendo del Cliente.</strong> OrbePy solo los trata para
-        prestar el servicio, conforme a la Política de Privacidad. El Cliente puede exportar o solicitar sus datos según lo previsto en ella.</p>
+        <h3><span class="num">9.</span> Planes, precios y pagos</h3>
+        <p>Los Servicios se pagan por suscripción, según el plan y los módulos elegidos. Cada plan tiene límites, por ejemplo de locales, cajas, usuarios o contribuyentes. Si los superás, puede hacer falta un adicional o un plan mayor. Los precios vigentes están en orbepy.com y se confirman al contratar.</p>
+        <p>Los pagos se hacen por los medios habilitados (transferencia, efectivo u otros). La falta de pago puede llevar a la suspensión del acceso, según el punto 10. Salvo que la ley diga otra cosa, lo ya pagado no se devuelve.</p>
       </section>
 
       <section class="cl" id="a10">
-        <h3><span class="num">10.</span> Disponibilidad, mantenimiento y soporte</h3>
-        <p>Procuramos que la Plataforma esté disponible de forma continua, pero no garantizamos un funcionamiento
-        ininterrumpido: puede haber cortes por mantenimiento, actualizaciones o causas ajenas a nuestro control.
-        Realizamos mejoras y actualizaciones de forma periódica. El alcance del soporte depende del plan contratado.</p>
+        <h3><span class="num">10.</span> Vigencia, baja y suspensión</h3>
+        <p>La suscripción sigue vigente mientras esté al día. El Cliente puede darse de baja cuando quiera; la baja no da derecho a la devolución de períodos ya pagados.</p>
+        <p>Podemos suspender o dar de baja el acceso por falta de pago o por incumplir estos Términos. Cuando sea posible, avisamos antes con un tiempo razonable. En Orbe Gestión la suspensión alcanza a todos los Usuarios y a la conexión con la tienda online.</p>
       </section>
 
       <section class="cl" id="a11">
-        <h3><span class="num">11.</span> Limitación de responsabilidad</h3>
-        <p>En la máxima medida permitida por la ley, OrbePy no será responsable por daños indirectos, lucro cesante,
-        pérdida de datos o perjuicios derivados del uso o la imposibilidad de uso de la Plataforma. La responsabilidad
-        total de OrbePy, de existir, se limitará al importe abonado por el Cliente en los 3 meses
-        anteriores al hecho que origine el reclamo.</p>
+        <h3><span class="num">11.</span> De quién es cada cosa</h3>
+        <p>El software, el diseño, la marca «Orbe» y los materiales de la Plataforma son de Orbe y están protegidos por la ley.</p>
+        <p><strong>Los Datos del Cliente son y siguen siendo del Cliente.</strong> Los usamos solo para prestar el servicio, conforme a la Política de Privacidad. El Cliente puede bajar o pedir sus datos como se explica ahí.</p>
       </section>
 
       <section class="cl" id="a12">
-        <h3><span class="num">12.</span> Modificaciones</h3>
-        <p>Podemos actualizar estos Términos para reflejar cambios en el servicio o en la normativa. Publicaremos la
-        versión vigente en este mismo sitio, con su fecha de actualización. El uso continuado de la Plataforma
-        implica la aceptación de la versión vigente.</p>
+        <h3><span class="num">12.</span> Disponibilidad y soporte</h3>
+        <p>Trabajamos para que la Plataforma esté siempre disponible, pero no garantizamos que funcione sin interrupciones: puede haber cortes por mantenimiento, actualizaciones o causas ajenas. Hace falta internet para usarla. El alcance del soporte depende del plan.</p>
       </section>
 
       <section class="cl" id="a13">
-        <h3><span class="num">13.</span> Ley aplicable y jurisdicción</h3>
-        <p>Estos Términos se rigen por las leyes de la República del Paraguay. Cualquier controversia se someterá a
-        los tribunales competentes de Lambaré, Paraguay, salvo que una norma imperativa disponga otra cosa.</p>
+        <h3><span class="num">13.</span> Límite de responsabilidad</h3>
+        <p>En la máxima medida que permita la ley, Orbe no responde por daños indirectos, lucro cesante, pérdida de datos o perjuicios por usar o no poder usar la Plataforma. La responsabilidad total de Orbe, si la hubiera, se limita a lo que el Cliente pagó en los 3 meses anteriores al hecho que origine el reclamo.</p>
       </section>
 
       <section class="cl" id="a14">
-        <h3><span class="num">14.</span> Contacto</h3>
-        <p>Ante cualquier consulta sobre estos Términos, escribinos a josecabreraroman91@gmail.com.</p>
+        <h3><span class="num">14.</span> Cambios en estos Términos</h3>
+        <p>Podemos actualizar estos Términos por cambios en el servicio o en las normas. La versión vigente está siempre en esta página, con su fecha. Seguir usando la Plataforma implica aceptar la versión vigente.</p>
+      </section>
+
+      <section class="cl" id="a15">
+        <h3><span class="num">15.</span> Ley aplicable</h3>
+        <p>Estos Términos se rigen por las leyes de la República del Paraguay. Cualquier controversia se somete a los tribunales competentes de Lambaré, salvo que una norma obligatoria diga otra cosa.</p>
+      </section>
+
+      <section class="cl" id="a16">
+        <h3><span class="num">16.</span> Contacto</h3>
+        <p>Por cualquier consulta sobre estos Términos, escribinos por <a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a> o por el <a href="/#contacto">formulario de orbepy.com</a>.</p>
         <a class="backtop" href="#tyc">↑ Volver al inicio</a>
       </section>
     </div>
@@ -271,99 +270,100 @@
       <div class="doc__band"><span class="n">PARTE B</span><h2>Política de Privacidad</h2></div>
 
       <section class="cl" id="p1">
-        <h3><span class="num">1.</span> Responsable</h3>
-        <p>El responsable del tratamiento de los datos recogidos directamente por la Plataforma es
-        José Martín Cabrera Román, con domicilio en Boquerón 142, Lambaré, Paraguay.
-        Contacto para temas de privacidad: josecabreraroman91@gmail.com.</p>
+        <h3><span class="num">1.</span> Quién es el responsable</h3>
+        <p>El responsable de los datos que recibimos directamente es José Martín Cabrera Román, con domicilio en Boquerón 142, Lambaré, Paraguay. Para temas de privacidad, escribinos por <a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a> o por el <a href="/#contacto">formulario de orbepy.com</a>.</p>
       </section>
 
       <section class="cl" id="p2">
-        <h3><span class="num">2.</span> Marco legal</h3>
-        <p>Tratamos los datos personales conforme a la normativa paraguaya vigente en materia de protección y privacidad
-        de datos, incluida la <strong>Ley N° 1682/2001</strong> y sus modificatorias.
-        <em style="color:var(--ink-faint)">(La normativa de protección de datos en Paraguay puede actualizarse; conviene confirmar la vigente al momento de publicar.)</em></p>
+        <h3><span class="num">2.</span> Qué normas seguimos</h3>
+        <p>Tratamos los datos personales conforme a las normas vigentes. Tomamos como guía la <strong>Ley N.º 7593/2025, de Protección de Datos Personales</strong>, incluso para lo que esa ley todavía no exige.</p>
       </section>
 
       <section class="cl" id="p3">
-        <h3><span class="num">3.</span> Roles: quién responde por qué datos</h3>
-        <div class="key">
-          <strong>Distinción importante.</strong> Respecto de los datos de los contribuyentes que el estudio carga en la
-          Plataforma, <strong>el Cliente actúa como responsable del tratamiento</strong> (decide qué datos carga y para qué),
-          y <strong>OrbePy actúa como encargado del tratamiento</strong> (los procesa por cuenta del Cliente, solo para prestar el servicio).
-        </div>
-        <p>Respecto de los datos que OrbePy recoge directamente del Cliente (como el correo de registro o los datos de
-        facturación), OrbePy actúa como responsable.</p>
+        <h3><span class="num">3.</span> Quién responde por qué datos</h3>
+        <div class="key"><strong>Los datos que carga el Cliente.</strong> El comercio o el estudio decide qué datos carga y para qué: es el <strong>responsable</strong>. Orbe los trata por su cuenta y solo para prestar el servicio: es el <strong>encargado</strong>.</div>
+        <p>Por los datos que nos da el Cliente al registrarse, contratar o escribirnos, el responsable es Orbe.</p>
+        <p>Si sos cliente de un comercio o de un estudio que usa Orbe, pedile primero a ellos lo que necesites sobre tus datos. Si nos escribís a nosotros, les pasamos el pedido.</p>
       </section>
 
       <section class="cl" id="p4">
         <h3><span class="num">4.</span> Qué datos tratamos</h3>
         <ul>
-          <li><strong>Datos de cuenta:</strong> correo electrónico y credenciales de acceso.</li>
-          <li><strong>Datos de facturación:</strong> los necesarios para procesar el pago de la suscripción.</li>
-          <li><strong>Datos operativos (cargados por el Cliente):</strong> RUC, razón social, comprobantes e información fiscal de los contribuyentes que el estudio gestiona.</li>
-          <li><strong>Datos técnicos:</strong> información mínima de uso necesaria para el funcionamiento y la seguridad.</li>
+          <li><strong>De quien se registra:</strong> nombre, correo, nombre del negocio, RUC y plan. La contraseña se guarda cifrada y no la podemos ver. En el registro de Orbe Gestión guardamos también una huella técnica de la conexión, para frenar abusos, y la fecha y la versión de los términos que aceptaste.</li>
+          <li><strong>De los Usuarios:</strong> nombre, correo, perfil, local y un historial de quién hizo o cambió cada cosa.</li>
+          <li><strong>En Orbe Gestión, de los clientes y proveedores del comercio:</strong> nombre, RUC o cédula, teléfono, correo, dirección, límite de crédito, compras, deudas y pagos. Si el comercio conecta su tienda online, también los datos de cada pedido: contacto, entrega y notas.</li>
+          <li><strong>En Orbe Tributa, de los contribuyentes del estudio:</strong> RUC, razón social, comprobantes e información fiscal.</li>
+          <li><strong>De quien nos escribe:</strong> lo que nos manda por WhatsApp o por el formulario.</li>
+          <li><strong>Datos técnicos:</strong> los registros que necesitan nuestros proveedores para funcionar y dar seguridad, que pueden incluir la dirección IP.</li>
         </ul>
+        <p>No guardamos números de tarjeta. Para completar un nombre a partir del RUC se consultan datos públicos de contribuyentes; en Orbe Tributa, a través de un servicio externo que recibe solo el RUC.</p>
       </section>
 
       <section class="cl" id="p5">
-        <h3><span class="num">5.</span> Para qué usamos los datos</h3>
-        <p>Usamos los datos para prestar y mantener el servicio, autenticar el acceso, procesar los pagos, brindar
-        soporte, cumplir obligaciones legales y proteger la seguridad de la Plataforma. <strong>No vendemos los datos
-        ni los usamos con fines ajenos a la prestación del servicio.</strong></p>
+        <h3><span class="num">5.</span> Para qué los usamos</h3>
+        <p>Para prestar y mantener el servicio, permitir el ingreso, mandar los correos de la cuenta y los avisos que actives, cobrar, dar soporte, cumplir la ley y cuidar la seguridad. <strong>No vendemos los datos ni los usamos para publicidad de terceros.</strong></p>
       </section>
 
       <section class="cl" id="p6">
-        <h3><span class="num">6.</span> Dónde se almacenan</h3>
-        <p>Los datos se alojan en infraestructura de nube provista por Supabase, con servidores ubicados en Estados Unidos.
-        Al usar la Plataforma, el Cliente acepta que sus datos puedan almacenarse y procesarse en dicha ubicación,
-        con las medidas de seguridad descritas más abajo.</p>
+        <h3><span class="num">6.</span> Dónde se guardan</h3>
+        <ul>
+          <li><strong>Orbe Gestión:</strong> en servidores de Supabase en San Pablo, Brasil.</li>
+          <li><strong>Orbe Tributa:</strong> en servidores de Supabase en Estados Unidos. Además queda una copia de trabajo en el navegador que usás: no lo uses en una computadora compartida sin cerrar la sesión.</li>
+          <li><strong>Copias de seguridad:</strong> hacemos copias de la base de Orbe Gestión, que se guardan en un equipo de Orbe, para poder recuperarla si algo falla.</li>
+        </ul>
+        <p>Eso significa que los datos pueden guardarse y procesarse fuera del país.</p>
       </section>
 
       <section class="cl" id="p7">
         <h3><span class="num">7.</span> Seguridad</h3>
-        <p>Aplicamos medidas técnicas para proteger los datos, incluida la separación estricta de la información de cada
-        cuenta mediante seguridad a nivel de fila (de modo que un estudio no pueda ver los datos de otro) y el cifrado de
-        la información en tránsito. Ningún sistema es infalible, pero trabajamos para reducir los riesgos de forma razonable.</p>
+        <p>Los datos de cada cuenta están separados: un comercio o un estudio no puede ver los de otro. La información viaja cifrada y cada Usuario ve solo lo que le permite su perfil. Ningún sistema es infalible. Si hay un incidente que afecte tus datos, te avisamos y te contamos qué hicimos.</p>
       </section>
 
       <section class="cl" id="p8">
-        <h3><span class="num">8.</span> Conservación y eliminación</h3>
-        <p>Conservamos los datos mientras la cuenta esté activa y durante el plazo adicional que exija la normativa
-        aplicable. Tras la baja del servicio, los datos operativos del Cliente se eliminan dentro de un plazo razonable
-        (por ejemplo, 30 días), salvo que una norma exija conservarlos por más tiempo.</p>
+        <h3><span class="num">8.</span> Cuánto tiempo los guardamos</h3>
+        <ul>
+          <li><strong>Con la cuenta activa:</strong> todo el tiempo que la uses.</li>
+          <li><strong>Si la prueba o el plan vencen, o te das de baja:</strong> bloqueamos el acceso y guardamos los datos <strong>90 días</strong>, por si volvés o querés una copia. Después los borramos.</li>
+          <li><strong>Si querés que los borremos antes:</strong> pedilo y lo hacemos.</li>
+          <li><strong>Pedidos de registro sin confirmar:</strong> los borramos después de unos 7 días.</li>
+        </ul>
+        <p>Podemos guardar por más tiempo lo que exija la ley. En las copias de seguridad los datos pueden quedar un tiempo más, hasta que esas copias se reemplacen. En Orbe Gestión el historial conserva el valor anterior de lo que se modifica: corregir un dato no lo borra del historial.</p>
       </section>
 
       <section class="cl" id="p9">
-        <h3><span class="num">9.</span> Terceros que nos ayudan</h3>
-        <p>Para funcionar, la Plataforma se apoya en proveedores que actúan como encargados: Supabase (base de datos y
-        autenticación), el procesador de pagos que se utilice (procesamiento de pagos) y el proveedor de alojamiento del sitio.
-        Solo comparten datos en la medida necesaria para prestar su función, y no los usan para fines propios ajenos al servicio.</p>
+        <h3><span class="num">9.</span> Quiénes nos ayudan</h3>
+        <p>Usamos estos proveedores, que reciben solo lo necesario para su función:</p>
+        <ul>
+          <li><strong>Supabase:</strong> base de datos e ingreso a las cuentas.</li>
+          <li><strong>Cloudflare y GitHub:</strong> publican las páginas y los sistemas.</li>
+          <li><strong>Resend:</strong> manda los correos.</li>
+          <li><strong>Google:</strong> recibe los mensajes del formulario y permite entrar a Orbe Tributa con una cuenta de Google, si elegís esa opción. La página también usa sus tipografías.</li>
+          <li><strong>WhatsApp:</strong> si nos escribís por ahí.</li>
+        </ul>
+        <p><strong>Inteligencia artificial:</strong> Orbe no manda tus datos de Orbe Gestión a ninguna por su cuenta. Solo si el dueño conecta la suya, esa inteligencia artificial puede leer o hacer lo que el dueño le permitió, hasta que corte la conexión.</p>
       </section>
 
       <section class="cl" id="p10">
         <h3><span class="num">10.</span> Tus derechos</h3>
-        <p>El Cliente y los titulares de los datos pueden solicitar el acceso, la rectificación, la actualización o la
-        supresión de sus datos personales, así como consultar cómo los tratamos, escribiendo a josecabreraroman91@gmail.com.
-        Atenderemos las solicitudes conforme a la normativa aplicable.</p>
+        <p>Podés pedir ver tus datos, corregirlos, actualizarlos, borrarlos, recibir una copia u oponerte a un uso. Es gratis. Escribinos por <a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a> o por el <a href="/#contacto">formulario de orbepy.com</a>. Respondemos en un plazo de hasta <strong>30 días</strong>. Antes podemos pedirte algo que confirme que sos vos.</p>
+        <p><strong>Para llevarte tus datos de Orbe Gestión:</strong> con la cuenta activa podés bajar productos y stock en Excel, y los reportes en CSV. Si tu acceso ya venció, pedinos la copia dentro de los 90 días.</p>
       </section>
 
       <section class="cl" id="p11">
         <h3><span class="num">11.</span> Cookies</h3>
-        <p>La Plataforma utiliza únicamente las cookies y el almacenamiento local técnicamente necesarios para mantener la
-        sesión iniciada y el correcto funcionamiento. No usamos cookies con fines publicitarios.</p>
+        <p>Usamos solo las cookies y el almacenamiento del navegador que hacen falta para mantener la sesión y que todo funcione. No usamos cookies de publicidad.</p>
       </section>
 
       <section class="cl" id="p12">
         <h3><span class="num">12.</span> Cambios en esta política</h3>
-        <p>Podemos actualizar esta Política para reflejar cambios en el servicio o en la normativa. Publicaremos la versión
-        vigente en este sitio, con su fecha de actualización.</p>
+        <p>Podemos actualizar esta Política por cambios en el servicio o en las normas. La versión vigente está siempre en esta página, con su fecha.</p>
         <a class="backtop" href="#priv">↑ Volver al inicio</a>
       </section>
     </div>
   </div>
 
   <footer>
-    <b>OrbePy</b> · Documento base — requiere revisión legal antes de su publicación · Paraguay
+    <b>Orbe</b> · <a href="/">orbepy.com</a>
   </footer>
 </body>
 </html>
