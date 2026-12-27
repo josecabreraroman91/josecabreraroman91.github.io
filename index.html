@@ -70,379 +70,8 @@
   ]
 }
 </script>
-
-<style>
-/* ============================================================
-   ESTILO
-   Fondo claro, fotos y capturas reales del producto, letra de
-   sistema para el texto y Space Grotesk solo en los títulos.
-   El lima de la marca va en el logo y en detalles chicos.
-   ============================================================ */
-:root{
-  --ink:#14161f; --mut:#555b6b; --dim:#8a8f9c;
-  --bg:#ffffff; --alt:#f5f5f1; --line:#e3e4de; --line2:#d3d5cd;
-  --espacio:#0b0e1a; --lime:#c8ff4d; --lime-osc:#4d6b00;
-  --coral:#e2553a; --cyan:#0f8f8a; --azul:#1f4e9e;
-  --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --text:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:var(--text);color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.12}
-.wrap{width:min(1160px,100% - 48px);margin:0 auto}
-section{padding:96px 0}
-.alt{background:var(--alt)}
-.etq{display:block;font-size:15px;font-weight:600;margin-bottom:12px}
-.etq.gestion{color:var(--azul)} .etq.tributa{color:var(--cyan)} .etq.medida{color:var(--lime-osc)}
-h2{font-size:clamp(30px,3.6vw,44px)}
-.lead{font-size:18.5px;color:var(--mut);max-width:620px;margin-top:16px}
-
-/* botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:15.5px;
-  padding:13px 22px;border-radius:8px;border:1px solid transparent;transition:background .15s,border-color .15s;white-space:nowrap}
-.btn svg{width:18px;height:18px;flex:none}
-.btn-dark{background:var(--espacio);color:#fff}
-.btn-dark:hover{background:#262b3d}
-.btn-line{border-color:var(--line2);color:var(--ink);background:#fff}
-.btn-line:hover{border-color:var(--ink)}
-.btn-lime{background:var(--lime);color:var(--espacio)}
-.btn-lime:hover{background:#d6ff78}
-.btn-blanco{border-color:rgba(255,255,255,.35);color:#fff}
-.btn-blanco:hover{border-color:#fff}
-.btn-grande{padding:15px 26px;font-size:16.5px}
-.flecha{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:1px}
-.flecha:hover{opacity:.75}
-
-/* navegación */
-#nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-#nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.02em}
-.iso{width:32px;height:32px;border-radius:50%;background:var(--espacio);display:grid;place-items:center;flex:none}
-.iso svg{width:22px;height:22px}
-.nmenu{display:flex;gap:26px;margin-left:12px}
-.nmenu a{font-size:15px;color:var(--mut);font-weight:500}
-.nmenu a:hover{color:var(--ink)}
-.nbtns{margin-left:auto;display:flex;align-items:center;gap:10px}
-.nbtns .btn{padding:10px 16px;font-size:14.5px}
-.nbtns .wa-txt{font-size:14.5px;font-weight:500;color:var(--mut);margin-right:6px}
-.nbtns .wa-txt:hover{color:var(--ink)}
-/* menús de Ingresar y Probar gratis */
-.acceso{position:relative}
-.acceso > button{display:inline-flex;align-items:center;gap:6px}
-.acceso > button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-.acceso.abierto > button svg{transform:rotate(180deg)}
-.desp{display:none;position:absolute;right:0;top:calc(100% + 8px);width:300px;background:#fff;border:1px solid var(--line2);border-radius:10px;box-shadow:0 18px 40px -18px rgba(20,22,31,.35);padding:6px;z-index:60}
-.acceso.abierto .desp{display:block}
-.desp a{display:block;padding:12px 14px;border-radius:7px}
-.desp a:hover{background:var(--alt)}
-.desp b{display:block;font-size:15px}
-.desp small{display:block;font-size:13.5px;color:var(--mut)}
-.ing-movil{display:none;margin-left:auto;font-weight:600;font-size:15px;padding:10px 14px;border:1px solid var(--line2);border-radius:8px}
-.burger{display:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line2)}
-.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto}
-#panel{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:#fff;z-index:49;padding:16px 24px;overflow:auto}
-#panel.show{display:block}
-#panel a.pl{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
-#panel .pbtns{display:grid;gap:10px;margin-top:24px}
-#panel h6{font-size:13.5px;color:var(--dim);font-weight:600;margin:28px 0 4px}
-#panel .pacc a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-#panel .pacc b{display:block;font-size:17px}
-#panel .pacc small{display:block;font-size:14px;color:var(--mut)}
-#panel .pacc .pronto{color:var(--coral)}
-.ya-cuenta{font-size:15px;color:var(--mut);margin-top:14px}
-.ya-cuenta a{color:var(--ink);font-weight:600;border-bottom:1.5px solid currentColor}
-
-/* portada */
-.hero{padding:64px 0 88px}
-.hero-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(38px,4.6vw,60px);letter-spacing:-.03em}
-.hero .lead{font-size:19px;margin-top:20px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .nota{margin-top:18px;font-size:14.5px;color:var(--dim)}
-.foto-hero .foto{border-radius:12px;overflow:hidden;aspect-ratio:3/2}
-.foto-hero .foto img{width:100%;height:100%;object-fit:cover}
-.marco{background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(20,22,31,.28)}
-.marco .barra{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);background:#fafaf8}
-.marco .barra i{width:8px;height:8px;border-radius:50%;background:#d9dad4}
-.marco img{width:100%}
-.pie-foto{font-size:13.5px;color:var(--dim);margin-top:10px}
-
-/* lo que incluye */
-.incluye{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
-.incluye ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.incluye b{display:block;font-family:var(--display);font-weight:600;font-size:17px}
-.incluye span{font-size:15px;color:var(--mut)}
-
-/* servicios */
-.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line2)}
-.serv{padding:32px 32px 8px 0}
-.serv + .serv{padding-left:32px;border-left:1px solid var(--line)}
-.serv h3{font-size:24px}
-.serv p{color:var(--mut);margin:12px 0 20px}
-.serv .desde{font-size:15px;color:var(--mut);margin-bottom:18px}
-.serv .desde b{font-family:var(--display);font-size:22px;color:var(--ink);font-weight:600}
-
-/* bloques texto + imagen */
-.fila{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;margin-top:88px}
-.fila.inv{grid-template-columns:1.1fr .9fr}
-.fila.inv .txt{order:2}
-.fila h3{font-size:clamp(24px,2.4vw,30px)}
-.fila p{color:var(--mut);margin-top:14px}
-.lista{list-style:none;margin-top:20px}
-.lista li{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
-.lista li:last-child{border-bottom:1px solid var(--line)}
-
-/* el celular con la tienda de ejemplo */
-.tel-zona{display:flex;justify-content:center;background:#eef0ea;border-radius:12px;padding:40px 20px}
-.tel{width:270px;border-radius:34px;background:#14161f;padding:9px;box-shadow:0 24px 50px -24px rgba(20,22,31,.5)}
-.pant{border-radius:26px;overflow:hidden;background:#fff;color:#1c2333;font-size:11px;line-height:1.35}
-.t-anuncio{background:#1e3a6e;color:#fff;text-align:center;font-weight:600;font-size:9.5px;padding:7px 6px}
-.t-cab{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid #eef0f4}
-.t-logo{width:22px;height:22px;border-radius:6px;background:#f0a20b;color:#1c2333;display:grid;place-items:center;font-weight:800;font-size:9px}
-.t-nom{font-weight:700;font-size:12px;flex:1}
-.t-banner{position:relative;height:92px;overflow:hidden}
-.t-banner img{width:100%;height:100%;object-fit:cover}
-.t-banner span{position:absolute;left:10px;bottom:9px;right:40%;color:#fff;font-weight:700;font-size:11.5px;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.t-tit{display:flex;justify-content:space-between;align-items:baseline;padding:11px 12px 6px}
-.t-tit b{font-size:12px}
-.t-tit small{color:#1e3a6e;font-weight:600;font-size:9.5px}
-.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
-.t-prod{border:1px solid #eef0f4;border-radius:9px;padding:6px;position:relative}
-.t-prod img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#f4f5f8}
-.t-prod p{font-size:9.5px;margin:5px 0 2px;min-height:25px}
-.t-prod b{font-size:10.5px}
-.t-prod em{position:absolute;top:9px;left:9px;background:#f0a20b;color:#1c2333;font-style:normal;font-weight:800;font-size:8.5px;padding:2px 5px;border-radius:4px;z-index:1}
-
-/* propuesta de la IA (tabla simple) */
-.caja{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:22px}
-.caja .cab{font-size:14.5px;color:var(--mut);margin-bottom:12px}
-.caja .cab b{color:var(--ink)}
-.caja table{width:100%;border-collapse:collapse;font-size:14.5px}
-.caja th{text-align:left;font-weight:500;color:var(--dim);font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
-.caja td{padding:11px 0;border-bottom:1px solid var(--line)}
-.caja td s{color:var(--dim)}
-.caja td.nv{font-weight:600}
-.caja .acc{display:flex;gap:10px;margin-top:16px}
-.caja .acc span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:7px}
-.caja .acc .ok{background:var(--coral);color:#fff}
-.caja .acc .no{border:1px solid var(--line2)}
-
-/* pasos */
-.pasos{margin-top:88px;padding-top:40px;border-top:1px solid var(--line2)}
-.pasos h3{font-size:24px}
-.pasos ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:28px;counter-reset:p}
-.pasos li{counter-increment:p}
-.pasos li::before{content:counter(p) '.';font-family:var(--display);font-weight:600;font-size:18px;color:var(--dim);display:block;margin-bottom:6px}
-.pasos b{display:block;font-size:16.5px}
-.pasos span{color:var(--mut);font-size:15px}
-.cierre-bloque{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:40px}
-.cierre-bloque small{color:var(--dim);font-size:14.5px;margin-left:6px}
-
-/* Tributa */
-.foto-redonda{border-radius:12px;overflow:hidden}
-.foto-redonda img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.validacion{margin-top:-64px;margin-left:40px;position:relative}
-.val-fila{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.val-fila:last-of-type{border-bottom:0}
-.val-fila small{display:block;color:var(--dim);font-size:12.5px}
-.val-fila .d{width:8px;height:8px;border-radius:50%}
-.d.ok{background:#2e9e5b} .d.wa{background:#d99a1c} .d.ba{background:#d64545}
-.val-fila .m{font-variant-numeric:tabular-nums;font-weight:500}
-.reg{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2);font-size:14px}
-.reg b{display:block}
-.reg small{color:var(--mut)}
-
-/* a medida */
-.med-lista{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:28px}
-.med-lista b{display:block;font-family:var(--display);font-weight:600;font-size:18px}
-.med-lista span{color:var(--mut);font-size:15.5px}
-.rubros{margin-top:28px;font-size:15.5px;color:var(--mut)}
-.rubros b{color:var(--ink)}
-.proceso{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px;padding-top:36px;border-top:1px solid var(--line2);counter-reset:p}
-.proceso li{counter-increment:p}
-.proceso li::before{content:counter(p) '.';font-family:var(--display);font-weight:600;font-size:18px;color:var(--dim);display:block;margin-bottom:6px}
-.proceso b{display:block}
-.proceso span{color:var(--mut);font-size:15px}
-
-/* Gestión: todo lo que hace, en grupos */
-.sirve{margin-top:72px;font-size:19px;color:var(--mut);max-width:62ch}
-.sirve b{color:var(--ink)}
-.sirve + .hace{margin-top:40px}
-.entrar{background:var(--azul);color:#fff}
-.entrar .etq{color:#fff}
-.entrar .lead{color:rgba(255,255,255,.85)}
-.entrar-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
-.entrar ol{list-style:none;counter-reset:paso;margin-top:32px;display:grid;gap:18px}
-.entrar ol li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;column-gap:12px}
-.entrar ol li::before{content:counter(paso) ".";font-family:var(--display);font-weight:600;font-size:22px;grid-row:1/3;line-height:1.25}
-.entrar ol b{font-size:17px}
-.entrar ol span{font-size:15.5px;color:rgba(255,255,255,.82)}
-.caja-acceso{background:#fff;color:var(--ink);border-radius:12px;padding:12px 28px 28px}
-.ac-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line2);margin:0 -28px 24px}
-.ac-tabs button{font:inherit;font-size:16px;font-weight:600;padding:14px 8px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut);cursor:pointer}
-.ac-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--azul)}
-.caja-acceso form{display:grid;gap:16px}
-.caja-acceso label{display:grid;gap:6px;font-size:15px;font-weight:600}
-.caja-acceso input{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);width:100%}
-.caja-acceso input:focus{outline:2px solid var(--azul);outline-offset:1px}
-.caja-acceso .btn{width:100%;justify-content:center;margin-top:4px}
-.caja-acceso p{color:var(--mut);margin-bottom:18px}
-.caja-acceso .ac-nota{font-size:14px;margin:0}
-.capturas{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:80px}
-.capturas figure{margin:0}
-.capturas a{display:block;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
-.capturas img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0}
-.capturas figcaption{margin-top:12px;color:var(--mut);font-size:15.5px}
-.capturas figcaption b{color:var(--ink);margin-right:4px}
-.nota-cap{margin-top:14px;color:var(--mut);font-size:14px}
-.hace{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px;margin-top:88px;padding-top:40px;border-top:1px solid var(--line2)}
-.hace h3{grid-column:1/-1;font-size:24px;margin-bottom:-4px}
-.hace b{display:block;font-family:var(--display);font-weight:600;font-size:18px}
-.hace em{font-style:normal;font-weight:600;color:var(--azul)}
-.hace span{color:var(--mut);font-size:15.5px}
-
-/* precios */
-.precios-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.tabs{display:flex;gap:28px;margin-top:40px;border-bottom:1px solid var(--line2)}
-.tab{padding:12px 0;font-weight:600;font-size:16px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.periodo{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:15px}
-.periodo button{display:flex;align-items:center;gap:10px;font-weight:500}
-.periodo .sw{width:40px;height:22px;border-radius:99px;background:#cfd1ca;position:relative;transition:background .15s}
-.periodo .sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
-.periodo .sw.on{background:var(--espacio)}
-.periodo .sw.on::after{transform:translateX(18px)}
-.periodo em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--lime-osc);background:#eefbd0;padding:3px 9px;border-radius:5px}
-.planes{display:grid;gap:20px;margin-top:28px}
-.planes.n1{grid-template-columns:minmax(0,560px)}
-.planes.n3{grid-template-columns:repeat(3,1fr)}
-.planes.n4{grid-template-columns:repeat(4,1fr)}
-.plan{border:1px solid var(--line2);border-radius:10px;padding:28px 24px;display:flex;flex-direction:column;background:#fff;position:relative}
-.plan.dest{border:2px solid var(--espacio);padding:27px 23px}
-.plan .cinta{position:absolute;top:-12px;left:22px;background:var(--espacio);color:#fff;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:5px}
-.plan h3{font-size:21px}
-.plan .para{color:var(--mut);font-size:14.5px;margin-top:4px;min-height:44px}
-.plan .precio{margin-top:16px;font-size:15px;color:var(--mut)}
-.plan .precio b{font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
-.plan .nota{font-size:13.5px;color:var(--dim);min-height:21px;margin-top:2px}
-.plan .nota em{font-style:normal;color:var(--lime-osc);font-weight:600}
-.plan ul{list-style:none;margin:20px 0 24px;flex:1}
-.plan li{display:flex;gap:9px;font-size:14.5px;padding:5px 0}
-.plan li svg{width:16px;height:16px;flex:none;margin-top:3px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.plan .btn{width:100%}
-.extras{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px}
-.extras.dos{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
-.extras h4{font-size:17px;margin-bottom:8px}
-.extras ul{list-style:none}
-.extras li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.extras li:first-child{border-top:0}
-.extras li b{white-space:nowrap;font-weight:600}
-.letra{font-size:14px;color:var(--dim);margin-top:18px}
-
-/* preguntas */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-.faq details{border-bottom:1px solid var(--line2)}
-.faq details:first-child{border-top:1px solid var(--line2)}
-.faq summary{list-style:none;cursor:pointer;padding:20px 32px 20px 0;font-weight:600;font-size:17px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:4px;top:16px;font-size:24px;font-weight:400;color:var(--mut)}
-.faq details[open] summary::after{content:'–'}
-.faq details p{color:var(--mut);padding:0 32px 20px 0}
-
-/* cierre */
-.final{background:var(--espacio);color:#fff}
-.final h2{font-size:clamp(30px,3.6vw,46px);max-width:720px}
-.final p{color:#b7bccb;font-size:18px;margin-top:16px;max-width:620px}
-.final .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.final .linea{font-size:15px;margin-top:24px}
-.final .linea a{color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.4)}
-
-/* pie */
-.foot{padding:56px 0 32px;font-size:15px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.foot h5{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:12px}
-.foot ul{list-style:none}
-.foot li{padding:4px 0}
-.foot li a:hover{text-decoration:underline}
-.foot .d{color:var(--mut);margin-top:12px;max-width:280px}
-.foot .base{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
-
-/* botón flotante de WhatsApp */
-.wa-flot{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
-.wa-flot svg{width:30px;height:30px;fill:#fff}
-.wa-ico{width:18px;height:18px}
-
-/* formulario */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(11,14,26,.55);display:grid;place-items:center;padding:20px}
-.modal[hidden]{display:none}
-.modal-caja{width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:12px;padding:28px}
-.modal-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}
-.modal-top h2{font-size:26px}
-.modal-top p{color:var(--mut);font-size:15px;margin-top:4px}
-.cerrar{width:38px;height:38px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
-.cerrar svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
-.campo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.campo label{font-size:14px;font-weight:600}
-.campo label i{font-weight:400;color:var(--dim);font-style:normal}
-.campo input,.campo textarea{font:inherit;font-size:15.5px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:11px 13px;outline:none}
-.campo input:focus,.campo textarea:focus{border-color:var(--ink)}
-.campo textarea{min-height:110px;resize:vertical}
-.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-#btnEnviar{width:100%}
-.aviso{display:none;margin-top:12px;font-size:14.5px;padding:10px 12px;border-radius:8px}
-.aviso.ver{display:block}
-.aviso.bien{background:#e6f6ec;color:#1d6b3c}
-.aviso.mal{background:#fdeaea;color:#9b2c2c}
-.aviso a{text-decoration:underline}
-.modal-pie{font-size:14px;color:var(--mut);margin-top:16px;text-align:center}
-.modal-pie a{font-weight:600;text-decoration:underline}
-
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-/* tablet y celular */
-@media (max-width:1100px){
-  .nmenu,.nbtns{display:none}
-  .burger{display:block}
-  .ing-movil{display:block}
-  .hero-grid,.fila,.fila.inv,.faq-grid{grid-template-columns:1fr;gap:40px}
-  .fila.inv .txt{order:0}
-  .planes.n4{grid-template-columns:repeat(2,1fr)}
-  .planes.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .validacion{margin-right:0}
-}
-@media (max-width:760px){
-  section{padding:72px 0}
-  .hero{padding:32px 0 64px}
-  .incluye ul{grid-template-columns:1fr 1fr}
-  .serv-grid{grid-template-columns:1fr}
-  .serv,.serv + .serv{padding:28px 0;border-left:0;border-top:1px solid var(--line)}
-  .serv:first-child{border-top:0}
-  .fila{margin-top:64px}
-  .pasos ol,.proceso{grid-template-columns:1fr 1fr;gap:24px}
-  .med-lista{grid-template-columns:1fr}
-  .capturas{grid-template-columns:1fr;gap:28px;margin-top:56px}
-  .entrar-grid{grid-template-columns:1fr;gap:40px}
-  .caja-acceso{padding:8px 20px 24px}
-  .ac-tabs{margin:0 -20px 20px}
-  .hace{grid-template-columns:1fr;gap:24px;margin-top:64px}
-  .planes.n3,.planes.n4{grid-template-columns:1fr}
-  .plan .para{min-height:0}
-  .validacion{margin:16px 0 0}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .tabs{gap:20px;overflow-x:auto}
-  .tab{white-space:nowrap}
-  .extras.dos{grid-template-columns:1fr}
-  .extras li{flex-direction:column;gap:2px}
-}
-@media (max-width:420px){
-  .hero .cta .btn{width:100%}
-  .incluye ul,.pasos ol,.proceso{grid-template-columns:1fr}
-}
-</style></head><body>
+<link rel="stylesheet" href="/web/orbe.css?v=1">
+</head><body data-producto="">
 
 <!-- Ícono de WhatsApp reutilizable -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -451,12 +80,11 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 </svg>
 
 <header id="nav"><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Orbe, inicio"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</a>
+  <a class="logo" href="/" aria-label="Orbe, inicio"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</a>
   <nav class="nmenu" aria-label="Principal">
-    <a href="#gestion">Para comercios</a>
-    <a href="#tributa">Para contadores</a>
-    <a href="#medida">A medida</a>
-    <a href="#precios">Precios</a>
+    <a href="/gestion/">Para comercios</a>
+    <a href="/tributa/">Para contadores</a>
+    <a href="/a-medida/">A medida</a>
     <a href="#preguntas">Preguntas</a>
   </nav>
   <div class="nbtns">
@@ -465,14 +93,14 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <button class="btn btn-line" type="button" aria-expanded="false" aria-controls="despIngresar">Ingresar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="desp" id="despIngresar">
         <a href="https://gestion.orbepy.com"><b>Orbe Gestión</b><small>El sistema para comercios</small></a>
-        <a href="app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
+        <a href="/app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
       </div>
     </div>
     <div class="acceso">
       <button class="btn btn-dark" type="button" aria-expanded="false" aria-controls="despProbar">Probar gratis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="desp" id="despProbar">
-        <a href="#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
-        <a href="app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
+        <a href="/gestion/#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
+        <a href="/app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
       </div>
     </div>
   </div>
@@ -481,20 +109,19 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 </div></header>
 
 <div id="panel">
-  <a class="pl" href="#gestion">Sistema para comercios</a>
-  <a class="pl" href="#tributa">Sistema para contadores</a>
-  <a class="pl" href="#medida">Software a medida</a>
-  <a class="pl" href="#precios">Precios</a>
+  <a class="pl" href="/gestion/">Sistema para comercios</a>
+  <a class="pl" href="/tributa/">Sistema para contadores</a>
+  <a class="pl" href="/a-medida/">Software a medida</a>
   <a class="pl" href="#preguntas">Preguntas</a>
   <h6 id="panelIngresar">Ingresar</h6>
   <div class="pacc">
       <a href="https://gestion.orbepy.com"><b>Orbe Gestión</b><small>El sistema para comercios</small></a>
-      <a href="app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
+      <a href="/app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
   </div>
   <h6>Probar gratis</h6>
   <div class="pacc">
-      <a href="#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
-      <a href="app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
+      <a href="/gestion/#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
+      <a href="/app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
   </div>
   <div class="pbtns">
     <a class="btn btn-line btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg class="wa-ico" fill="currentColor"><use href="#i-wa"/></svg>Hablar por WhatsApp</a>
@@ -508,212 +135,52 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <h1>Software para vender más y trabajar menos.</h1>
     <p class="lead">Ventas, caja y stock para tu comercio, el sistema que prepara el IVA de tus clientes, y programas a medida para lo que hoy hacés a mano.</p>
     <div class="cta">
-      <a class="btn btn-dark btn-grande" href="#probar">Probar Orbe Gestión gratis</a>
-      <a class="btn btn-line btn-grande" href="#precios">Ver planes y precios</a>
+      <a class="btn btn-dark btn-grande" href="/gestion/#probar">Probar Orbe Gestión gratis</a>
+      <a class="btn btn-line btn-grande" href="#servicios">Ver los productos</a>
     </div>
-    <p class="nota">En la foto: Orbe Gestión, el sistema para comercios. 30 días de prueba gratis.</p>
+    <p class="nota">30 días gratis, sin tarjeta.</p>
   </div>
   <div class="foto-hero">
-    <div class="foto"><img src="img/gestion-notebook.webp" alt="Notebook en el mostrador de una tienda con la pantalla de ventas de Orbe Gestión" width="1600" height="1067" fetchpriority="high"></div>
+    <div class="foto"><img src="/img/gestion-notebook.webp" alt="Notebook en el mostrador de una tienda con la pantalla de ventas de Orbe Gestión" width="1600" height="1067" fetchpriority="high"></div>
   </div>
 </div></section>
 
-<div class="wrap incluye" aria-label="Lo que incluye"><ul>
-  <li><b>Precios claros</b><span>Sabés cuánto pagás antes de empezar.</span></li>
-  <li><b>30 días de prueba</b><span>En Orbe Gestión y Orbe Tributa.</span></li>
-  <li><b>Sin contrato</b><span>En Orbe Tributa cambiás de plan o cancelás cuando quieras.</span></li>
-  <li><b>Soporte por WhatsApp</b><span>Con gente que conoce el sistema.</span></li>
-</ul></div>
-
-<!-- ===================== LOS SERVICIOS ===================== -->
+<!-- ===================== LOS PRODUCTOS ===================== -->
 <section class="alt" id="servicios"><div class="wrap">
-  <h2>Elegí por dónde empezar</h2>
-  <p class="lead">Podés usar uno solo o combinarlos.</p>
-  <div class="serv-grid">
-    <div class="serv">
-      <span class="etq gestion">Orbe Gestión</span>
-      <h3>El sistema para tu comercio</h3>
-      <p>Vendés, cerrás la caja y sabés qué te queda en cada depósito. Para un local o para varios.</p>
-      <div class="desde">Desde <b data-desde="gestion">Gs. 150.000</b></div>
-      <a class="flecha" href="#gestion">Ver Orbe Gestión</a>
-    </div>
-    <div class="serv">
-      <span class="etq tributa">Orbe Tributa</span>
-      <h3>El sistema para contadores</h3>
-      <p>Importás los comprobantes, validás los errores y sacás el REG y los libros de IVA de todos tus clientes.</p>
-      <div class="desde">Desde <b data-desde="tributa">Gs. 150.000</b></div>
-      <a class="flecha" href="#tributa">Ver Orbe Tributa</a>
-    </div>
-    <div class="serv">
-      <span class="etq medida">Software a medida</span>
-      <h3>Hecho para tu negocio</h3>
-      <p>Sistemas, automatizaciones, asistentes de WhatsApp con IA y páginas web, para cómo trabajás vos.</p>
-      <div class="desde"><b data-desde="medida">Presupuesto sin cargo</b></div>
-      <a class="flecha" href="#medida">Ver software a medida</a>
-    </div>
-  </div>
-</div></section>
-
-<!-- ===================== ORBE GESTIÓN ===================== -->
-<section id="gestion"><div class="wrap">
-  <div class="fila" style="margin-top:0">
-    <div class="txt">
-      <span class="etq gestion">Orbe Gestión · para comercios</span>
-      <h2>El programa para manejar tu negocio.</h2>
-      <p class="lead">Vendés, y el sistema descuenta el stock y anota el cobro. En cualquier momento sabés cuánto vendiste, cuánto ganaste, cuánto stock te queda y quién te debe.</p>
-      <ul class="lista">
-        <li><b>Vendé en caja:</b> al contado o a crédito, con un talonario por caja</li>
-        <li><b>Cerrá la caja:</b> ves lo que tendría que haber y lo que hay</li>
-        <li><b>Controlá el stock:</b> por depósito y por talle, con traspasos e inventario</li>
-        <li><b>Mirá la ganancia:</b> reportes de lo que vendés y lo que te deja</li>
-      </ul>
-      <div class="cierre-bloque" style="margin-top:28px">
-        <a class="btn btn-dark btn-grande" href="#probar">Probar 30 días gratis</a>
-        <a class="flecha" href="#precios" data-tab-ir="gestion">Ver precios</a>
+  <h2>¿Qué necesitás?</h2>
+  <p class="lead">Elegí tu caso y mirá cómo funciona y cuánto sale.</p>
+  <div class="prods">
+    <article class="prod">
+      <img src="/img/foto-gestion.webp" alt="Vendedor registrando una venta en una notebook, en el mostrador de su comercio" width="1600" height="1067" loading="lazy">
+      <div class="cuerpo">
+        <span class="etq gestion">Orbe Gestión</span>
+        <h3>Tengo un comercio</h3>
+        <p>Vendés, cerrás la caja y sabés qué te queda en cada depósito. Para un local o para varios.</p>
+        <div class="desde">Desde <b data-desde="gestion">Gs. 150.000</b></div>
+        <a class="btn btn-line" href="/gestion/">Ver Orbe Gestión</a>
       </div>
-      <p class="ya-cuenta">¿Ya usás Orbe Gestión? <a href="https://gestion.orbepy.com">Ingresá</a></p>
-    </div>
-    <div class="foto-redonda"><img src="img/foto-gestion.webp" alt="Vendedor registrando una venta en una notebook, en el mostrador de su comercio" width="1600" height="1067" loading="lazy"></div>
-  </div>
-  <div class="capturas">
-    <figure><a href="img/captura-gestion-venta.webp" target="_blank" rel="noopener"><img src="img/captura-gestion-venta.webp" alt="Pantalla de venta en caja de Orbe Gestión: cuatro productos, cobro en efectivo y total" width="1140" height="760" loading="lazy"></a><figcaption><b>La venta</b> Buscás el producto o pasás el lector, y cobrás.</figcaption></figure>
-    <figure><a href="img/captura-gestion-stock.webp" target="_blank" rel="noopener"><img src="img/captura-gestion-stock.webp" alt="Pantalla de stock de Orbe Gestión: cada producto con sus talles y la cantidad en cada depósito" width="840" height="560" loading="lazy"></a><figcaption><b>El stock</b> Cuánto hay de cada producto en cada depósito.</figcaption></figure>
-  </div>
-  <p class="nota-cap">Pantallas de Orbe Gestión con datos de ejemplo.</p>
-  <p class="sirve"><b>Sirve para</b> tiendas de ropa y calzado, ferreterías, librerías, bazares, almacenes y cualquier comercio que vende y maneja stock.</p>
-  <div class="hace">
-    <h3>Todo lo que hace</h3>
-    <div><b>Compras y proveedores</b><span>Cargás la compra, entra el stock y te queda anotado lo que tenés que pagar.</span></div>
-    <div><b>Clientes y crédito</b><span>Escribís el RUC y aparece el nombre. Ves cuánto te debe cada uno, los cobros y su recibo.</span></div>
-    <div><b>Gastos y cuentas</b><span>Lo que sale, y cuánta plata hay en cada cuenta.</span></div>
-    <div><b>Presupuestos y devoluciones</b><span>Con el stock siempre al día.</span></div>
-    <div><b>Productos desde Excel</b><span>Importás tu lista completa e imprimís las etiquetas.</span></div>
-    <div><b>Varios locales y usuarios</b><span>Dueño, administración, encargado y vendedor. Cada uno ve lo que le toca, y queda registrado quién hizo qué.</span></div>
-    <div><b>Consignaciones</b><span>Entregás mercadería sin facturar y sabés quién tiene qué. <em>Módulo aparte.</em></span></div>
-    <div><b>Tu tienda online</b><span>Se conecta con tu tienda. Hoy funciona con MaxTiendas. <em>Módulo aparte.</em></span></div>
-    <div><b>Inteligencia artificial</b><span>Conectás tu asistente y vos elegís qué puede ver y hacer. <em>Módulo aparte.</em></span></div>
-  </div>
-</div></section>
-
-<!-- ===================== INGRESAR O PROBAR ORBE GESTIÓN ===================== -->
-<section class="entrar" id="probar"><div class="wrap entrar-grid">
-  <div class="entrar-txt">
-    <span class="etq">Orbe Gestión</span>
-    <h2>Entrá y probalo con tu negocio.</h2>
-    <p class="lead">30 días con todos los módulos, sin tarjeta. Si no te sirve, no pagás nada.</p>
-    <ol>
-      <li><b>Dejás tus datos</b><span>Tu nombre, tu negocio y tu correo.</span></li>
-      <li><b>Cargás tus productos</b><span>A mano o desde una planilla de Excel.</span></li>
-      <li><b>Empezás a vender</b><span>Desde el primer día ves la caja y el stock.</span></li>
-    </ol>
-  </div>
-  <div class="caja-acceso">
-    <div class="ac-tabs" role="tablist" aria-label="Entrar a Orbe Gestión">
-      <button type="button" role="tab" id="ac-tab-nueva" aria-controls="ac-nueva" aria-selected="true">Quiero probar</button>
-      <button type="button" role="tab" id="ac-tab-ingresar" aria-controls="ac-ingresar" aria-selected="false" tabindex="-1">Ya tengo cuenta</button>
-    </div>
-    <div id="ac-nueva" role="tabpanel" aria-labelledby="ac-tab-nueva">
-      <form id="formPrueba">
-        <label>Tu nombre<input name="nombre" autocomplete="name" maxlength="80" required></label>
-        <label>Nombre de tu negocio<input name="negocio" autocomplete="organization" maxlength="80" required></label>
-        <label>Tu correo<input name="correo" type="email" autocomplete="email" maxlength="120" required></label>
-        <button class="btn btn-dark btn-grande" type="submit">Pedir mi prueba gratis</button>
-        <p class="ac-nota">Se abre WhatsApp con tus datos. Te creamos la cuenta y te llega un correo para elegir tu contraseña.</p>
-      </form>
-      <div id="registroDirecto" hidden>
-        <p>Creás tu cuenta en el momento, con tu correo y el nombre de tu negocio.</p>
-        <a class="btn btn-dark btn-grande" href="https://gestion.orbepy.com">Crear mi cuenta gratis</a>
+    </article>
+    <article class="prod">
+      <img src="/img/foto-contador.webp" alt="Contador revisando comprobantes en su escritorio" width="1600" height="1067" loading="lazy">
+      <div class="cuerpo">
+        <span class="etq tributa">Orbe Tributa</span>
+        <h3>Soy contador</h3>
+        <p>Importás los comprobantes, validás los errores y sacás el REG y los libros de IVA de todos tus clientes.</p>
+        <div class="desde">Desde <b data-desde="tributa">Gs. 150.000</b></div>
+        <a class="btn btn-line" href="/tributa/">Ver Orbe Tributa</a>
       </div>
-    </div>
-    <div id="ac-ingresar" role="tabpanel" aria-labelledby="ac-tab-ingresar" hidden>
-      <p>Entrá con el correo y la contraseña que elegiste. Desde ahí también podés recuperar la contraseña.</p>
-      <a class="btn btn-dark btn-grande" href="https://gestion.orbepy.com">Ingresar a Orbe Gestión</a>
-    </div>
-  </div>
-</div></section>
-
-<!-- ===================== ORBE TRIBUTA ===================== -->
-<section class="alt" id="tributa"><div class="wrap">
-  <div class="fila" style="margin-top:0">
-    <div class="txt">
-      <span class="etq tributa">Orbe Tributa · para contadores</span>
-      <h2>El IVA de todos tus clientes, sin cargar dos veces.</h2>
-      <p class="lead">Importás lo que ya está en Marangatú y en los XML de la factura electrónica, el sistema te marca los errores y te arma el REG con el formato que pide la DNIT.</p>
-      <ul class="lista">
-        <li><b>Importa todo:</b> XML de SIFEN, la planilla de Marangatú, CSV y Excel</li>
-        <li><b>Valida antes:</b> te marca lo que haría rebotar el archivo</li>
-        <li><b>REG y libros de IVA:</b> ventas y compras, listos para presentar e imprimir</li>
-        <li><b>Vencimientos:</b> te avisa por correo cuándo vence cada cliente</li>
-      </ul>
-      <div class="cierre-bloque" style="margin-top:28px">
-        <a class="btn btn-dark btn-grande" href="app.html?registro">Crear cuenta gratis</a>
-        <a class="flecha" href="vencimientos/">¿Cuándo vence mi IVA? Consultá gratis</a>
+    </article>
+    <article class="prod">
+      <img src="/img/foto-medida.webp" alt="Desarrollador mostrándole un sistema en una tablet a la dueña de un lavadero de autos" width="1600" height="1067" loading="lazy">
+      <div class="cuerpo">
+        <span class="etq medida">Software a medida</span>
+        <h3>Quiero algo a mi medida</h3>
+        <p>Sistemas, automatizaciones, asistentes de WhatsApp con IA y páginas web, para cómo trabajás vos.</p>
+        <div class="desde"><b>Presupuesto sin cargo</b></div>
+        <a class="btn btn-line" href="/a-medida/">Ver software a medida</a>
       </div>
-      <p class="ya-cuenta">¿Ya usás Orbe Tributa? <a href="app.html">Ingresá</a></p>
-    </div>
-    <div>
-      <div class="foto-redonda"><img src="img/foto-contador.webp" alt="Contador revisando comprobantes en su escritorio" width="1600" height="1067" loading="lazy"></div>
-      <div class="caja validacion" aria-hidden="true">
-        <p class="cab"><b>Noviembre · Comercial Demo S.A.</b> · 148 comprobantes</p>
-        <div class="val-fila"><span class="d ok"></span><span>Factura 001-001-0004521<small>Compra · importada de Marangatú</small></span><span class="m">Gs. 1.250.000</span></div>
-        <div class="val-fila"><span class="d wa"></span><span>Factura 001-002-0000318<small>El timbrado vence este mes</small></span><span class="m">Gs. 385.000</span></div>
-        <div class="val-fila"><span class="d ba"></span><span>Factura 002-001-0001207<small>Falta el RUC del proveedor</small></span><span class="m">Gs. 92.000</span></div>
-        <div class="reg"><b>REG de compras de noviembre</b><small>Listo para subir a Marangatú · 1 error por corregir</small></div>
-      </div>
-    </div>
+    </article>
   </div>
-</div></section>
-
-<!-- ===================== A MEDIDA ===================== -->
-<section id="medida"><div class="wrap">
-  <div class="fila inv" style="margin-top:0">
-    <div class="txt">
-      <span class="etq medida">Software a medida</span>
-      <h2>Lo que ningún programa resuelve, lo hacemos a tu medida.</h2>
-      <p class="lead">Si hoy lo hacés a mano, con planillas o con mil mensajes, probablemente lo podamos convertir en una herramienta. Te pasamos el precio antes de empezar.</p>
-    </div>
-    <div class="foto-redonda"><img src="img/foto-medida.webp" alt="Desarrollador mostrándole un sistema en una tablet a la dueña de un lavadero de autos" width="1600" height="1067" loading="lazy"></div>
-  </div>
-  <div class="med-lista">
-    <div><b>Sistemas a medida</b><span>Reservas, turnos, ventas, inventario, cobros. Con tus reglas y para usar desde el celular.</span></div>
-    <div><b>Automatización</b><span>Lo que se repite todos los días, que se haga solo: avisos, reportes, cruces de planillas.</span></div>
-    <div><b>WhatsApp con IA</b><span>Un asistente que contesta las preguntas de siempre, toma pedidos o agenda, y te pasa lo que necesita una persona.</span></div>
-    <div><b>Páginas web</b><span>Una página clara para tu negocio, con tus servicios, tu WhatsApp y lista para Google.</span></div>
-  </div>
-  <p class="rubros"><b>Por ejemplo, para</b> canchas de pádel, lavaderos de autos, academias deportivas, hoteles, tiendas de celulares, restaurantes y estudios contables.</p>
-  <ol class="proceso">
-    <li><b>Nos contás el problema</b><span>Cómo trabajás hoy y qué te hace perder tiempo.</span></li>
-    <li><b>Te pasamos precio y plazo</b><span>Por escrito, antes de empezar.</span></li>
-    <li><b>Lo construimos</b><span>Te mostramos avances y lo probás con datos reales.</span></li>
-    <li><b>Lo mantenemos</b><span>Arreglos, cambios chicos y soporte con un plan mensual.</span></li>
-  </ol>
-</div></section>
-
-<!-- ===================== PRECIOS ===================== -->
-<section class="alt" id="precios"><div class="wrap">
-  <div class="precios-cab">
-    <div>
-      <h2>Precios</h2>
-      <p class="lead">Elegí el servicio. Lo que es a medida va con presupuesto.</p>
-    </div>
-  </div>
-  <div class="tabs" role="tablist" aria-label="Elegí el servicio">
-    <button class="tab" role="tab" id="tab-gestion" aria-controls="p-gestion" aria-selected="false" data-tab="gestion" tabindex="-1">Orbe Gestión</button>
-    <button class="tab" role="tab" id="tab-tributa" aria-controls="p-tributa" aria-selected="true" data-tab="tributa">Orbe Tributa</button>
-    <button class="tab" role="tab" id="tab-medida" aria-controls="p-medida" aria-selected="false" data-tab="medida" tabindex="-1">A medida</button>
-  </div>
-  <div class="periodo" id="periodo">
-    <button type="button" id="btnAnual" aria-pressed="false"><span>Mensual</span><span class="sw" id="swAnual"></span><span>Anual</span></button>
-    <em id="ahorroAnual">20% de descuento</em>
-  </div>
-
-  <div class="panelp" id="p-gestion" role="tabpanel" aria-labelledby="tab-gestion" hidden><div class="planes n1" id="planes-gestion"></div>
-    <div class="extras" id="extras-gestion"></div></div>
-  <div class="panelp" id="p-tributa" role="tabpanel" aria-labelledby="tab-tributa"><div class="planes n4" id="planes-tributa"></div>
-    <div class="extras" id="extras-tributa"></div></div>
-  <div class="panelp" id="p-medida" role="tabpanel" aria-labelledby="tab-medida" hidden><div class="planes n3" id="planes-medida"></div>
-    <div class="extras" id="extras-medida"></div></div>
-  <p class="letra" id="letraPrecios">Precios en guaraníes.</p>
 </div></section>
 
 <!-- ===================== PREGUNTAS ===================== -->
@@ -724,11 +191,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   </div>
   <div class="faq">
     <details><summary>¿Cómo funciona la prueba gratis?</summary><p>En Orbe Gestión y en Orbe Tributa tenés 30 días para usar el sistema. En Tributa creás la cuenta vos; en Gestión te damos de alta por WhatsApp, con todos los módulos prendidos y sin tarjeta. Si te sirve, elegís un plan y seguís con todo lo que cargaste. Si no, no pagás nada.</p></details>
-    <details><summary>¿Puedo pasar mis productos a Orbe Gestión?</summary><p>Sí. Los importás desde una planilla de Excel, con sus precios. Si no tenés la lista armada, escribinos y lo vemos juntos.</p></details>
-    <details><summary>¿Orbe Gestión hace factura electrónica?</summary><p>Todavía no. Vendés con tus talonarios de siempre, uno por caja.</p></details>
     <details><summary>¿Necesito saber de computación?</summary><p>No. Si sabés usar WhatsApp, sabés usar Orbe. Y si te trabás, nos escribís por WhatsApp y te ayudamos.</p></details>
-    <details><summary>¿Puedo cambiar de plan o cancelar?</summary><p>Sí, en Orbe Tributa cuando quieras. No hay contrato de permanencia: subís o bajás de plan, o cancelás, y listo.</p></details>
-    <details><summary>¿Orbe Tributa está aprobado por la DNIT?</summary><p>La DNIT no aprueba ni certifica programas. Orbe Tributa arma el archivo REG con el formato exacto que pide Marangatú y te valida los errores antes de que lo subas.</p></details>
     <details><summary>¿Cuánto sale un sistema a medida?</summary><p>Depende de lo que necesites. Te pasamos el precio y el plazo por escrito antes de empezar, sin costo. Escribinos y lo vemos juntos.</p></details>
   </div>
 </div></section>
@@ -752,23 +215,22 @@ h2{font-size:clamp(30px,3.6vw,44px)}
       <p class="d">Sistema para comercios, sistema para contadores y software a medida.</p>
     </div>
     <div><h5>Productos</h5><ul>
-      <li><a href="#gestion">Orbe Gestión</a></li>
-      <li><a href="app.html">Orbe Tributa</a></li>
-      <li><a href="#medida">Software a medida</a></li>
+      <li><a href="/gestion/">Orbe Gestión</a></li>
+      <li><a href="/tributa/">Orbe Tributa</a></li>
+      <li><a href="/a-medida/">Software a medida</a></li>
     </ul></div>
-    <div><h5>Gratis</h5><ul>
-      <li><a href="vencimientos/">¿Cuándo vence mi IVA?</a></li>
-      <li><a href="#precios">Precios</a></li>
+    <div><h5>Ayuda</h5><ul>
+      <li><a href="/vencimientos/">¿Cuándo vence mi IVA?</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul></div>
     <div><h5>Contacto</h5><ul>
       <li><a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a></li>
       <li><a href="#contacto" data-abrir-form>Escribinos</a></li>
       <li><a href="https://gestion.orbepy.com">Ingresar a Orbe Gestión</a></li>
-      <li><a href="app.html">Ingresar a Orbe Tributa</a></li>
+      <li><a href="/app.html">Ingresar a Orbe Tributa</a></li>
     </ul></div>
   </div>
-  <div class="base"><span>© <span id="anio">2026</span> Orbe</span><a href="legal.html">Términos y privacidad</a></div>
+  <div class="base"><span>© <span id="anio">2026</span> Orbe</span><a href="/legal.html">Términos y privacidad</a></div>
 </div></footer>
 
 <a class="wa-flot" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
@@ -810,322 +272,5 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     <p class="modal-pie">¿Preferís algo más rápido? Escribinos por <a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp</a>.</p>
   </div>
 </div>
-
-<script>
-/* ============================================================
-   PRECIOS
-   Todo lo que se ve en la sección Precios sale de acá: para cambiar
-   un precio o lo que incluye un plan, se toca solo este bloque.
-   - mes: precio por mes en guaraníes.
-   - anual: si es true, el interruptor "Anual" muestra el precio
-     con el descuento por pagar el año (DESCUENTO_ANUAL).
-   - aPresupuesto: true en los servicios a medida (sin precio publicado).
-   - extras: una o varias listas debajo de los planes.
-   Todos los precios son con IVA incluido.
-   ============================================================ */
-var WA = 'https://wa.me/595982702613?text=';
-var DESCUENTO_ANUAL = 0.20;   // pagando el año: 20% de descuento
-var PRECIOS = {
-  gestion: {
-    anual: true,
-    planes: [
-      { nombre:'Inicial', para:'Para un local', mes:150000,
-        incluye:['1 local, 1 caja y 1 depósito','4 usuarios','Ventas, caja y stock','Compras, clientes y crédito','Gastos, presupuestos y devoluciones','Reportes, Excel y etiquetas'], boton:'Probar 30 días gratis',
-        wa:'Hola Orbe, quiero probar Orbe Gestión 30 días. Me interesa el plan Inicial.' },
-      { nombre:'Comercio', para:'Hasta 3 locales', mes:390000,
-        incluye:['3 locales, 4 cajas y 4 depósitos','12 usuarios','Todo lo del plan Inicial'], boton:'Probar 30 días gratis',
-        wa:'Hola Orbe, quiero probar Orbe Gestión 30 días. Me interesa el plan Comercio.' },
-      { nombre:'Empresa', para:'Hasta 10 locales', mes:650000,
-        incluye:['10 locales, 15 cajas y 12 depósitos','47 usuarios','Todo lo del plan Inicial'], boton:'Probar 30 días gratis',
-        wa:'Hola Orbe, quiero probar Orbe Gestión 30 días. Me interesa el plan Empresa.' }
-    ],
-    extras: [
-      { titulo:'Módulos aparte', items:[
-        ['Tienda web conectada','Gs. 90.000 / mes'],
-        ['Consignaciones','Gs. 60.000 / mes'],
-        ['Conexión con inteligencia artificial','Gs. 60.000 / mes']
-      ] },
-      { titulo:'Para agrandar tu plan', items:[
-        ['Una caja más','Gs. 40.000 / mes'],
-        ['Un local más','Gs. 25.000 / mes'],
-        ['Un depósito más','Gs. 10.000 / mes']
-      ] }
-    ],
-    letra:'Precios por mes en guaraníes, IVA incluido. 30 días de prueba con todos los módulos, sin tarjeta. Si la prueba vence se corta el acceso y tus datos quedan guardados 90 días.'
-  },
-  tributa: {
-    anual: true,
-    planes: [
-      { nombre:'Inicial', para:'Hasta 15 contribuyentes', mes:150000,
-        incluye:['REG de ventas y compras','Importación de SIFEN y Marangatú','Validación de errores','Libros de IVA','Recordatorios de vencimientos'], boton:'Probar 30 días gratis' },
-      { nombre:'Profesional', para:'Hasta 30 contribuyentes', mes:220000, dest:true, cinta:'Recomendado',
-        incluye:['Todo lo del plan Inicial','Ideal para un contador con cartera armada'], boton:'Probar 30 días gratis' },
-      { nombre:'Estudio', para:'Hasta 60 contribuyentes', mes:330000,
-        incluye:['Todo lo del plan Inicial','Para estudios con varios clientes'], boton:'Probar 30 días gratis' },
-      { nombre:'Estudio+', para:'Hasta 120 contribuyentes', mes:480000,
-        incluye:['Todo lo del plan Inicial','Para estudios grandes'], boton:'Probar 30 días gratis' }
-    ],
-    extras: { titulo:'Para estudios grandes', items:[
-      ['Más de 120 contribuyentes','Consultá'],
-      ['Pasamos tus clientes desde otro sistema','Consultá']
-    ] },
-    letra:'Precios por mes en guaraníes, IVA incluido. Todas las funciones en todos los planes; cambia la cantidad de contribuyentes. 30 días de prueba gratis.'
-  },
-  medida: {
-    anual: false,
-    planes: [
-      { nombre:'Página web', para:'Para mostrar tu negocio y recibir consultas', aPresupuesto:true, nota:'Pago único',
-        incluye:['Página de una sección, lista en el celular','Botón de WhatsApp y formulario','Lista para Google','Te la entregamos publicada'],
-        boton:'Pedir presupuesto', wa:'Hola Orbe, quiero una página web para mi negocio.' },
-      { nombre:'Sistema a medida', para:'Reservas, ventas, inventario, cobros', aPresupuesto:true, nota:'Pago único, por etapas', dest:true, cinta:'Lo más pedido',
-        incluye:['Un sistema hecho para cómo trabajás','Para usar desde el celular y la compu','Usuarios y permisos','Precio y plazo por escrito antes de empezar'],
-        boton:'Contanos tu proyecto', wa:'Hola Orbe, quiero un sistema a medida para mi negocio.' },
-      { nombre:'Asistente de WhatsApp con IA', para:'Contesta, toma pedidos o agenda', aPresupuesto:true, nota:'Puesta en marcha + un monto por mes',
-        incluye:['Contesta las preguntas de siempre','Te pasa a vos lo que necesita una persona','Entrenado con la información de tu negocio','Los mensajes que cobra Meta van aparte'],
-        boton:'Quiero un asistente', wa:'Hola Orbe, quiero un asistente de WhatsApp con IA para mi negocio.' }
-    ],
-    extras: { titulo:'Después de la entrega', items:[
-      ['Mantenimiento de la página web','Consultá'],
-      ['Soporte y cambios chicos del sistema','Consultá'],
-      ['Web del negocio completa (varias secciones)','Consultá']
-    ] },
-    letra:'El presupuesto es sin cargo y te lo pasamos por escrito antes de empezar.'
-  }
-};
-
-(function(){
-  function gs(n){ return 'Gs. ' + Math.round(n).toLocaleString('es-PY').replace(/,/g,'.'); }
-  function enc(s){ return encodeURIComponent(s); }
-  var check = '<svg viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></svg>';
-  var acentos = { gestion:'var(--azul)', tributa:'var(--cyan)', medida:'var(--lime)' };
-  var nombres = { gestion:'Orbe Gestión', tributa:'Orbe Tributa', medida:'software a medida' };
-  var anual = false, tabActual = 'tributa';
-
-  function pintar(clave){
-    var cfg = PRECIOS[clave], cont = document.getElementById('planes-' + clave);
-    cont.className = 'planes n' + Math.min(Math.max(cfg.planes.length,1),4);
-    cont.innerHTML = cfg.planes.map(function(p){
-      var precio, nota = '';
-      var anio = Math.round(p.mes * 12 * (1 - DESCUENTO_ANUAL) / 100) * 100;
-      if (p.aPresupuesto) {
-        precio = '<span class="precio"><b>A presupuesto</b></span>';
-        nota = p.nota || '';
-      } else if (anual && cfg.anual) {
-        precio = '<span class="precio"><b>' + gs(anio / 12) + '</b> / mes</span>';
-        nota = 'Pagás ' + gs(anio) + ' por año <em>· ahorrás ' + gs(p.mes * 12 - anio) + '</em>';
-      } else {
-        precio = '<span class="precio"><b>' + gs(p.mes) + '</b> / mes</span>';
-        nota = cfg.anual ? 'O ' + gs(anio) + ' pagando el año' : '';
-      }
-      var texto = p.wa || ('Hola Orbe, me interesa el plan ' + p.nombre + ' de ' + nombres[clave] + (anual && cfg.anual && !p.aPresupuesto ? ' (pago anual)' : '') + '.');
-      var href = clave === 'tributa' ? 'app.html?registro'
-               : WA + enc(texto);
-      var ext = href.indexOf('https://wa.me') === 0 ? ' target="_blank" rel="noopener"' : '';
-      return '<article class="plan' + (p.dest ? ' dest' : '') + '" style="--ac:' + acentos[clave] + '">' +
-        (p.cinta ? '<span class="cinta">' + p.cinta + '</span>' : '') +
-        '<h3>' + p.nombre + '</h3><p class="para">' + p.para + '</p>' +
-        '<div class="precio">' + precio + '</div><div class="nota">' + nota + '</div>' +
-        '<ul>' + p.incluye.map(function(i){ return '<li>' + check + '<span>' + i + '</span></li>'; }).join('') + '</ul>' +
-        '<a class="btn ' + (p.dest ? 'btn-dark' : 'btn-line') + '" href="' + href + '"' + ext + '>' + p.boton + '</a>' +
-        '</article>';
-    }).join('');
-    var ex = document.getElementById('extras-' + clave);
-    var listas = [].concat(cfg.extras || []);
-    if (listas.length) {
-      ex.hidden = false;
-      ex.classList.toggle('dos', listas.length > 1);
-      ex.innerHTML = listas.map(function(l){ return '<div><h4>' + l.titulo + '</h4><ul>' + l.items.map(function(i){
-        return '<li><span>' + i[0] + '</span><b>' + i[1] + '</b></li>'; }).join('') + '</ul></div>'; }).join('');
-    } else { ex.hidden = true; ex.innerHTML = ''; }
-  }
-  function pintarTodo(){
-    Object.keys(PRECIOS).forEach(pintar);
-    document.getElementById('periodo').style.visibility = PRECIOS[tabActual].anual ? 'visible' : 'hidden';
-    document.getElementById('letraPrecios').textContent = PRECIOS[tabActual].letra;
-    // "Desde" de las tarjetas de arriba
-    Object.keys(PRECIOS).forEach(function(k){
-      var el = document.querySelector('[data-desde="' + k + '"]'); if (!el) return;
-      var ps = PRECIOS[k].planes; if (!ps.length) return;
-      if (ps[0].aPresupuesto) return;   // sin precio publicado: queda el texto fijo
-      var min = Math.min.apply(null, ps.map(function(p){ return p.mes; }));
-      el.innerHTML = gs(min) + ' <small>/ mes</small>';
-    });
-  }
-  function elegir(clave, foco){
-    tabActual = clave;
-    document.querySelectorAll('.tab').forEach(function(t){
-      var on = t.getAttribute('data-tab') === clave;
-      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
-      if (on && foco) t.focus();
-    });
-    document.querySelectorAll('.panelp').forEach(function(p){ p.hidden = p.id !== 'p-' + clave; });
-    pintarTodo();
-  }
-  document.querySelectorAll('.tab').forEach(function(t, i, todas){
-    t.addEventListener('click', function(){ elegir(t.getAttribute('data-tab')); });
-    t.addEventListener('keydown', function(e){
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      e.preventDefault(); var n = todas[(i + d + todas.length) % todas.length]; elegir(n.getAttribute('data-tab'), true);
-    });
-  });
-  document.querySelectorAll('[data-tab-ir]').forEach(function(a){
-    a.addEventListener('click', function(){ elegir(a.getAttribute('data-tab-ir')); });
-  });
-  var btnAnual = document.getElementById('btnAnual'), swAnual = document.getElementById('swAnual');
-  btnAnual.addEventListener('click', function(){
-    anual = !anual; swAnual.classList.toggle('on', anual); btnAnual.setAttribute('aria-pressed', anual ? 'true' : 'false'); pintarTodo();
-  });
-  // las tarjetas de servicios abren su pestaña de precios al tocar "Ver planes"
-  pintarTodo();
-  document.getElementById('anio').textContent = new Date().getFullYear();
-})();
-
-/* ============================================================
-   ENVIO DEL FORMULARIO
-   Aca va la direccion del script de Google (Apps Script) que recibe el
-   formulario y reenvia el mensaje al buzon de Orbe. El correo de destino
-   vive DENTRO de ese script, no en esta pagina.
-   Todos los botones con data-abrir-form abren el formulario. Mientras esta
-   constante este vacia, solo bajan a la seccion Contacto.
-   Desde otras paginas se llega con orbepy.com/?consulta=<texto>#contacto:
-   abre el formulario con el mensaje ya escrito.
-   ============================================================ */
-var ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzsZYIpO37TkoUMsmcdaJlfLj8z9tyosWmyCUwSfqAKZrm7b1IyWgqGNq3T0nowju5u/exec';
-
-(function(){
-  var nav = document.getElementById('nav');
-
-  /* menu movil */
-  var burger = document.getElementById('burger'), panel = document.getElementById('panel');
-  var abrio = burger;
-  function cerrar(){ nav.classList.remove('open'); panel.classList.remove('show'); burger.setAttribute('aria-expanded','false'); }
-  burger.addEventListener('click', function(){
-    abrio = burger;
-    var abierto = nav.classList.toggle('open');
-    panel.classList.toggle('show', abierto);
-    burger.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-  });
-  panel.addEventListener('click', function(e){ if (e.target.closest('a')) cerrar(); });
-  addEventListener('keydown', function(e){ if (e.key === 'Escape' && panel.classList.contains('show')){ cerrar(); abrio.focus(); } });
-  addEventListener('resize', function(){ if (innerWidth > 1100) cerrar(); });
-  document.getElementById('ingMovil').addEventListener('click', function(){
-    abrio = this; nav.classList.add('open'); panel.classList.add('show'); burger.setAttribute('aria-expanded','true');
-    var pi = document.getElementById('panelIngresar'); panel.scrollTop = pi.offsetTop - 16;
-    var primero = panel.querySelector('a[href="https://gestion.orbepy.com"]'); if (primero) primero.focus({ preventScroll:true });
-  });
-
-  /* menús de Ingresar y Probar gratis */
-  var accesos = document.querySelectorAll('.acceso');
-  function cerrarAccesos(salvo){
-    accesos.forEach(function(ac){ if (ac !== salvo){ ac.classList.remove('abierto'); ac.querySelector('button').setAttribute('aria-expanded','false'); } });
-  }
-  accesos.forEach(function(ac){
-    var b = ac.querySelector('button');
-    b.addEventListener('click', function(e){
-      e.stopPropagation(); cerrarAccesos(ac);
-      var ab = ac.classList.toggle('abierto'); b.setAttribute('aria-expanded', ab ? 'true' : 'false');
-    });
-  });
-  document.addEventListener('click', function(e){ if (!e.target.closest('.desp') || e.target.closest('a')) cerrarAccesos(); });
-  addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; var ab = document.querySelector('.acceso.abierto'); cerrarAccesos(); if (ab) ab.querySelector('button').focus(); });
-
-  /* ingresar o probar Orbe Gestión.
-     REGISTRO_GESTION: cuando la app permita crear la cuenta sola, va acá su dirección
-     y el formulario se cambia por el botón "Crear mi cuenta gratis". */
-  var REGISTRO_GESTION = '';
-  var acTabs = [document.getElementById('ac-tab-nueva'), document.getElementById('ac-tab-ingresar')];
-  function elegirAcceso(i, foco){
-    acTabs.forEach(function(t, k){
-      t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i;
-    });
-    if (foco) acTabs[i].focus();
-  }
-  acTabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ elegirAcceso(i); });
-    t.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); elegirAcceso(1 - i, true); } });
-  });
-  document.querySelectorAll('a[href="#probar"]').forEach(function(a){ a.addEventListener('click', function(){ elegirAcceso(0); }); });
-  var formPrueba = document.getElementById('formPrueba');
-  if (REGISTRO_GESTION){
-    formPrueba.hidden = true;
-    var directo = document.getElementById('registroDirecto'); directo.hidden = false; directo.querySelector('a').href = REGISTRO_GESTION;
-  }
-  formPrueba.addEventListener('submit', function(e){
-    e.preventDefault();
-    var d = formPrueba.elements;
-    window.open(WA + encodeURIComponent('Hola Orbe, quiero probar Orbe Gestión 30 días.\nNombre: ' + d.nombre.value.trim() + '\nNegocio: ' + d.negocio.value.trim() + '\nCorreo: ' + d.correo.value.trim()), '_blank', 'noopener');
-  });
-
-  /* formulario de correo */
-  var modal = document.getElementById('modalForm');
-  var form = document.getElementById('formContacto');
-  var aviso = document.getElementById('avisoForm');
-  var btnEnviar = document.getElementById('btnEnviar');
-  var abridores = document.querySelectorAll('[data-abrir-form]');
-  var ultimoFoco = null;
-
-  function mostrarAviso(texto, tipo){
-    aviso.innerHTML = texto;
-    aviso.className = 'aviso ver ' + tipo;
-  }
-  function abrirForm(){
-    ultimoFoco = document.activeElement;
-    modal.hidden = false; modal.classList.add('abierto');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('fNombre').focus();
-  }
-  function cerrarForm(){
-    modal.classList.remove('abierto'); modal.hidden = true;
-    document.body.style.overflow = '';
-    if (ultimoFoco) ultimoFoco.focus();
-  }
-  for (var j = 0; j < abridores.length; j++) abridores[j].addEventListener('click', function(e){
-    if (!ENVIO_URL) return;
-    e.preventDefault(); abrirForm();
-  });
-  var consulta = new URLSearchParams(location.search).get('consulta');
-  if (consulta && ENVIO_URL) {
-    form.mensaje.value = consulta.slice(0, 4000);
-    abrirForm();
-  }
-  document.getElementById('cerrarForm').addEventListener('click', cerrarForm);
-  modal.addEventListener('click', function(e){ if (e.target === modal) cerrarForm(); });
-  addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('abierto')) cerrarForm(); });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if (form.web.value) return;                       // lo lleno un robot: no mandamos nada
-    var datos = {
-      nombre:  form.nombre.value.trim(),
-      correo:  form.correo.value.trim(),
-      negocio: form.negocio.value.trim(),
-      mensaje: form.mensaje.value.trim()
-    };
-    if (!datos.nombre || !datos.correo || !datos.mensaje) {
-      return mostrarAviso('Faltan el nombre, el correo o el mensaje.', 'mal');
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) {
-      return mostrarAviso('Revisá el correo: parece que le falta algo.', 'mal');
-    }
-    btnEnviar.disabled = true; btnEnviar.textContent = 'Enviando…';
-    aviso.className = 'aviso';
-    // text/plain evita el pedido previo de CORS, que Apps Script no contesta.
-    fetch(ENVIO_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify(datos)
-    }).then(function(r){ return r.json(); }).then(function(r){
-      if (!r || !r.ok) throw new Error('rechazado');
-      form.reset();
-      mostrarAviso('Listo, nos llegó. Te respondemos a ' + datos.correo + '.', 'bien');
-      btnEnviar.textContent = 'Enviar mensaje';
-    })['catch'](function(){
-      mostrarAviso('No pudimos enviarlo. Probá de nuevo o escribinos por <a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp</a>.', 'mal');
-      btnEnviar.disabled = false; btnEnviar.textContent = 'Enviar mensaje';
-    }).then(function(){ btnEnviar.disabled = false; });
-  });
-
-})();
-</script>
+<script src="/web/orbe.js?v=1"></script>
 </body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="es" class="js"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbe Tributa — Sistema para contadores: REG y libros de IVA</title>
+<!-- La descripcion se corta cerca de los 160 caracteres en Google: esta entra entera. -->
+<meta name="description" content="Importá los comprobantes, validá los errores y sacá el REG y los libros de IVA de todos tus clientes. Desde Gs. 150.000 por mes. 30 días gratis.">
+<meta name="author" content="Orbe">
+<link rel="canonical" href="https://orbepy.com/tributa/">
+<meta name="theme-color" content="#ffffff">
+
+<!-- ============================================================
+     LA TARJETA QUE SE VE AL COMPARTIR EL LINK
+     La imagen tiene que ser una URL absoluta: si es relativa, ni
+     Facebook ni WhatsApp la levantan.
+     La imagen es orbe-compartir-2.png (26/12/2026). Si se cambia,
+     ponerle otro nombre y forzar el refresco en
+     https://developers.facebook.com/tools/debug/
+     ============================================================ -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orbepy.com/tributa/">
+<meta property="og:site_name" content="Orbe">
+<meta property="og:locale" content="es_PY">
+<meta property="og:title" content="Orbe Tributa — El IVA de todos tus clientes, sin cargar dos veces">
+<meta property="og:description" content="Importá los comprobantes, validá los errores y sacá el REG y los libros de IVA de todos tus clientes. Desde Gs. 150.000 por mes. 30 días gratis.">
+<meta property="og:image" content="https://orbepy.com/orbe-compartir-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orbe — sistema para contadores y software a medida.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orbe Tributa — El IVA de todos tus clientes, sin cargar dos veces">
+<meta name="twitter:description" content="Importá los comprobantes, validá los errores y sacá el REG y los libros de IVA de todos tus clientes. Desde Gs. 150.000 por mes. 30 días gratis.">
+<meta name="twitter:image" content="https://orbepy.com/orbe-compartir-2.png">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/web/orbe.css?v=1">
+</head><body data-producto="tributa">
+
+<!-- Ícono de WhatsApp reutilizable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.68-.17 1.37Z"/></symbol>
+  <symbol id="i-iso" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="#C8FF4D" stroke-width="2.4"/><circle cx="16" cy="16" r="2.8" fill="#C8FF4D"/><circle cx="16" cy="6" r="2.6" fill="#C8FF4D"/></symbol>
+</svg>
+
+<header id="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="Orbe, inicio"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</a>
+  <nav class="nmenu" aria-label="Principal">
+    <a href="/gestion/">Para comercios</a>
+    <a href="/tributa/" aria-current="page">Para contadores</a>
+    <a href="/a-medida/">A medida</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="nbtns">
+    <a class="wa-txt" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
+    <div class="acceso">
+      <button class="btn btn-line" type="button" aria-expanded="false" aria-controls="despIngresar">Ingresar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="desp" id="despIngresar">
+        <a href="https://gestion.orbepy.com"><b>Orbe Gestión</b><small>El sistema para comercios</small></a>
+        <a href="/app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
+      </div>
+    </div>
+    <div class="acceso">
+      <button class="btn btn-dark" type="button" aria-expanded="false" aria-controls="despProbar">Probar gratis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="desp" id="despProbar">
+        <a href="/gestion/#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
+        <a href="/app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
+      </div>
+    </div>
+  </div>
+  <button class="ing-movil" id="ingMovil" type="button" aria-controls="panel">Ingresar</button>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
+</div></header>
+
+<div id="panel">
+  <a class="pl" href="/gestion/">Sistema para comercios</a>
+  <a class="pl" href="/tributa/" aria-current="page">Sistema para contadores</a>
+  <a class="pl" href="/a-medida/">Software a medida</a>
+  <a class="pl" href="#preguntas">Preguntas</a>
+  <h6 id="panelIngresar">Ingresar</h6>
+  <div class="pacc">
+      <a href="https://gestion.orbepy.com"><b>Orbe Gestión</b><small>El sistema para comercios</small></a>
+      <a href="/app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
+  </div>
+  <h6>Probar gratis</h6>
+  <div class="pacc">
+      <a href="/gestion/#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
+      <a href="/app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
+  </div>
+  <div class="pbtns">
+    <a class="btn btn-line btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg class="wa-ico" fill="currentColor"><use href="#i-wa"/></svg>Hablar por WhatsApp</a>
+  </div>
+</div>
+
+<main>
+<section class="hero hero-prod" id="inicio"><div class="wrap hero-grid">
+  <div>
+    <span class="etq tributa">Orbe Tributa · para contadores</span>
+    <h1>El IVA de todos tus clientes, sin cargar dos veces.</h1>
+    <p class="lead">Importás lo que ya está en Marangatú y en los XML de la factura electrónica, el sistema te marca los errores y te arma el REG con el formato que pide la DNIT.</p>
+    <div class="cta">
+      <a class="btn btn-dark btn-grande" href="/app.html?registro">Crear cuenta gratis</a>
+      <a class="btn btn-line btn-grande" href="#precios">Ver precios</a>
+    </div>
+    <p class="ya-cuenta">¿Ya usás Orbe Tributa? <a href="/app.html">Ingresá</a></p>
+  </div>
+  <div>
+      <div class="foto-redonda"><img src="/img/foto-contador.webp" alt="Contador revisando comprobantes en su escritorio" width="1600" height="1067" fetchpriority="high"></div>
+      <div class="caja validacion" aria-hidden="true">
+        <p class="cab"><b>Noviembre · Comercial Demo S.A.</b> · 148 comprobantes</p>
+        <div class="val-fila"><span class="d ok"></span><span>Factura 001-001-0004521<small>Compra · importada de Marangatú</small></span><span class="m">Gs. 1.250.000</span></div>
+        <div class="val-fila"><span class="d wa"></span><span>Factura 001-002-0000318<small>El timbrado vence este mes</small></span><span class="m">Gs. 385.000</span></div>
+        <div class="val-fila"><span class="d ba"></span><span>Factura 002-001-0001207<small>Falta el RUC del proveedor</small></span><span class="m">Gs. 92.000</span></div>
+        <div class="reg"><b>REG de compras de noviembre</b><small>Listo para subir a Marangatú · 1 error por corregir</small></div>
+      </div>
+  </div>
+</div></section>
+<!-- ===================== QUÉ HACE ===================== -->
+<section class="alt" id="que-hace"><div class="wrap">
+  <h2>Todo lo que hace</h2>
+  <div class="med-lista">
+    <div><b>Importa todo</b><span>XML de SIFEN, la planilla de Marangatú, CSV y Excel.</span></div>
+    <div><b>Valida antes</b><span>Te marca lo que haría rebotar el archivo.</span></div>
+    <div><b>REG y libros de IVA</b><span>Ventas y compras, listos para presentar e imprimir.</span></div>
+    <div><b>Vencimientos</b><span>Te avisa por correo cuándo vence cada cliente.</span></div>
+  </div>
+  <p class="rubros"><b>Gratis, sin cuenta:</b> <a class="flecha" href="/vencimientos/">¿Cuándo vence mi IVA?</a></p>
+</div></section>
+<!-- ===================== PRECIOS ===================== -->
+<section id="precios"><div class="wrap">
+  <h2>Precios</h2>
+  <p class="lead">Todas las funciones en todos los planes: cambia la cantidad de contribuyentes.</p>
+  <div class="periodo" id="periodo">
+    <button type="button" id="btnAnual" aria-pressed="false"><span>Mensual</span><span class="sw" id="swAnual"></span><span>Anual</span></button>
+    <em id="ahorroAnual">20% de descuento</em>
+  </div>
+  <div class="planes n4" id="planes-tributa"></div>
+  <div class="extras" id="extras-tributa"></div>
+  <p class="letra" id="letraPrecios"></p>
+</div></section>
+<!-- ===================== PREGUNTAS ===================== -->
+<section class="alt" id="preguntas"><div class="wrap faq-grid">
+  <div>
+    <h2>Preguntas frecuentes</h2>
+    <p class="lead">¿No está tu pregunta? <a class="flecha" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20tengo%20una%20pregunta." target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+  </div>
+  <div class="faq">
+    <details><summary>¿Cómo funciona la prueba gratis?</summary><p>Creás la cuenta vos y tenés 30 días para usar el sistema. Si te sirve, elegís un plan y seguís con todo lo que cargaste. Si no, no pagás nada.</p></details>
+    <details><summary>¿Orbe Tributa está aprobado por la DNIT?</summary><p>La DNIT no aprueba ni certifica programas. Orbe Tributa arma el archivo REG con el formato exacto que pide Marangatú y te valida los errores antes de que lo subas.</p></details>
+    <details><summary>¿Puedo cambiar de plan o cancelar?</summary><p>Sí, cuando quieras. No hay contrato de permanencia: subís o bajás de plan, o cancelás, y listo.</p></details>
+    <details><summary>¿Necesito saber de computación?</summary><p>No. Si sabés usar WhatsApp, sabés usar Orbe. Y si te trabás, nos escribís por WhatsApp y te ayudamos.</p></details>
+  </div>
+</div></section>
+
+<!-- ===================== CIERRE / CONTACTO ===================== -->
+<section class="final" id="contacto"><div class="wrap">
+  <h2>Contanos qué hacés y te decimos qué te conviene.</h2>
+  <p>El sistema para tu comercio, el de tu estudio o algo hecho a tu medida. Te respondemos por WhatsApp.</p>
+  <div class="btns">
+    <a class="btn btn-lime btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20saber%20qu%C3%A9%20me%20conviene%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa-ico" fill="currentColor"><use href="#i-wa"/></svg>Escribinos por WhatsApp</a>
+    <a class="btn btn-blanco btn-grande" href="#contacto" data-abrir-form>Dejanos un mensaje</a>
+  </div>
+  <p class="linea">WhatsApp <a href="https://wa.me/595982702613" target="_blank" rel="noopener">+595 982 702 613</a></p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <span class="logo"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</span>
+      <p class="d">Sistema para comercios, sistema para contadores y software a medida.</p>
+    </div>
+    <div><h5>Productos</h5><ul>
+      <li><a href="/gestion/">Orbe Gestión</a></li>
+      <li><a href="/tributa/">Orbe Tributa</a></li>
+      <li><a href="/a-medida/">Software a medida</a></li>
+    </ul></div>
+    <div><h5>Ayuda</h5><ul>
+      <li><a href="/vencimientos/">¿Cuándo vence mi IVA?</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul></div>
+    <div><h5>Contacto</h5><ul>
+      <li><a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a></li>
+      <li><a href="#contacto" data-abrir-form>Escribinos</a></li>
+      <li><a href="https://gestion.orbepy.com">Ingresar a Orbe Gestión</a></li>
+      <li><a href="/app.html">Ingresar a Orbe Tributa</a></li>
+    </ul></div>
+  </div>
+  <div class="base"><span>© <span id="anio">2026</span> Orbe</span><a href="/legal.html">Términos y privacidad</a></div>
+</div></footer>
+
+<a class="wa-flot" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<!-- ===================== FORMULARIO DE CORREO ===================== -->
+<div class="modal" id="modalForm" role="dialog" aria-modal="true" aria-labelledby="tituloForm" hidden>
+  <div class="modal-caja">
+    <div class="modal-top">
+      <div>
+        <h2 id="tituloForm">Escribinos</h2>
+        <p>Contanos qué necesitás y te respondemos por correo.</p>
+      </div>
+      <button class="cerrar" type="button" id="cerrarForm" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form id="formContacto" novalidate>
+      <div class="campo">
+        <label for="fNombre">Nombre</label>
+        <input id="fNombre" name="nombre" type="text" autocomplete="name" maxlength="120" required placeholder="Cómo te llamás">
+      </div>
+      <div class="campo">
+        <label for="fCorreo">Tu correo</label>
+        <input id="fCorreo" name="correo" type="email" autocomplete="email" maxlength="160" required placeholder="Para poder responderte">
+      </div>
+      <div class="campo">
+        <label for="fNegocio">Tu negocio <i>— opcional</i></label>
+        <input id="fNegocio" name="negocio" type="text" maxlength="160" placeholder="Rubro o nombre de la empresa">
+      </div>
+      <div class="campo">
+        <label for="fMensaje">Qué necesitás</label>
+        <textarea id="fMensaje" name="mensaje" maxlength="4000" required placeholder="Contanos cómo trabajás hoy y qué te gustaría resolver."></textarea>
+      </div>
+      <!-- Campo trampa: los robots de spam lo completan, las personas no lo ven. -->
+      <div class="trampa" aria-hidden="true"><label for="fWeb">No completar</label><input id="fWeb" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-lime" type="submit" id="btnEnviar">Enviar mensaje</button>
+      <div class="aviso" id="avisoForm" role="status" aria-live="polite"></div>
+    </form>
+    <p class="modal-pie">¿Preferís algo más rápido? Escribinos por <a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
+</div>
+<script src="/web/orbe.js?v=1"></script>
+</body></html>
