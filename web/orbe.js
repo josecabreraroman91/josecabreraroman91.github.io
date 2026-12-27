@@ -18,18 +18,21 @@
    Todos los precios son con IVA incluido.
    ============================================================ */
 var WA = 'https://wa.me/595982702613?text=';
+// Registro de Orbe Gestión: los botones de probar abren esta dirección.
+// Si se deja vacío (''), la prueba se vuelve a pedir por WhatsApp.
+var REGISTRO_GESTION = 'https://gestion.orbepy.com/?registro';
 var DESCUENTO_ANUAL = 0.20;   // pagando el año: 20% de descuento
 var PRECIOS = {
   gestion: {
     anual: true,
     planes: [
-      { nombre:'Inicial', para:'Para un local', mes:150000,
+      { nombre:'Inicial', codigo:'inicial', para:'Para un local', mes:150000,
         incluye:['1 local, 1 caja y 1 depósito','4 usuarios','Ventas, caja y stock','Compras, clientes y crédito','Gastos, presupuestos y devoluciones','Reportes, Excel y etiquetas'], boton:'Probar 30 días gratis',
         wa:'Hola Orbe, quiero probar Orbe Gestión 30 días. Me interesa el plan Inicial.' },
-      { nombre:'Comercio', para:'Hasta 3 locales', mes:390000,
+      { nombre:'Comercio', codigo:'comercio', para:'Hasta 3 locales', mes:390000,
         incluye:['3 locales, 4 cajas y 4 depósitos','12 usuarios','Todo lo del plan Inicial'], boton:'Probar 30 días gratis',
         wa:'Hola Orbe, quiero probar Orbe Gestión 30 días. Me interesa el plan Comercio.' },
-      { nombre:'Empresa', para:'Hasta 10 locales', mes:650000,
+      { nombre:'Empresa', codigo:'empresa', para:'Hasta 10 locales', mes:650000,
         incluye:['10 locales, 15 cajas y 12 depósitos','47 usuarios','Todo lo del plan Inicial'], boton:'Probar 30 días gratis',
         wa:'Hola Orbe, quiero probar Orbe Gestión 30 días. Me interesa el plan Empresa.' }
     ],
@@ -113,6 +116,7 @@ var PRECIOS = {
       }
       var texto = p.wa || ('Hola Orbe, me interesa el plan ' + p.nombre + ' de ' + nombres[clave] + (anual && cfg.anual && !p.aPresupuesto ? ' (pago anual)' : '') + '.');
       var href = clave === 'tributa' ? '/app.html?registro'
+               : clave === 'gestion' && REGISTRO_GESTION ? REGISTRO_GESTION + '&plan=' + p.codigo
                : WA + enc(texto);
       var ext = href.indexOf('https://wa.me') === 0 ? ' target="_blank" rel="noopener"' : '';
       return '<article class="plan' + (p.dest ? ' dest' : '') + '" style="--ac:' + acentos[clave] + '">' +
@@ -205,10 +209,9 @@ var ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzsZYIpO37TkoUMsmcdaJlf
   document.addEventListener('click', function(e){ if (!e.target.closest('.desp') || e.target.closest('a')) cerrarAccesos(); });
   addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; var ab = document.querySelector('.acceso.abierto'); cerrarAccesos(); if (ab) ab.querySelector('button').focus(); });
 
-  /* ingresar o probar Orbe Gestión.
-     REGISTRO_GESTION: cuando la app permita crear la cuenta sola, va acá su dirección
-     y el formulario se cambia por el botón "Crear mi cuenta gratis". */
-  var REGISTRO_GESTION = '';
+  /* ingresar o probar Orbe Gestión: con REGISTRO_GESTION, los botones de probar van
+     directo al registro y el formulario se cambia por "Crear mi cuenta gratis". */
+  if (REGISTRO_GESTION) document.querySelectorAll('a[href$="#probar"]').forEach(function(a){ a.href = REGISTRO_GESTION; });
   if (document.getElementById('formPrueba')) (function(){
   var acTabs = [document.getElementById('ac-tab-nueva'), document.getElementById('ac-tab-ingresar')];
   function elegirAcceso(i, foco){

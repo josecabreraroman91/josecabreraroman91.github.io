@@ -191,6 +191,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .ac-tabs button{font:inherit;font-size:16px;font-weight:600;padding:14px 8px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut);cursor:pointer}
 .ac-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--azul)}
 .caja-acceso form{display:grid;gap:16px}
+.caja-acceso form[hidden]{display:none}
 .caja-acceso label{display:grid;gap:6px;font-size:15px;font-weight:600}
 .caja-acceso input{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);width:100%}
 .caja-acceso input:focus{outline:2px solid var(--azul);outline-offset:1px}
