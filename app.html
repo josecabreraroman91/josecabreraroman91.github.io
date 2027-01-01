@@ -1,8 +1,12 @@
 <!DOCTYPE html>
+<!-- Orbe Tributa · © 2026 José Cabrera. Todos los derechos reservados. Huella de autoría: OT-5A24005F8F69 -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Orbe Tributa">
+<meta name="copyright" content="© 2026 José Cabrera">
+<meta name="tributa-firma" content="OT-5A24005F8F69">
 <title>Ingresá · Orbe Tributa</title>
 <meta name="description" content="Ingresá a Orbe Tributa: cargás los comprobantes, arma el REG y te avisa qué va a rebotar antes de que lo subas.">
 <meta property="og:type" content="website">
@@ -19,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
+  :root{--tributa-firma:"OT-5A24005F8F69";
     --bg-0:#070a07;
     --bg-1:#0d130d;
     --surface:#121a12;
@@ -300,6 +304,7 @@
 
   <script src="librerias/supabase-js-2.120.0.js"></script>
   <script>
+window.TRIBUTA_FIRMA='OT-5A24005F8F69';
     // ---- Conexión a tu proyecto Supabase ----
     const SUPABASE_URL = "https://udmulzlkseeecugangbs.supabase.co";
     const SUPABASE_KEY = "sb_publishable_LlKL-0Gp2IQVmoslwDOYmQ_LVL1mq4K";

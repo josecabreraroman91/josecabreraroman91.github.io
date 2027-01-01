@@ -1,3 +1,5 @@
+/* Orbe · © 2026 José Cabrera. Todos los derechos reservados. Huella de autoría: OW-3A9925B39828 */
+window.ORBE_FIRMA = 'OW-3A9925B39828';
 /* Enlaces de antes: la portada tenía todo en una sola página. */
 (function(){
   if (document.body.getAttribute('data-producto')) return;

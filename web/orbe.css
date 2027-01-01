@@ -1,3 +1,4 @@
+/* Orbe · © 2026 José Cabrera. Todos los derechos reservados. Huella de autoría: OW-3A9925B39828 */
 /* ============================================================
    ESTILO
    Fondo claro, fotos y capturas reales del producto, letra de
@@ -5,6 +6,7 @@
    El lima de la marca va en el logo y en detalles chicos.
    ============================================================ */
 :root{
+  --orbe-firma:"OW-3A9925B39828";
   --ink:#14161f; --mut:#555b6b; --dim:#8a8f9c;
   --bg:#ffffff; --alt:#f5f5f1; --line:#e3e4de; --line2:#d3d5cd;
   --espacio:#0b0e1a; --lime:#c8ff4d; --lime-osc:#4d6b00;
