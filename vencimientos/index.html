@@ -7,7 +7,7 @@
 <meta name="description" content="Escribí tu RUC y mirá qué día vence tu IVA cada mes, según el calendario perpetuo de la DNIT por terminación de RUC. Gratis y sin registrarte.">
 <meta name="author" content="Orbe">
 <link rel="canonical" href="https://orbepy.com/vencimientos/">
-<meta name="theme-color" content="#0b0e1a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orbepy.com/vencimientos/">
 <meta property="og:site_name" content="Orbe">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://orbepy.com/orbe-preview.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,161 +31,169 @@
   "publisher": { "@type": "Organization", "name": "Orbe", "url": "https://orbepy.com/" }
 }
 </script>
+<link rel="stylesheet" href="/web/orbe.css?v=1">
 <style>
-:root{--orbe-firma:"OW-3A9925B39828";
-  --bg:#0b0e1a; --panel:#121829; --panel2:#0e1322;
-  --ink:#eef1f8; --mut:#9098ab; --dim:#7a83a0;
-  --lime:#c8ff4d; --cyan:#3dd7d0;
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.055);
-  --display:'Space Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;
-  --text:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--text);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,.brand,.btn,.num{font-family:var(--display)}
-::selection{background:var(--lime);color:#0a1000}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(52% 40% at 50% 0%,rgba(200,255,77,.10),transparent 60%),
-  radial-gradient(46% 42% at 90% 70%,rgba(61,215,208,.08),transparent 62%)}
-
-nav{display:flex;align-items:center;gap:12px;padding:16px 6vw;border-bottom:1px solid var(--line2)}
-.logo{display:flex;align-items:center;gap:10px}
-.mark{position:relative;flex:none;width:26px;height:26px}
-.mark .r{position:absolute;inset:0;border-radius:50%;border:1.7px solid var(--lime)}
-.mark .s{position:absolute;inset:0;animation:spin 6s linear infinite}
-.mark .s::after{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--lime)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.mark .s{animation:none}}
-.brand{font-weight:700;font-size:18px;letter-spacing:-.02em}
-.brand i{color:var(--lime);font-style:normal}
-.sp{flex:1}
-.nlink{color:var(--mut);font-size:14px;font-weight:500}
-.nlink:hover{color:var(--ink)}
-
-main{max-width:760px;margin:0 auto;padding:clamp(36px,8vh,72px) 6vw 56px}
-.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
-h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
-h1 .hl{color:var(--lime)}
-.lead{color:var(--mut);font-size:17px;margin-top:14px;max-width:560px}
-
-.box{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px}
-.row{display:flex;gap:10px}
-input{flex:1;min-width:0;font:inherit;font-size:20px;font-family:var(--display);letter-spacing:.02em;color:var(--ink);background:var(--panel2);
-  border:1px solid var(--line);border-radius:12px;padding:14px 16px;outline:none;transition:border-color .2s}
-input:focus{border-color:var(--lime)}
-input::placeholder{color:#8a92ab}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;cursor:pointer;border:none;border-radius:12px;font-size:15px;
-  transition:.25s var(--ease);white-space:nowrap}
-.btn-lime{background:var(--lime);color:#0a1000;padding:14px 22px}
-.btn-lime:hover{transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--ink);padding:13px 20px;border:1px solid var(--line)}
-.btn-ghost:hover{border-color:rgba(200,255,77,.5)}
-.hint{font-size:13px;color:var(--dim);margin-top:8px}
-.err{color:#ff8a7a;font-size:14px;margin-top:10px}
-
+:root{--orbe-firma:"OW-3A9925B39828";--dim:#656b76;--cyan:#0b7571}
+.v-hero{padding:72px 0 80px}
+.v-hero .wrap{display:grid;grid-template-columns:1fr minmax(0,460px);gap:72px;align-items:center}
+.v-hero h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.03em}
+.v-form{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:26px}
+.v-form label{display:block;font-weight:600;margin-bottom:8px}
+.v-form input{width:100%;height:56px;font:600 21px var(--display);color:var(--ink);background:#fff;border:1px solid #8a8f9c;border-radius:8px;padding:0 16px}
+.v-form input::placeholder{color:var(--dim);font-weight:500}
+.v-form input:focus{outline:2px solid var(--espacio);border-color:var(--espacio)}
+.v-form .btn{width:100%;margin-top:12px;min-height:52px}
+.v-form .hint{font-size:14px;color:var(--mut);margin-top:12px}
+.v-form .err{color:#9b2c1b;font-size:15px}.v-form .err:not(:empty){margin-top:10px}
+.v-res{padding:0 0 80px}
+.v-res .wrap{display:grid;grid-template-columns:1fr minmax(0,460px);gap:72px;align-items:start;border-top:1px solid var(--line);padding-top:48px}
 #res[hidden],#tabla[hidden]{display:none}
-.prox{margin-top:22px;padding:20px;border-radius:14px;background:linear-gradient(135deg,rgba(200,255,77,.12),rgba(61,215,208,.06));border:1px solid rgba(200,255,77,.28)}
-.prox .k{font-size:13px;color:#a7afc2}
-.prox .num{font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
-.prox .falta{font-weight:600;color:var(--lime)}
-.term{margin-top:14px;font-size:14px;color:var(--mut)}
-.term b{color:var(--ink)}
-
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
-th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:11px 10px;border-bottom:1px solid var(--line2)}
-td:last-child,th:last-child{text-align:right}
-tr.hoy td{color:var(--lime);font-weight:600}
-tr.pasado td{color:var(--dim)}
-
-h2{font-size:22px;letter-spacing:-.02em;margin-top:44px}
-.sub{color:var(--mut);font-size:15px;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
-.cel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.cel .t{font-size:12px;color:var(--dim)}
-.cel .d{font-family:var(--display);font-size:22px;font-weight:700;margin-top:2px}
-.cel .w{font-size:12px;color:var(--mut)}
-.cel.mio{border-color:var(--lime);background:rgba(200,255,77,.08)}
-
-.cta{margin-top:48px;padding:26px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
-.cta h2{margin-top:0}
-.cta p{color:var(--mut);margin-top:8px}
-.cta .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.nota{margin-top:28px;font-size:13px;color:var(--dim)}
-
-footer{border-top:1px solid var(--line);padding:26px 6vw;display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:13px}
-footer a{color:var(--mut)}footer a:hover{color:var(--ink)}
-
-@media (max-width:620px){
-  .row{flex-direction:column}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .cta .btns .btn{flex:1 1 100%}
-  .nlink{display:none}
-}
+.prox .k{color:var(--mut)}
+.prox .num{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:8px 0 14px}
+.prox .num::first-letter{text-transform:uppercase}
+.prox .falta{display:inline-block;font-weight:600;background:var(--lime);border-radius:6px;padding:4px 12px}
+.term{color:var(--mut);margin-top:20px;max-width:440px}.term b{color:var(--ink)}
+.v-res table{width:100%;border-collapse:collapse}
+.v-res th{text-align:left;font-size:14px;font-weight:600;color:var(--mut);padding:0 0 10px;border-bottom:1px solid var(--line2)}
+.v-res td{padding:11px 0;border-bottom:1px solid var(--line)}
+.v-res td:first-child::first-letter{text-transform:uppercase}
+.v-res td:last-child,.v-res th:last-child{text-align:right}
+.v-res tr.hoy td{font-weight:700}.v-res tr.pasado td{color:var(--dim)}
+.v-mes{padding:72px 0}
+.v-mes h2{font-size:clamp(26px,3vw,36px)}
+.v-mes .sub{color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.cel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.cel .t,.cel .w{font-size:14px;color:var(--mut)}
+.cel .d{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.2;margin-top:4px}
+.cel.mio{background:var(--lime);border-color:var(--lime)}.cel.mio .t,.cel.mio .w{color:var(--ink)}
+.v-mes .nota{font-size:14px;color:var(--mut);margin-top:24px;max-width:720px}
+.v-fin{background:var(--espacio);color:#fff;padding:72px 0}
+.v-fin h2{font-size:clamp(28px,3.2vw,40px)}
+.v-fin p{color:#b9bdca;margin-top:14px;max-width:560px}.v-fin p b{color:#fff}
+.v-fin .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:900px){.v-hero{padding:40px 0 48px}.v-hero .wrap,.v-res .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.v-form{padding:20px}.v-res{padding-bottom:56px}.v-res .wrap{padding-top:36px}.v-mes,.v-fin{padding:56px 0}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.v-fin .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="logo" href="/" aria-label="Orbe — inicio"><span class="mark" aria-hidden="true"><span class="r"></span><span class="s"></span></span><span class="brand">Orbe<i>Py</i></span></a>
-  <span class="sp"></span>
-  <a class="nlink" href="/app.html">Orbe Tributa</a>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.68-.17 1.37Z"/></symbol>
+  <symbol id="i-iso" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="#C8FF4D" stroke-width="2.4"/><circle cx="16" cy="16" r="2.8" fill="#C8FF4D"/><circle cx="16" cy="6" r="2.6" fill="#C8FF4D"/></symbol>
+</svg>
+<header id="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="Orbe, inicio"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</a>
+  <nav class="nmenu" aria-label="Principal">
+    <a href="/gestion/">Para comercios</a>
+    <a href="/tributa/" aria-current="page">Para contadores</a>
+    <a href="/a-medida/">A medida</a>
+    <a href="/#preguntas">Preguntas</a>
+  </nav>
+  <div class="nbtns">
+    <a class="wa-txt" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
+    <div class="acceso">
+      <button class="btn btn-line" type="button" aria-expanded="false" aria-controls="despIngresar">Ingresar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="desp" id="despIngresar">
+        <a href="https://gestion.orbepy.com"><b>Orbe Gestión</b><small>El sistema para comercios</small></a>
+        <a href="/app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
+      </div>
+    </div>
+    <div class="acceso">
+      <button class="btn btn-dark" type="button" aria-expanded="false" aria-controls="despProbar">Probar gratis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="desp" id="despProbar">
+        <a href="/gestion/#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
+        <a href="/app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
+      </div>
+    </div>
+  </div>
+  <button class="ing-movil" id="ingMovil" type="button" aria-controls="panel">Ingresar</button>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
+</div></header>
+<div id="panel">
+  <a class="pl" href="/gestion/">Sistema para comercios</a>
+  <a class="pl" href="/tributa/" aria-current="page">Sistema para contadores</a>
+  <a class="pl" href="/a-medida/">Software a medida</a>
+  <a class="pl" href="/#preguntas">Preguntas</a>
+  <h6 id="panelIngresar">Ingresar</h6>
+  <div class="pacc">
+      <a href="https://gestion.orbepy.com"><b>Orbe Gestión</b><small>El sistema para comercios</small></a>
+      <a href="/app.html"><b>Orbe Tributa</b><small>El sistema para contadores</small></a>
+  </div>
+  <h6>Probar gratis</h6>
+  <div class="pacc">
+      <a href="/gestion/#probar"><b>Probar Orbe Gestión</b><small>El sistema para comercios · 30 días gratis</small></a>
+      <a href="/app.html?registro"><b>Crear cuenta de contador</b><small>Orbe Tributa · 30 días gratis</small></a>
+  </div>
+  <div class="pbtns">
+    <a class="btn btn-line btn-grande" href="https://wa.me/595982702613?text=Hola%20Orbe%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg class="wa-ico" fill="currentColor"><use href="#i-wa"/></svg>Hablar por WhatsApp</a>
+  </div>
+</div>
+
+
 
 <main>
-  <span class="tag">Gratis · sin registrarte</span>
-  <h1>¿Cuándo vence <span class="hl">mi IVA</span>?</h1>
-  <p class="lead">Escribí tu RUC y te mostramos qué día vence tu declaración del IVA cada mes, según el calendario de la DNIT por terminación de RUC.</p>
-
-  <form class="box" id="form" autocomplete="off">
+<section class="v-hero"><div class="wrap">
+  <div>
+    <span class="etq tributa">Gratis, sin registrarte</span>
+    <h1>¿Cuándo vence mi&nbsp;IVA?</h1>
+    <p class="lead">Escribí tu RUC y te mostramos qué día vence tu declaración del IVA cada mes, según el calendario de la DNIT por terminación de RUC.</p>
+  </div>
+  <form class="v-form" id="form" autocomplete="off">
     <label for="ruc">Tu RUC</label>
-    <div class="row">
-      <input id="ruc" name="ruc" inputmode="numeric" placeholder="Ej: 1234567-8" aria-describedby="ayuda">
-      <button class="btn btn-lime" type="submit">Ver vencimientos</button>
-    </div>
+    <input id="ruc" name="ruc" inputmode="numeric" placeholder="Ej: 1234567-8" aria-describedby="ayuda">
+    <button class="btn btn-dark" type="submit">Ver vencimientos</button>
     <p class="hint" id="ayuda">Con el dígito verificador después del guion. Solo se usa el último número antes del guion.</p>
     <p class="err" id="err" role="alert"></p>
-
-    <div id="res" hidden aria-live="polite">
-      <div class="prox">
+  </form>
+</div></section>
+<section class="v-res" id="res" hidden aria-live="polite"><div class="wrap">
+  <div><div class="prox">
         <div class="k" id="proxK">Tu próximo vencimiento</div>
         <div class="num" id="proxFecha"></div>
         <div class="falta" id="proxFalta"></div>
-      </div>
-      <p class="term" id="term"></p>
-      <table id="tabla" hidden>
+      </div><p class="term" id="term"></p></div>
+  <table id="tabla" hidden>
         <thead><tr><th>Período (IVA de…)</th><th>Vence</th></tr></thead>
         <tbody id="filas"></tbody>
       </table>
-    </div>
-  </form>
-
+</div></section>
+<section class="v-mes alt"><div class="wrap">
   <h2 id="mesTit">Vencimientos de este mes</h2>
   <p class="sub">Según el último número del RUC, antes del guion.</p>
   <div class="grid" id="grid"></div>
-
-  <section class="cta">
-    <h2>¿Llevás varios clientes?</h2>
-    <p><b>Orbe Tributa</b> te avisa por correo los días que vencen tus clientes, a las 10:00 y a las 20:00, y te deja el archivo REG listo para presentar en Marangatú.</p>
-    <div class="btns">
-      <a class="btn btn-lime" href="/app.html">Probalo gratis</a>
-      <a class="btn btn-ghost" href="/?consulta=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20vencimientos%20y%20quiero%20saber%20m%C3%A1s%20de%20Orbe%20Tributa.#contacto">Escribinos</a>
-    </div>
-  </section>
-
   <p class="nota">Las fechas siguen el calendario perpetuo de la DNIT por terminación de RUC: si el día cae sábado o domingo, pasa al lunes siguiente. No contempla feriados: ante la duda, confirmá en Marangatú.</p>
+</div></section>
+<section class="v-fin"><div class="wrap">
+  <h2>¿Llevás varios clientes?</h2>
+  <p><b>Orbe Tributa</b> te avisa por correo los días que vencen tus clientes, a las 10:00 y a las 20:00, y te deja el archivo REG listo para presentar en Marangatú.</p>
+  <div class="btns"><a class="btn btn-lime" href="/app.html?registro">Probalo gratis</a><a class="btn btn-blanco" href="/tributa/">Ver Orbe Tributa</a></div>
+</div></section>
 </main>
-
-<footer>
-  <a class="logo" href="/"><span class="mark" aria-hidden="true" style="width:20px;height:20px"><span class="r"></span><span class="s"></span></span><span class="brand" style="font-size:15px">Orbe<i>Py</i></span></a>
-  <span class="sp"></span>
-  <a href="/">Inicio</a>
-  <a href="/app.html">Orbe Tributa</a>
-  <a href="/legal.html">Legal</a>
-</footer>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <span class="logo"><span class="iso" aria-hidden="true"><svg><use href="#i-iso"/></svg></span>Orbe</span>
+      <p class="d">Sistema para comercios, sistema para contadores y software a medida.</p>
+    </div>
+    <div><h5>Productos</h5><ul>
+      <li><a href="/gestion/">Orbe Gestión</a></li>
+      <li><a href="/tributa/">Orbe Tributa</a></li>
+      <li><a href="/a-medida/">Software a medida</a></li>
+    </ul></div>
+    <div><h5>Ayuda</h5><ul>
+      <li><a href="/vencimientos/">¿Cuándo vence mi IVA?</a></li>
+      <li><a href="/#preguntas">Preguntas</a></li>
+    </ul></div>
+    <div><h5>Contacto</h5><ul>
+      <li><a href="https://wa.me/595982702613" target="_blank" rel="noopener">WhatsApp +595 982 702 613</a></li>
+      <li><a href="/#contacto">Escribinos</a></li>
+      <li><a href="https://gestion.orbepy.com">Ingresar a Orbe Gestión</a></li>
+      <li><a href="/app.html">Ingresar a Orbe Tributa</a></li>
+    </ul></div>
+  </div>
+  <div class="base"><span>© <span id="anio">2027</span> Orbe</span><a href="/legal.html">Términos y privacidad</a></div>
+</div></footer>
 
 <script>
 window.ORBE_FIRMA='OW-3A9925B39828';
@@ -267,6 +275,40 @@ function mostrar(valor){
 document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); mostrar(document.getElementById('ruc').value); });
 /* El RUC nunca va en la dirección de la página: solo vive en el campo mientras la persona la usa. */
 pintarMes(-1);
+/* Menú de la cabecera: igual que en /web/orbe.js, que acá no se carga porque necesita el formulario de contacto. */
+(function(){
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger'), panel = document.getElementById('panel');
+  var abrio = burger;
+  function cerrar(){ nav.classList.remove('open'); panel.classList.remove('show'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', function(){
+    abrio = burger;
+    var abierto = nav.classList.toggle('open');
+    panel.classList.toggle('show', abierto);
+    burger.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) cerrar(); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && panel.classList.contains('show')){ cerrar(); abrio.focus(); } });
+  addEventListener('resize', function(){ if (innerWidth > 1100) cerrar(); });
+  document.getElementById('ingMovil').addEventListener('click', function(){
+    abrio = this; nav.classList.add('open'); panel.classList.add('show'); burger.setAttribute('aria-expanded','true');
+    panel.scrollTop = document.getElementById('panelIngresar').offsetTop - 16;
+    var primero = panel.querySelector('a[href="https://gestion.orbepy.com"]'); if (primero) primero.focus({ preventScroll:true });
+  });
+  var accesos = document.querySelectorAll('.acceso');
+  function cerrarAccesos(salvo){
+    accesos.forEach(function(ac){ if (ac !== salvo){ ac.classList.remove('abierto'); ac.querySelector('button').setAttribute('aria-expanded','false'); } });
+  }
+  accesos.forEach(function(ac){
+    var b = ac.querySelector('button');
+    b.addEventListener('click', function(e){
+      e.stopPropagation(); cerrarAccesos(ac);
+      var ab = ac.classList.toggle('abierto'); b.setAttribute('aria-expanded', ab ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.desp') || e.target.closest('a')) cerrarAccesos(); });
+  addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; var ab = document.querySelector('.acceso.abierto'); cerrarAccesos(); if (ab) ab.querySelector('button').focus(); });
+})();
 </script>
 </body>
 </html>
