@@ -111,6 +111,9 @@
   .recor-t{font-size:14px;font-weight:800;margin-bottom:3px}
   .sw{flex:none;width:46px;height:28px;border:none;border-radius:14px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;padding:0}
   .sw span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+  .dp-qr{display:block;width:190px;height:190px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:12px 0}
+  .dp-clave{font:600 14px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;background:var(--paper);border-radius:8px;padding:9px 11px;margin:6px 0 10px;user-select:all}
+  .dp-err{color:var(--bad,#B3261E);font-weight:600;font-size:13px;margin-top:8px}
   .sw.on{background:var(--brand)}.sw.on span{transform:translateX(18px)}
   .topbar input[type=month]{max-width:150px}
   .topbar .search{flex:1}
@@ -355,6 +358,7 @@ async function pushCloud(){
         /* no se actualizó nada: o guardó otra pestaña, o llegó un guardado nuestro y se perdió la respuesta */
         const propio=await adoptarEnvioPropio();
         if(propio===true){_pendiente=true;return null;}
+        if(await faltaCodigo()){limitePlan('FALTA_CODIGO');return false;}   /* activó los dos pasos en otro aparato */
         if(propio===null)throw Object.assign(new Error('no se pudo releer la versión'),{sinEscritura:true});   /* se reintenta: no es un conflicto confirmado */
         conflictoNube();return false;
       }
@@ -415,6 +419,13 @@ function conflictoNube(){
 function limitePlan(motivo){
   _bloqueado=true;_pendiente=true;
   if(_saveTimer){clearTimeout(_saveTimer);_saveTimer=null;}
+  if(motivo==='FALTA_CODIGO'){
+    _motivoBloqueo='tenés que volver a ingresar';
+    avisoNube('Por seguridad tenés que volver a ingresar (por ejemplo, si activaste los dos pasos en otro aparato). Lo último de esta pestaña no se guardó: bajalo antes de seguir.',
+      ' <button onclick="bajarRespaldo()" style="margin-left:8px;padding:5px 10px;border-radius:7px;border:1px solid currentColor;background:#fff;color:inherit;font:inherit;cursor:pointer">Bajar lo de esta pestaña</button>'+
+      ' <button onclick="volverAIngresar()" style="margin-left:6px;padding:5px 10px;border-radius:7px;border:0;background:var(--bad,#B3261E);color:#fff;font:inherit;cursor:pointer">Ingresar</button>');
+    return;
+  }
   const vencido=motivo==='PLAN_VENCIDO';
   _motivoBloqueo=vencido?'tu acceso está vencido':'pasan el tope de contribuyentes de tu plan';
   const msg=encodeURIComponent('Hola! Uso orbe tributa y quiero '+(vencido?'reactivar mi acceso':'pasar a un plan más grande')+'. Mi correo de la cuenta es: '+USER_EMAIL);
@@ -423,6 +434,10 @@ function limitePlan(motivo){
     ' <button onclick="bajarRespaldo()" style="margin-left:8px;padding:5px 10px;border-radius:7px;border:1px solid currentColor;background:#fff;color:inherit;font:inherit;cursor:pointer">Bajar lo de esta pestaña</button>'+
     ' <a href="https://wa.me/595982702613?text='+msg+'" target="_blank" rel="noopener" style="display:inline-block;margin-left:6px;padding:5px 10px;border-radius:7px;background:#25D366;color:#fff;text-decoration:none">WhatsApp</a>'+
     ' <button onclick="_sinAviso=true;location.reload()" style="margin-left:6px;padding:5px 10px;border-radius:7px;border:0;background:var(--bad,#B3261E);color:#fff;font:inherit;cursor:pointer">Recargar</button>');
+}
+function volverAIngresar(){
+  if(!confirm('Lo último de esta pestaña no se guardó y se pierde si seguís. Podés bajarlo antes con «Bajar lo de esta pestaña». ¿Ingresar igual?'))return;
+  _sinAviso=true;location.href='app.html';
 }
 /* true si con n contribuyentes se pasa del plan (y avisa). Quien ya está pasado puede seguir con los que tiene. */
 function pasaTope(n){
@@ -2003,9 +2018,114 @@ function vRespaldo(){
      '<div class="field" style="margin:0"><select id="sec_trat"><option value="total">Crédito total</option><option value="proporcional">Proporcional %</option><option value="exenta">Sin crédito</option></select></div></div>'+
      '<div class="row2" style="margin-top:8px"><div class="field" style="margin:0"><input id="sec_pct" inputmode="numeric" placeholder="% (si es proporcional)"></div>'+
      '<button class="btn btn-ghost" style="font-size:12.5px" onclick="agregarSeccion()">Agregar sección</button></div></div></div>';
+  h+=vDosPasos();
   h+='<div class="card pad" style="margin-top:12px"><div class="sectit" style="margin-top:0">Zona de riesgo</div>'+
      '<button class="btn btn-danger" onclick="borrarTodo()">Borrar todos los datos</button></div>';
   return h;
+}
+/* ============================ verificación en dos pasos ============================
+   Opcional: además de la contraseña, pide los 6 números de una app del celular (TOTP de Supabase).
+   El ingreso los pide en app.html; la base también los exige a quien los activó (004). */
+const DP={est:'leer',id:null,qr:'',clave:'',uri:'',err:'',ocupado:false};   /* est: leer|falla|no|alta|si|baja */
+function vDosPasos(){
+  if(DP.est==='leer')setTimeout(dpLeer,0);
+  return '<div class="card pad" style="margin-top:12px" id="dosPasos">'+dpHTML()+'</div>';
+}
+function dpPintar(){const el=$('dosPasos');if(el)el.innerHTML=dpHTML();}
+function dpHTML(){
+  const dis=DP.ocupado?' disabled':'';
+  let h='<div class="sectit" style="margin-top:0">Verificación en dos pasos</div>';
+  const campo=(boton,accion,clase)=>'<div class="field" style="margin:12px 0 0;max-width:260px"><label for="dp_cod">Código de 6 números</label>'+
+    '<input id="dp_cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" onkeydown="if(event.key===\'Enter\')'+accion+'()"></div>'+
+    (DP.err?'<div class="dp-err" role="alert">'+esc(DP.err)+'</div>':'')+
+    '<div class="btn-row" style="margin-top:12px"><button class="btn '+clase+'"'+dis+' onclick="'+accion+'()">'+boton+'</button><button class="btn btn-ghost"'+dis+' onclick="dpCancelar()">Cancelar</button></div>';
+  if(DP.est==='leer')return h+'<p class="hint" style="margin:0">Revisando…</p>';
+  if(DP.est==='falla')return h+'<p class="hint" style="margin:0 0 12px">No se pudo revisar. Fijate en tu internet.</p><button class="btn btn-ghost" onclick="dpReintentar()">Reintentar</button>';
+  if(DP.est==='no')return h+'<p class="hint" style="margin:0 0 12px">Además de tu contraseña, Tributa te pide un código de tu celular. Así, aunque alguien sepa tu contraseña, no puede entrar. Es opcional y lo podés desactivar cuando quieras.</p>'+
+    (DP.err?'<div class="dp-err" role="alert" style="margin:0 0 10px">'+esc(DP.err)+'</div>':'')+
+    '<button class="btn btn-brand"'+dis+' onclick="dpActivar()">Activar</button>';
+  if(DP.est==='alta')return h+'<p class="hint" style="margin:0">1. Instalá en tu celular <b>Google Authenticator</b> o <b>Microsoft Authenticator</b>.<br>2. En esa app tocá «+» y escaneá este cuadro.</p>'+
+    '<img class="dp-qr" src="'+esc(DP.qr)+'" alt="Código QR para tu app de códigos">'+
+    '<p class="hint" style="margin:0">¿Estás en el celular? <a style="color:var(--brand-dark);font-weight:600" href="'+esc(DP.uri)+'">Abrí tu app de códigos</a> o escribí en ella esta clave:</p><div class="dp-clave">'+esc(DP.clave)+'</div>'+
+    '<p class="hint" style="margin:0"><b>Guardá esta clave en un lugar seguro</b> y no se la pases a nadie: si perdés el celular, con ella recuperás los códigos.<br>3. Escribí el código que te muestra la app.</p>'+campo('Confirmar','dpConfirmar','btn-brand');
+  if(DP.est==='baja')return h+'<p class="hint" style="margin:0">Para desactivarla, escribí el código que te muestra tu app.</p>'+campo('Desactivar','dpQuitar','btn-danger');
+  return h+'<p class="hint" style="margin:0 0 12px"><b>Activada.</b> Cada vez que ingreses, Tributa te va a pedir el código de tu celular.</p><button class="btn btn-ghost" onclick="dpPedirBaja()">Desactivar</button>';
+}
+async function dpLeer(){
+  if(DP.ocupado)return;
+  DP.ocupado=true;
+  try{
+    const {data,error}=await sb.auth.mfa.listFactors();if(error)throw error;
+    const f=(data.totp||[]).find(x=>x.status==='verified');
+    DP.id=f?f.id:null;DP.est=f?'si':'no';
+  }catch(e){DP.est='falla';}
+  DP.ocupado=false;dpPintar();
+}
+function dpReintentar(){DP.est='leer';DP.err='';dpPintar();dpLeer();}
+async function dpActivar(){
+  if(DP.ocupado)return;
+  DP.ocupado=true;DP.err='';dpPintar();
+  try{
+    /* altas que quedaron a medias: se sacan para no acumularlas */
+    const {data,error}=await sb.auth.mfa.listFactors();if(error)throw error;
+    if((data.totp||[]).some(x=>x.status==='verified')){DP.ocupado=false;dpReintentar();return;}
+    for(const f of (data.all||[]).filter(x=>x.factor_type==='totp'&&x.status!=='verified'))await sb.auth.mfa.unenroll({factorId:f.id});
+    const r=await sb.auth.mfa.enroll({factorType:'totp',issuer:'Orbe Tributa',friendlyName:'Orbe Tributa '+new Date().toISOString().slice(0,19)});
+    if(r.error)throw r.error;
+    DP.id=r.data.id;DP.qr=r.data.totp.qr_code;DP.clave=r.data.totp.secret;DP.uri=r.data.totp.uri;DP.est='alta';
+  }catch(e){console.error('dos pasos:',(e&&e.message)||e);DP.err='No se pudo activar. Probá de nuevo en un momento.';}
+  DP.ocupado=false;dpPintar();
+  const i=$('dp_cod');if(i&&matchMedia('(min-width:700px)').matches)i.focus({preventScroll:true});
+}
+/* revisa el código escrito; deja el motivo en DP.err si no sirve */
+async function dpVerificar(){
+  const code=digits($('dp_cod')?$('dp_cod').value:'');
+  DP.err='';
+  if(code.length!==6){DP.err='El código tiene 6 números.';return false;}
+  DP.ocupado=true;dpPintar();
+  try{
+    const {error}=await sb.auth.mfa.challengeAndVerify({factorId:DP.id,code});
+    if(!error)return true;
+    if(error.code==='mfa_factor_not_found'||error.status===404){   /* se empezó otra alta (o se desactivó) en otro aparato */
+      dpOlvidar();DP.id=null;DP.est='no';DP.err='Este código ya no vale porque hubo un cambio desde otro aparato. Tocá «Activar» para empezar de nuevo.';return false;
+    }
+    DP.err=error.status===429?'Demasiados intentos. Esperá un momento y probá de nuevo.':(error.code==='mfa_verification_failed'||error.code==='mfa_challenge_expired'||/totp|expired/i.test(error.message||''))?'Ese código no es correcto o ya venció. Esperá el siguiente y probá de nuevo.':'No se pudo revisar el código. Probá de nuevo.';
+  }catch(e){DP.err='No se pudo conectar. Revisá tu internet y probá de nuevo.';}
+  return false;
+}
+function dpOlvidar(){DP.qr='';DP.clave='';DP.uri='';DP.err='';}
+async function dpConfirmar(){
+  if(DP.ocupado)return;
+  if(await dpVerificar()){dpOlvidar();DP.est='si';toast('Verificación en dos pasos activada');}
+  DP.ocupado=false;dpPintar();
+}
+function dpPedirBaja(){DP.err='';DP.est='baja';dpPintar();const i=$('dp_cod');if(i)i.focus({preventScroll:true});}
+async function dpQuitar(){
+  if(DP.ocupado)return;
+  if(await dpVerificar()){
+    try{
+      const {error}=await sb.auth.mfa.unenroll({factorId:DP.id});if(error)throw error;
+      DP.id=null;DP.est='no';toast('Verificación en dos pasos desactivada');
+      try{await sb.auth.refreshSession();}catch(e){}
+    }catch(e){DP.err='No se pudo desactivar. Probá de nuevo.';}
+  }
+  DP.ocupado=false;dpPintar();
+}
+async function dpCancelar(){
+  if(DP.ocupado)return;
+  if(DP.est==='alta'){const id=DP.id;DP.id=null;DP.est='no';dpOlvidar();dpPintar();try{await sb.auth.mfa.unenroll({factorId:id});}catch(e){}return;}
+  DP.err='';DP.est='si';dpPintar();
+}
+/* true si hay que pasar de nuevo por el ingreso: falta el código de los dos pasos o la sesión se cerró desde otro
+   aparato; null si no se pudo saber */
+async function faltaCodigo(){
+  try{
+    const {data,error}=await sb.auth.mfa.listFactors();
+    if(error)return (error.name==='AuthSessionMissingError'||error.status===401||error.status===403)?true:null;
+    if(!(data.totp||[]).some(x=>x.status==='verified'))return false;
+    const r=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(r.error)return null;
+    return r.data.currentLevel!=='aal2';
+  }catch(e){return null;}
 }
 function agregarSeccion(){
   const nom=$('sec_nom').value.trim(),trat=$('sec_trat').value,pct=parseInt($('sec_pct').value,10)||0;
@@ -2143,7 +2263,7 @@ function bindDrop(){
 Object.assign(window,{irTab,volver,abrirCliente,nuevoCliente,guardarCliente,toggleObl,setYm,setBuscar,onFile,cargarDemo,
   correrValidacion,descargarInforme,abrirExportar,exportar,abrirCarga,guardarComp,condCambia,armarCuotas,calcDesglose,setNoImp,leerNoImp,toggleSinNom,agregarTimbrado,borrarTimbrado,sincTimbVenta,
   borrarComp,borrarMesPlanilla,borrarCliente,guardarCobro,borrarCobro,traerRUC,autoRUC,autoNombre,importarFilas,fmtNfac,
-  agregarSeccion,borrarSeccion,bajarRespaldo,subirRespaldo,borrarTodo,setProvBuscar,salir});
+  agregarSeccion,borrarSeccion,bajarRespaldo,subirRespaldo,borrarTodo,setProvBuscar,salir,dpActivar,dpConfirmar,dpPedirBaja,dpQuitar,dpCancelar,dpReintentar,volverAIngresar});
 
 /* ============================ ARRANQUE EN LA NUBE ============================ */
 
@@ -2213,10 +2333,15 @@ async function boot(){
   if(!session){ location.href='app.html'; return; }
   USER_EMAIL=(session.user&&session.user.email)||'';
 
+  // 1.5) Verificaci\u00f3n en dos pasos: si la activ\u00f3 y falta el c\u00f3digo (por ejemplo, entrando con Google), lo pide el ingreso
+  const falta=await faltaCodigo();
+  if(falta){ location.href='app.html'; return; }
+
   // 2) Resolver el estudio (cuenta) del usuario
   try{
     const {data:mem,error}=await sb.from('members').select('account_id').limit(1);
     if(error) throw error;
+    if((!mem||!mem.length)&&falta===null) throw new Error('no se pudo revisar la verificaci\u00f3n en dos pasos');
     if(!mem||!mem.length){
       document.getElementById('app').innerHTML='<div style="padding:40px 20px;text-align:center;color:#5E7684">No encontramos tu estudio.<br><br><button onclick="salir()" style="background:#0FA79A;color:#fff;border:none;padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit">Volver al port\u00f3n</button></div>';
       return;
