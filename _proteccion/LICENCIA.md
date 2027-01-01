@@ -4,8 +4,6 @@
 
 Copyright © 2026 **José Cabrera** (en adelante, "el Titular"), único titular de todos los derechos sobre el Software · C.I. N.º [CÉDULA] · RUC [RUC, si corresponde] · [DOMICILIO], República del Paraguay.
 
-> Texto redactado por Claude el 01/01/2027 a pedido de José. Antes de usarlo frente a terceros conviene que lo revise un abogado. Lo que va entre [corchetes] hay que completarlo.
-
 ## 1. Qué protege esta licencia
 
 Esta licencia cubre la página web de Orbe y Orbe Tributa, incluidas en este repositorio (en adelante, "el Software"):
@@ -16,9 +14,9 @@ Esta licencia cubre la página web de Orbe y Orbe Tributa, incluidas en este rep
 - las ilustraciones y las imágenes propias;
 - la documentación y los planes técnicos y comerciales.
 
-**No cubre lo ajeno:** las librerías de terceros (carpeta `librerias` y las que se cargan de internet), las tipografías, los mapas, los datos y textos oficiales, las marcas de otros la carpeta `nexa-inventario` y cualquier otro trabajo para clientes. Cada cosa sigue siendo de su dueño y conserva su propia licencia.
+**No cubre lo ajeno:** las librerías de terceros (carpeta `librerias` y las que se cargan de internet), las tipografías, los mapas, los datos y textos oficiales, las marcas de otros, la carpeta `nexa-inventario` y cualquier otro trabajo para clientes. Cada cosa sigue siendo de su dueño y conserva su propia licencia.
 
-El Software es una obra protegida por la Ley N.º 1328/98 de Derecho de Autor y Derechos Conexos de la República del Paraguay. El nombre y el logo están protegidos además como signos distintivos según la Ley N.º 1294/98 de Marcas. [Completar los números de registro ante la DINAPI cuando existan.]
+El Software es una obra protegida por la Ley N.º 1328/98 de Derecho de Autor y Derechos Conexos de la República del Paraguay. Los nombres y el logo pueden protegerse además como marcas según la Ley N.º 1294/98. [Completar los números de registro ante la DINAPI cuando existan.]
 
 ## 2. Qué está prohibido
 
@@ -34,7 +32,7 @@ Sin autorización previa y por escrito del Titular, nadie puede:
 
 ## 3. Uso permitido
 
-3.1. **Clientes y pruebas.** Quien tiene una cuenta puede usar el servicio por internet según los términos de orbepy.com/legal.html, su plan y su período de prueba. Eso no le da derecho sobre el código. Los datos que carga siguen siendo suyos.
+3.1. **Visitantes, clientes y pruebas.** Cualquiera puede visitar la página pública, con las copias temporales que hace el navegador para mostrarla. Quien tiene una cuenta puede usar el servicio por internet según los términos de orbepy.com/legal.html, su plan y su período de prueba. Eso no le da derecho sobre el código. Los datos que carga siguen siendo suyos.
 
 3.2. **Colaboradores.** Quien colabore en el desarrollo con autorización del Titular puede usar el Software solo para esa tarea. El trabajo que haga para el proyecto le pertenece al Titular, salvo que se haya acordado otra cosa por escrito.
 
